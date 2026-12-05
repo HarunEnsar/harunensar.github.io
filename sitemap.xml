@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://harunensar.github.io/harunensarioglu.github.io/</loc>
+    <loc>https://harunensar.github.io/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://harunensar.github.io/harunensarioglu.github.io/blog/</loc>
+    <loc>https://harunensar.github.io/blog/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://harunensar.github.io/harunensarioglu.github.io/cv/</loc>
+    <loc>https://harunensar.github.io/cv/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://harunensar.github.io/harunensarioglu.github.io/blog/posts/wsl-uav-moving-platform-landing.html</loc>
+    <loc>https://harunensar.github.io/blog/posts/wsl-uav-moving-platform-landing.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://harunensar.github.io/harunensarioglu.github.io/blog/posts/ros2-baslangic.html</loc>
+    <loc>https://harunensar.github.io/blog/posts/ros2-baslangic.html</loc>
     <lastmod>2025-06-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://harunensar.github.io/harunensarioglu.github.io/blog/posts/isaac-sim-quadruped.html</loc>
+    <loc>https://harunensar.github.io/blog/posts/isaac-sim-quadruped.html</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
