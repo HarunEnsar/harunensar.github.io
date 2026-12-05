@@ -66,7 +66,7 @@
     setTimeout(type, 1000);
   }
 
-  // Language toggle
+  // Language toggle with localStorage persistence
   const langBtns = document.querySelectorAll('.lang-btn');
   const cvBtn = document.querySelector('a[download]');
   const cvFiles = {
@@ -74,21 +74,35 @@
     en: 'Harun_Ensarioglu_CV_EN.pdf'
   };
 
-  langBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      langBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const lang = btn.dataset.lang;
+  function applyLanguage(lang) {
+    if (lang !== 'tr' && lang !== 'en') return;
 
-      // Update all translatable text
-      document.querySelectorAll('[data-tr][data-en]').forEach(el => {
-        el.innerHTML = el.dataset[lang];
-      });
+    langBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    document.documentElement.lang = lang;
 
-      // Update CV download link to match selected language
-      if (cvBtn && cvFiles[lang]) {
-        cvBtn.href = cvFiles[lang];
-      }
+    // Update all translatable text
+    document.querySelectorAll('[data-tr][data-en]').forEach(el => {
+      el.innerHTML = el.dataset[lang];
     });
+
+    // Update CV download link to match selected language
+    if (cvBtn && cvFiles[lang]) {
+      cvBtn.href = cvFiles[lang];
+    }
+
+    try {
+      localStorage.setItem('site_lang', lang);
+    } catch (e) {}
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
   });
+
+  try {
+    const savedLang = localStorage.getItem('site_lang');
+    if (savedLang === 'en' || savedLang === 'tr') {
+      applyLanguage(savedLang);
+    }
+  } catch (e) {}
 })();

@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog — Harun Ensarioğlu</title>
   <meta name="description" content="Robotik, AI ve teknoloji üzerine yazılar.">
+  <meta property="og:title" content="Blog — Harun Ensarioğlu">
+  <meta property="og:description" content="Robotik, yapay zeka, İHA ve simülasyon üzerine teknik yazılar ve deneyimler.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://harunensarioglu.github.io/blog/">
+  <meta property="og:image" content="https://harunensarioglu.github.io/assets/img/uav-landing/1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="stylesheet" href="../assets/css/index.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/pages.css">
@@ -13,7 +20,7 @@
     .blog-page { padding-top: 100px; min-height: 100vh; }
     .blog-filters { display: flex; justify-content: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-10); }
     .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--space-6); }
-    .blog-card__img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--clr-border); }
+    .blog-card__img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--clr-border); margin-bottom: var(--space-4); }
     .blog-card__category { margin-top: var(--space-3); }
     .empty-state { text-align: center; padding: var(--space-16); color: var(--clr-text-muted); font-family: var(--font-mono); }
   </style>
@@ -25,11 +32,25 @@
     <div class="navbar__nav">
       <a href="../index.html#about" class="navbar__link">Hakkımda</a>
       <a href="../index.html#projects" class="navbar__link">Projeler</a>
+      <a href="index.html" class="navbar__link active">Blog</a>
       <a href="../cv/index.html" class="navbar__link">CV</a>
       <a href="../index.html#contact" class="navbar__link">İletişim</a>
     </div>
+    <button class="hamburger" id="hamburger" aria-label="Menü">
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+    </button>
   </div>
 </nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="../index.html#about" class="mobile-nav__link">Hakkımda</a>
+  <a href="../index.html#projects" class="mobile-nav__link">Projeler</a>
+  <a href="index.html" class="mobile-nav__link">Blog</a>
+  <a href="../cv/index.html" class="mobile-nav__link">CV</a>
+  <a href="../index.html#contact" class="mobile-nav__link">İletişim</a>
+</div>
 
 <section class="blog-page section">
   <div class="container">
@@ -49,6 +70,17 @@
     </div>
 
     <div class="blog-grid" id="blogGrid">
+      <a href="posts/wsl-uav-moving-platform-landing.html" class="card card--blog" data-category="uav robotics tutorial">
+        <img src="../assets/img/uav-landing/1.png" alt="WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi" class="blog-card__img" loading="lazy">
+        <div class="card__meta">
+          <span class="card__date">2026-12-05</span>
+          <span class="card__read-time">9 dk okuma</span>
+        </div>
+        <h3 class="card__title">WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi</h3>
+        <p class="card__desc">ROS Noetic, Gazebo 11, ArduPilot SITL ve ArUco ile hareketli platforma iniş simülasyonunu WSL2'ye taşıma sürecinde yaşanan sorunlar ve çözümler.</p>
+        <div class="blog-card__category"><span class="badge">UAV</span> <span class="badge--green badge">WSL2</span> <span class="badge--purple badge">ROS</span></div>
+      </a>
+
       <!-- Example post card -->
       <a href="posts/ros2-baslangic.html" class="card card--blog" data-category="robotics tutorial">
         <div style="height:200px;border-radius:var(--radius-lg);background:var(--gradient-subtle);border:1px solid var(--clr-border);display:flex;align-items:center;justify-content:center;color:var(--clr-text-muted);font-family:var(--font-mono);font-size:var(--fs-sm);margin-bottom:var(--space-4)">
@@ -84,6 +116,20 @@
   </div>
 </section>
 
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="border-top: none; padding-top: 0;">
+      <div class="footer__copy">© 2026 Harun Ensarioğlu. <span>Tüm hakları saklıdır.</span></div>
+      <div class="footer__socials">
+        <a href="https://github.com/HarunEnsar" target="_blank" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <script>
 document.querySelectorAll('.chip').forEach(chip => {
   chip.addEventListener('click', () => {
@@ -100,6 +146,21 @@ document.querySelectorAll('.chip').forEach(chip => {
     document.getElementById('emptyState').style.display = visibleCount === 0 ? '' : 'none';
   });
 });
+
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+if (hamburger && mobileNav) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    });
+  });
+}
 </script>
 </body>
 </html>

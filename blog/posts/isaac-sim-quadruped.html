@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Isaac Sim ile Quadruped Robot — Harun Ensarioğlu</title>
+  <meta name="description" content="NVIDIA Isaac Sim ortamında dört ayaklı robot simülasyonu ve RL ile yürüyüş öğrenme.">
+  <meta property="og:title" content="Isaac Sim ile Quadruped Robot Simülasyonu — Harun Ensarioğlu">
+  <meta property="og:description" content="NVIDIA Isaac Sim ortamında dört ayaklı robot simülasyonu ve RL ile yürüyüş öğrenme.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
   <link rel="stylesheet" href="../../assets/css/index.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/pages.css">
@@ -29,11 +34,27 @@
   <div class="container navbar__inner">
     <a href="../../index.html" class="navbar__logo">H<span>.</span>E</a>
     <div class="navbar__nav">
-      <a href="../index.html" class="navbar__link active">Blog</a>
+      <a href="../../index.html#about" class="navbar__link">Hakkımda</a>
       <a href="../../index.html#projects" class="navbar__link">Projeler</a>
+      <a href="../index.html" class="navbar__link active">Blog</a>
+      <a href="../../cv/index.html" class="navbar__link">CV</a>
+      <a href="../../index.html#contact" class="navbar__link">İletişim</a>
     </div>
+    <button class="hamburger" id="hamburger" aria-label="Menü">
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+    </button>
   </div>
 </nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="../../index.html#about" class="mobile-nav__link">Hakkımda</a>
+  <a href="../../index.html#projects" class="mobile-nav__link">Projeler</a>
+  <a href="../index.html" class="mobile-nav__link">Blog</a>
+  <a href="../../cv/index.html" class="mobile-nav__link">CV</a>
+  <a href="../../index.html#contact" class="mobile-nav__link">İletişim</a>
+</div>
 
 <article class="post">
   <div class="post__header">
@@ -75,5 +96,36 @@ agent.train(num_steps=10_000_000)</code></pre>
     <span></span>
   </div>
 </article>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="border-top: none; padding-top: 0;">
+      <div class="footer__copy">© 2026 Harun Ensarioğlu. <span>Tüm hakları saklıdır.</span></div>
+      <div class="footer__socials">
+        <a href="https://github.com/HarunEnsar" target="_blank" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+if (hamburger && mobileNav) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    });
+  });
+}
+</script>
 </body>
 </html>

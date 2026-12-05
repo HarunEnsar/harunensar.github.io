@@ -7,7 +7,12 @@
   <title>Harun Ensarioğlu — Robotic Software Developer</title>
   <meta name="description" content="Robotik Yazılım Geliştirici. AI, Computer Vision, Humanoid & Quadruped Robotics.">
   <meta property="og:title" content="Harun Ensarioğlu — Robotic Software Developer">
+  <meta property="og:description" content="Robotik Yazılım Geliştirici. Physical AI, Computer Vision, Humanoid & Quadruped Robotics, ROS, Isaac Sim, Gazebo.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://harunensarioglu.github.io/">
+  <meta property="og:image" content="https://harunensarioglu.github.io/my.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/index.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
@@ -327,11 +332,17 @@
             SITL.</p>
           <div class="card__badge-row">
             <span class="badge">ROS</span><span class="badge">Gazebo</span><span
-              class="badge--green badge">ArduPilot</span>
+              class="badge--green badge">ArduPilot</span><span class="badge--purple badge">WSL2</span>
           </div>
-          <div class="card__link-row">
-            <a href="https://github.com/HarunEnsar/moving_platform_uav_landing" target="_blank" class="card__link"><i
+          <div class="card__link-row" style="flex-wrap: wrap;">
+            <a href="https://github.com/HarunEnsar/moving_platform_uav_landing/tree/wsl" target="_blank" class="card__link"><i
                 class="fa-brands fa-github"></i> GitHub →</a>
+            <a href="blog/posts/wsl-uav-moving-platform-landing.html" class="card__link"
+              data-tr="&lt;i class='fa-solid fa-pen-nib'&gt;&lt;/i&gt; Blog Yazısı →"
+              data-en="&lt;i class='fa-solid fa-pen-nib'&gt;&lt;/i&gt; Blog Post →"><i
+                class="fa-solid fa-pen-nib"></i> Blog Yazısı →</a>
+            <a href="https://www.youtube.com/watch?v=7qoWE8ismxE" target="_blank" class="card__link"><i
+                class="fa-brands fa-youtube"></i> YouTube →</a>
           </div>
         </div>
         <div class="card card--project fade-in delay-3">
@@ -368,8 +379,75 @@
     </div>
   </section>
 
+  <!-- BLOG PREVIEW -->
+  <section class="section" id="blog">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-header__label" data-tr="Blog" data-en="Blog">Blog</div>
+        <h2 class="section-header__title" data-tr="Son &lt;span class='highlight'&gt;Yazılar&lt;/span&gt;"
+          data-en="Latest &lt;span class='highlight'&gt;Posts&lt;/span&gt;">Son <span class="highlight">Yazılar</span>
+        </h2>
+        <div class="section-header__line"></div>
+      </div>
+      <div class="blog-preview__grid">
+        <a href="blog/posts/wsl-uav-moving-platform-landing.html" class="card card--blog fade-in delay-1">
+          <div class="card__meta">
+            <span class="card__date">2026-12-05</span>
+            <span class="card__read-time" data-tr="9 dk okuma" data-en="9 min read">9 dk okuma</span>
+          </div>
+          <h3 class="card__title" data-tr="WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi"
+            data-en="Autonomous UAV Landing on Moving Platform in WSL2">WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi</h3>
+          <p class="card__desc"
+            data-tr="ROS Noetic, Gazebo 11, ArduPilot SITL ve ArUco ile hareketli platforma iniş simülasyonunu WSL2'ye taşıma sürecinde yaşanan sorunlar ve çözümler."
+            data-en="Challenges and solutions when porting a ROS Noetic, Gazebo 11, ArduPilot SITL, and ArUco moving-platform UAV landing simulation to WSL2.">
+            ROS Noetic, Gazebo 11, ArduPilot SITL ve ArUco ile hareketli platforma iniş simülasyonunu WSL2'ye taşıma sürecinde yaşanan sorunlar ve çözümler.</p>
+          <div class="card__badge-row" style="margin-top: var(--space-4);">
+            <span class="badge">UAV</span><span class="badge--green badge">WSL2</span><span class="badge--purple badge">ROS</span>
+          </div>
+        </a>
+
+        <a href="blog/posts/ros2-baslangic.html" class="card card--blog fade-in delay-2">
+          <div class="card__meta">
+            <span class="card__date">2025-06-20</span>
+            <span class="card__read-time" data-tr="5 dk okuma" data-en="5 min read">5 dk okuma</span>
+          </div>
+          <h3 class="card__title" data-tr="ROS 2 ile Başlangıç Rehberi" data-en="Getting Started with ROS 2">ROS 2 ile Başlangıç Rehberi</h3>
+          <p class="card__desc"
+            data-tr="Robot Operating System 2'ye giriş. Temel kavramlar, kurulum ve ilk node oluşturma."
+            data-en="Introduction to Robot Operating System 2. Core concepts, installation, and creating your first node.">
+            Robot Operating System 2'ye giriş. Temel kavramlar, kurulum ve ilk node oluşturma.</p>
+          <div class="card__badge-row" style="margin-top: var(--space-4);">
+            <span class="badge" data-tr="Robotik" data-en="Robotics">Robotik</span><span class="badge--green badge">Tutorial</span>
+          </div>
+        </a>
+
+        <a href="blog/posts/isaac-sim-quadruped.html" class="card card--blog fade-in delay-3">
+          <div class="card__meta">
+            <span class="card__date">2025-06-15</span>
+            <span class="card__read-time" data-tr="8 dk okuma" data-en="8 min read">8 dk okuma</span>
+          </div>
+          <h3 class="card__title" data-tr="Isaac Sim ile Quadruped Robot Simülasyonu"
+            data-en="Quadruped Robot Simulation with Isaac Sim">Isaac Sim ile Quadruped Robot Simülasyonu</h3>
+          <p class="card__desc"
+            data-tr="NVIDIA Isaac Sim ortamında dört ayaklı robot simülasyonu ve RL ile yürüyüş öğrenme."
+            data-en="Quadruped robot simulation in NVIDIA Isaac Sim and locomotion learning with Reinforcement Learning.">
+            NVIDIA Isaac Sim ortamında dört ayaklı robot simülasyonu ve RL ile yürüyüş öğrenme.</p>
+          <div class="card__badge-row" style="margin-top: var(--space-4);">
+            <span class="badge--purple badge">AI</span><span class="badge" data-tr="Robotik" data-en="Robotics">Robotik</span>
+          </div>
+        </a>
+      </div>
+      <div class="blog-preview__more fade-in">
+        <a href="blog/index.html" class="btn btn--outline"
+          data-tr="Tüm Yazıları Gör &lt;i class='fa-solid fa-arrow-right'&gt;&lt;/i&gt;"
+          data-en="View All Posts &lt;i class='fa-solid fa-arrow-right'&gt;&lt;/i&gt;">Tüm Yazıları Gör <i
+            class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
-  <section class="section" id="contact">
+  <section class="section section--alt" id="contact">
     <div class="container">
       <div class="section-header fade-in">
         <div class="section-header__label" data-tr="İletişim" data-en="Contact">İletişim</div>
@@ -399,6 +477,13 @@
             <div class="contact__item-text">
               <h4>LinkedIn</h4>
               <p>/in/harun-ensarioğlu</p>
+            </div>
+          </a>
+          <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" class="contact__item">
+            <div class="contact__item-icon"><i class="fa-brands fa-youtube"></i></div>
+            <div class="contact__item-text">
+              <h4>YouTube</h4>
+              <p>@harunensarioglu1899</p>
             </div>
           </a>
           <div class="contact__item">
@@ -469,14 +554,16 @@
                 class="fa-brands fa-github"></i></a>
             <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" class="social-icon"
               aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" class="social-icon"
+              aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
             <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i
                 class="fa-solid fa-envelope"></i></a>
           </div>
         </div>
       </div>
       <div class="footer__bottom">
-        <div class="footer__copy" data-tr="© 2025 Harun Ensarioğlu. &lt;span&gt;Tüm hakları saklıdır.&lt;/span&gt;"
-          data-en="© 2025 Harun Ensarioğlu. &lt;span&gt;All rights reserved.&lt;/span&gt;">© 2025 Harun Ensarioğlu.
+        <div class="footer__copy" data-tr="© 2026 Harun Ensarioğlu. &lt;span&gt;Tüm hakları saklıdır.&lt;/span&gt;"
+          data-en="© 2026 Harun Ensarioğlu. &lt;span&gt;All rights reserved.&lt;/span&gt;">© 2026 Harun Ensarioğlu.
           <span>Tüm hakları saklıdır.</span>
         </div>
         <div class="footer__made">Made by Harun Ensarioğlu</div>
