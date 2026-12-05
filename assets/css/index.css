@@ -93,6 +93,39 @@
   --section-padding: var(--space-32) var(--space-8);
 }
 
+/* Light Theme Overrides */
+[data-theme="light"] {
+  --clr-bg:          #F5F7FB;
+  --clr-surface:     #FFFFFF;
+  --clr-surface-2:   #E8EEF6;
+  --clr-border:      rgba(15, 23, 42, 0.12);
+  --clr-border-glow: rgba(2, 132, 199, 0.45);
+
+  --clr-cyan:        #0284C7;
+  --clr-cyan-dim:    rgba(2, 132, 199, 0.12);
+  --clr-purple:      #6D28D9;
+  --clr-purple-dim:  rgba(109, 40, 217, 0.12);
+  --clr-green:       #059669;
+
+  --gradient-main:   linear-gradient(135deg, #0284C7, #6D28D9);
+  --gradient-subtle: linear-gradient(135deg, rgba(2,132,199,0.08), rgba(109,40,217,0.08));
+
+  --clr-text-primary:   #0F172A;
+  --clr-text-secondary: #475569;
+  --clr-text-muted:     #64748B;
+
+  --shadow-cyan:   0 8px 24px rgba(2, 132, 199, 0.16);
+  --shadow-purple: 0 8px 24px rgba(109, 40, 217, 0.16);
+  --shadow-card:   0 6px 24px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --glow-text-cyan: 0 0 18px rgba(2, 132, 199, 0.25);
+}
+
+[data-theme="light"] body::before {
+  background-image:
+    linear-gradient(rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+}
+
 /* --------------------------------------------------------------------------
    3. CSS Reset
    -------------------------------------------------------------------------- */

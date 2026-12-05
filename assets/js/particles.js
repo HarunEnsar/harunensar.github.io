@@ -101,11 +101,14 @@
     }
 
     draw() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       const isCyan = this.colorType === 'cyan';
-      const color = isCyan ? '0, 229, 255' : '124, 58, 237';
-      ctx.shadowColor = `rgba(${color}, 0.9)`;
-      ctx.shadowBlur = 10;
-      ctx.fillStyle = `rgba(${color}, 0.85)`;
+      const color = isLight
+        ? (isCyan ? '2, 132, 199' : '109, 40, 217')
+        : (isCyan ? '0, 229, 255' : '124, 58, 237');
+      ctx.shadowColor = `rgba(${color}, ${isLight ? 0.45 : 0.9})`;
+      ctx.shadowBlur = isLight ? 6 : 10;
+      ctx.fillStyle = `rgba(${color}, ${isLight ? 0.75 : 0.85})`;
       ctx.beginPath();
       if (this.type === 'circle') {
         ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
@@ -145,10 +148,12 @@
             if (md < MOUSE_RADIUS) opacity += (1 - md / MOUSE_RADIUS) * 0.4;
           }
 
+          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+          const lineRgb = isLight ? '2, 132, 199' : '0, 229, 255';
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(0, 229, 255, ${Math.min(opacity, 0.6)})`;
+          ctx.strokeStyle = `rgba(${lineRgb}, ${Math.min(opacity, 0.6)})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
 

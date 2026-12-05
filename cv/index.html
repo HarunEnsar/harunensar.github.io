@@ -30,6 +30,11 @@
       <a href="../blog/index.html" class="navbar__link">Blog</a>
       <a href="../index.html#contact" class="navbar__link">İletişim</a>
     </div>
+    <div class="navbar__actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Gündüz moduna geç" title="Gündüz moduna geç">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -60,6 +65,7 @@
   </div>
 </section>
 
+<script src="../assets/js/theme.js"></script>
 <script>
 function showCV(lang) {
   document.getElementById('cvTR').classList.toggle('active', lang === 'tr');

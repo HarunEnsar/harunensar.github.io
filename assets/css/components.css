@@ -131,6 +131,102 @@
   color: var(--clr-bg);
 }
 
+/* Theme toggle button */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-cyan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--clr-cyan);
+  background: var(--clr-cyan-dim);
+  transform: rotate(15deg);
+}
+
+/* Light theme component surfaces */
+[data-theme="light"] .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+[data-theme="light"] .mobile-nav {
+  background: rgba(245, 247, 251, 0.97);
+}
+
+[data-theme="light"] .card,
+[data-theme="light"] .timeline__content,
+[data-theme="light"] .stat-card,
+[data-theme="light"] .contact__item {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="light"] .btn--primary,
+[data-theme="light"] .lang-btn.active {
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .badge--purple {
+  color: #6D28D9;
+}
+
+[data-theme="light"] .badge--green {
+  background: rgba(5, 150, 105, 0.12);
+  border-color: rgba(5, 150, 105, 0.25);
+  color: #047857;
+}
+
+[data-theme="light"] .hero__name .last {
+  text-shadow: 0 0 24px rgba(2, 132, 199, 0.25);
+}
+
+[data-theme="light"] .terminal {
+  background: #0F172A;
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+[data-theme="light"] .terminal__header {
+  background: #1E293B;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] .terminal__body {
+  color: #CBD5E1;
+}
+
+[data-theme="light"] .terminal__cmd {
+  color: #F8FAFC;
+}
+
+[data-theme="light"] .terminal__prompt {
+  color: #38BDF8;
+}
+
+[data-theme="light"] .terminal__output {
+  color: #34D399;
+}
+
+[data-theme="light"] .post__table {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="light"] .post__body pre {
+  background: #0F172A;
+}
+
+[data-theme="light"] .post__body pre code {
+  color: #E2E8F0;
+}
+
 /* Hamburger */
 .hamburger {
   display: none;
