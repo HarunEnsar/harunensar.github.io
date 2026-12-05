@@ -461,11 +461,14 @@
   justify-content: center;
   gap: var(--space-3);
   padding: var(--space-3);
+  height: 190px;
 }
 
 .card__media--phones img {
   height: 100%;
+  max-height: 166px;
   width: auto;
+  max-width: 30%;
   border-radius: var(--radius-md);
   border: 1px solid var(--clr-border);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
