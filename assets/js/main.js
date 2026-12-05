@@ -105,4 +105,59 @@
       applyLanguage(savedLang);
     }
   } catch (e) {}
+
+  // Gentle auto-scroll from Hero to Projects after intro (cancelled on any user interaction)
+  (function initHeroAutoScroll() {
+    const target = document.getElementById('projects');
+    if (!target || window.location.hash || window.scrollY > 10) return;
+
+    let cancelled = false;
+    let rafId = null;
+
+    const cancel = () => {
+      cancelled = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      cleanup();
+    };
+
+    const cleanup = () => {
+      window.removeEventListener('wheel', cancel);
+      window.removeEventListener('touchstart', cancel);
+      window.removeEventListener('keydown', cancel);
+      window.removeEventListener('pointerdown', cancel);
+    };
+
+    window.addEventListener('wheel', cancel, { passive: true });
+    window.addEventListener('touchstart', cancel, { passive: true });
+    window.addEventListener('keydown', cancel);
+    window.addEventListener('pointerdown', cancel);
+
+    setTimeout(() => {
+      if (cancelled || window.scrollY > 10) { cleanup(); return; }
+
+      const startY = window.scrollY;
+      const targetY = Math.max(0, target.getBoundingClientRect().top + startY - 72);
+      const distance = targetY - startY;
+      const duration = 950;
+      const startTime = performance.now();
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function step(now) {
+        if (cancelled) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          cleanup();
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    }, 1800);
+  })();
 })();

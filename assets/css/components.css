@@ -416,6 +416,62 @@
   cursor: pointer;
 }
 
+.card__media {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+  background: var(--gradient-subtle);
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.card:hover .card__media img {
+  transform: scale(1.04);
+}
+
+.card__media--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-cyan);
+  font-size: 3rem;
+}
+
+.card__media--placeholder i {
+  opacity: 0.35;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.card:hover .card__media--placeholder i {
+  transform: scale(1.08);
+  opacity: 0.6;
+}
+
+.card__media--phones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.card__media--phones img {
+  height: 100%;
+  width: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--clr-border);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  object-fit: cover;
+}
+
 .card__badge-row {
   display: flex;
   flex-wrap: wrap;
