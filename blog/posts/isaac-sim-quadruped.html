@@ -92,13 +92,13 @@
   <div class="post__body">
     <p>NVIDIA Isaac Sim, fizik tabanlı robotik simülasyonlar için güçlü bir platformdur. Bu yazıda dört ayaklı (quadruped) robot simülasyonu ve Reinforcement Learning ile yürüyüş öğrenme sürecini anlatacağım.</p>
 
-    <h2>>_ Isaac Sim Nedir?</h2>
+    <h2>Isaac Sim Nedir?</h2>
     <p>Isaac Sim, NVIDIA Omniverse platformu üzerine kurulu, yüksek doğrulukta fizik simülasyonu sunan bir robot simülasyon ortamıdır. PhysX motoru ile gerçekçi robot-çevre etkileşimi sağlar.</p>
 
-    <h2>>_ Quadruped Robot Modeli</h2>
+    <h2>Quadruped Robot Modeli</h2>
     <p>Anymal, Unitree Go1 gibi popüler quadruped robotlar Isaac Sim'de hazır URDF/USD modelleri olarak bulunur. Simülasyonda bu robotlara <code>JointPositionController</code> ile eklem kontrolü uygulanır.</p>
 
-    <h2>>_ Reinforcement Learning ile Locomotion</h2>
+    <h2>Reinforcement Learning ile Locomotion</h2>
     <p>Isaac Gym / Isaac Lab ile paralel ortamlarda RL eğitimi yapılır. PPO (Proximal Policy Optimization) algoritması ile robotun yürüyüş politikası öğrenilir:</p>
     <pre><code># Isaac Lab RL training example
 from omni.isaac.lab.envs import ManagerBasedRLEnv
@@ -109,7 +109,7 @@ agent.train(num_steps=10_000_000)</code></pre>
 
     <p>Eğitim sonrası öğrenilen politika gerçek robota <strong>sim-to-real transfer</strong> ile aktarılır. Bu süreçte domain randomization kritik öneme sahiptir.</p>
 
-    <h2>>_ Sonuç</h2>
+    <h2>Sonuç</h2>
     <p>Isaac Sim, quadruped robot geliştirme için endüstri standardı haline gelmiştir. RL ile locomotion öğrenme, gerçek dünyada başarılı sonuçlar vermektedir.</p>
   </div>
 

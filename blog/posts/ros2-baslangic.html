@@ -93,16 +93,16 @@
   <div class="post__body">
     <p>Robot Operating System (ROS), robotik yazılım geliştirme dünyasının en önemli araçlarından biridir. Bu yazıda ROS 2'ye giriş yapacağız.</p>
 
-    <h2>>_ ROS 2 Nedir?</h2>
+    <h2>ROS 2 Nedir?</h2>
     <p>ROS 2, robotik uygulamalar için açık kaynaklı bir middleware framework'üdür. DDS (Data Distribution Service) üzerine kurulu olan ROS 2, gerçek zamanlı iletişim ve cross-platform desteği sağlar.</p>
 
-    <h2>>_ Kurulum</h2>
+    <h2>Kurulum</h2>
     <p>Ubuntu 22.04 üzerinde ROS 2 Humble kurulumu:</p>
     <pre><code>sudo apt update && sudo apt install ros-humble-desktop
 source /opt/ros/humble/setup.bash
 echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc</code></pre>
 
-    <h2>>_ İlk Node</h2>
+    <h2>İlk Node</h2>
     <p>Python ile basit bir publisher node oluşturalım:</p>
     <pre><code>import rclpy
 from rclpy.node import Node
@@ -129,7 +129,7 @@ if __name__ == '__main__':
 
     <p>Bu basit node, 0.5 saniyede bir <code>topic</code> kanalına mesaj yayınlar. Robotik projelerinizde sensör verisi, kontrol komutları ve daha fazlası için bu yapıyı genişletebilirsiniz.</p>
 
-    <h2>>_ Sonraki Adımlar</h2>
+    <h2>Sonraki Adımlar</h2>
     <p>Bir sonraki yazıda <strong>Gazebo ile simülasyon</strong> ve <strong>MoveIt ile hareket planlama</strong> konularını ele alacağız.</p>
   </div>
 

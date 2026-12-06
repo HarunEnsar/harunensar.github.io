@@ -38,9 +38,9 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/index.css?v=20261205">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261205">
-  <link rel="stylesheet" href="assets/css/pages.css?v=20261205">
+  <link rel="stylesheet" href="assets/css/index.css?v=20261206f">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261206f">
+  <link rel="stylesheet" href="assets/css/pages.css?v=20261206f">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
@@ -151,23 +151,34 @@
       </div>
       <div class="projects__grid">
         <div class="card card--project fade-in delay-1">
-          <div class="card__media card__media--placeholder">
-            <i class="fa-solid fa-helicopter"></i>
+          <div class="card__media">
+            <video src="assets/videos/asimov1_showcase_final_hd.mp4" autoplay loop muted playsinline preload="metadata"></video>
           </div>
-          <h3 class="card__title" data-tr="NMPC vs PID — İHA Yönsel Kararlılık"
-            data-en="NMPC vs PID — UAV Directional Stability">NMPC vs PID — İHA Yönsel Kararlılık</h3>
+          <h3 class="card__title" data-tr="İnsansı Robot Tüm-Vücut Hareket Takibi &amp; RL"
+            data-en="Humanoid Whole-Body Motion Tracking &amp; RL">İnsansı Robot Tüm-Vücut Hareket Takibi &amp; RL</h3>
           <p class="card__desc"
-            data-tr="TÜBİTAK 2209-A projesi. Dört rotorlu İHA modelinde NMPC ve PID kontrol yöntemlerinin karşılaştırması. Simülasyon ve gerçek zamanlı deneyler."
-            data-en="TÜBİTAK 2209-A project. Comparison of NMPC and PID control methods in a quadrotor UAV model. Simulation and real-time experiments.">
-            TÜBİTAK 2209-A projesi. Dört rotorlu İHA modelinde NMPC ve PID kontrol yöntemlerinin karşılaştırması.
-            Simülasyon ve gerçek zamanlı deneyler.</p>
+            data-tr="Devam eden proje. 25-DOF insansı robot için MuJoCo ortamında tüm-vücut hareket takibi, retargeting ve durum makinesi (FSM) tabanlı davranış geçişleri üzerine RL çalışması."
+            data-en="Ongoing project. Reinforcement learning study on whole-body motion tracking, retargeting, and FSM-based behavior transitions for a 25-DOF humanoid robot in MuJoCo.">
+            Devam eden proje. 25-DOF insansı robot için MuJoCo ortamında tüm-vücut hareket takibi, retargeting ve durum
+            makinesi (FSM) tabanlı davranış geçişleri üzerine RL çalışması.</p>
           <div class="card__badge-row">
-            <span class="badge">NMPC</span><span class="badge">PID</span><span class="badge--purple badge">UAV</span>
+            <span class="badge--green badge" data-tr="Devam Ediyor" data-en="In Progress">Devam Ediyor</span><span
+              class="badge--purple badge">Humanoid RL</span><span class="badge">MuJoCo</span><span
+              class="badge">Physical AI</span>
+          </div>
+          <div class="card__link-row">
+            <a href="blog/posts/humanoid-rl-motion-tracking.html" class="card__link"
+              data-tr="&lt;i class='fa-solid fa-pen-nib'&gt;&lt;/i&gt; Blog Yazısı →"
+              data-en="&lt;i class='fa-solid fa-pen-nib'&gt;&lt;/i&gt; Blog Post →"><i
+                class="fa-solid fa-pen-nib"></i> Blog Yazısı →</a>
           </div>
         </div>
         <div class="card card--project fade-in delay-2">
-          <div class="card__media">
-            <img src="assets/img/uav-landing/1.png" alt="Hareketli Platforma İHA İnişi — Gazebo Simülasyonu" loading="lazy">
+          <div class="card__media card__media--slideshow">
+            <img src="assets/img/uav-landing/1.png" alt="Hareketli Platforma İHA İnişi — 1. Kalkış ve Yaklaşma" loading="lazy">
+            <img src="assets/img/uav-landing/2.png" alt="Hareketli Platforma İHA İnişi — 2. ArUco Tespiti" loading="lazy">
+            <img src="assets/img/uav-landing/3.png" alt="Hareketli Platforma İHA İnişi — 3. Hizalama ve Alçalma" loading="lazy">
+            <img src="assets/img/uav-landing/4.png" alt="Hareketli Platforma İHA İnişi — 4. Hassas İniş" loading="lazy">
           </div>
           <h3 class="card__title" data-tr="Hareketli Platforma İHA İnişi" data-en="UAV Landing on Moving Platform">
             Hareketli Platforma İHA İnişi</h3>
@@ -192,8 +203,25 @@
           </div>
         </div>
         <div class="card card--project fade-in delay-3">
-          <div class="card__media card__media--placeholder">
-            <i class="fa-solid fa-trophy"></i>
+          <div class="card__media card__media--slideshow-2">
+            <img src="assets/img/2209/image.png" alt="NMPC vs PID — TÜBİTAK 2209-A İHA Yönsel Kararlılık Projesi" style="object-fit: contain; padding: var(--space-2);" loading="lazy">
+            <img src="assets/img/2209/2209_post.png" alt="TÜBİTAK 2209-A Projesi Görseli" style="object-fit: contain; padding: var(--space-2);" loading="lazy">
+          </div>
+          <h3 class="card__title" data-tr="NMPC vs PID — İHA Yönsel Kararlılık"
+            data-en="NMPC vs PID — UAV Directional Stability">NMPC vs PID — İHA Yönsel Kararlılık</h3>
+          <p class="card__desc"
+            data-tr="TÜBİTAK 2209-A programı tarafından desteklenen araştırma projesi. Dört rotorlu İHA modelinde NMPC ve PID kontrol yöntemlerinin karşılaştırması. Simülasyon ve gerçek zamanlı deneyler."
+            data-en="Research project funded by the TÜBİTAK 2209-A program. Comparison of NMPC and PID control methods in a quadrotor UAV model with simulation and real-time experiments.">
+            TÜBİTAK 2209-A programı tarafından desteklenen araştırma projesi. Dört rotorlu İHA modelinde NMPC ve PID kontrol yöntemlerinin karşılaştırması.
+            Simülasyon ve gerçek zamanlı deneyler.</p>
+          <div class="card__badge-row">
+            <span class="badge--green badge" data-tr="TÜBİTAK 2209-A Destekli" data-en="TÜBİTAK 2209-A Funded">TÜBİTAK 2209-A Destekli</span><span
+              class="badge">NMPC</span><span class="badge">PID</span><span class="badge--purple badge">UAV</span>
+          </div>
+        </div>
+        <div class="card card--project fade-in delay-4">
+          <div class="card__media">
+            <img src="assets/img/teknofest/teknofest_2023_izmir.png" alt="TEKNOFEST 2023 İzmir" style="object-fit: contain; padding: var(--space-2);" loading="lazy">
           </div>
           <h3 class="card__title" data-tr="TEKNOFEST Yarışmaları" data-en="TEKNOFEST Competitions">TEKNOFEST Yarışmaları
           </h3>
@@ -206,7 +234,7 @@
               class="badge--green badge">AI</span>
           </div>
         </div>
-        <div class="card card--project fade-in delay-4">
+        <div class="card card--project fade-in delay-5">
           <div class="card__media card__media--phones">
             <img src="assets/img/explore-turkiye/1.jpg" alt="Explore Türkiye Ekran 1" loading="lazy">
             <img src="assets/img/explore-turkiye/2.jpg" alt="Explore Türkiye Ekran 2" loading="lazy">
@@ -442,7 +470,24 @@
         <div class="section-header__line"></div>
       </div>
       <div class="blog-preview__grid">
-        <a href="blog/posts/wsl-uav-moving-platform-landing.html" class="card card--blog fade-in delay-1">
+        <a href="blog/posts/humanoid-rl-motion-tracking.html" class="card card--blog fade-in delay-1">
+          <div class="card__meta">
+            <span class="card__date">2026-12-06</span>
+            <span class="card__read-time" data-tr="8 dk okuma" data-en="8 min read">8 dk okuma</span>
+          </div>
+          <h3 class="card__title" data-tr="İnsansı Robotlarda Tüm-Vücut Hareket Takibi ve RL Deneyimlerim"
+            data-en="Whole-Body Motion Tracking &amp; RL Lessons on Humanoid Robots">İnsansı Robotlarda Tüm-Vücut Hareket Takibi ve RL Deneyimlerim</h3>
+          <p class="card__desc"
+            data-tr="GTX 1650 (4 GB VRAM) + WSL2 üzerinde 280.3M adımlık RL eğitimi, ayna-simetrik yürüyüş, 3-politikalı FSM geçişleri ve otomatik düşme koruması."
+            data-en="280.3M-step humanoid RL on GTX 1650 (4 GB VRAM) + WSL2: mirror-symmetric walking, 3-policy FSM transitions, and automatic fall-damping safety.">
+            GTX 1650 (4 GB VRAM) + WSL2 üzerinde 280.3M adımlık RL eğitimi, ayna-simetrik yürüyüş, 3-politikalı FSM geçişleri ve otomatik düşme koruması.</p>
+          <div class="card__badge-row" style="margin-top: var(--space-4);">
+            <span class="badge--green badge" data-tr="Devam Ediyor" data-en="In Progress">Devam Ediyor</span><span
+              class="badge--purple badge">Physical AI</span><span class="badge">RL</span>
+          </div>
+        </a>
+
+        <a href="blog/posts/wsl-uav-moving-platform-landing.html" class="card card--blog fade-in delay-2">
           <div class="card__meta">
             <span class="card__date">2026-12-05</span>
             <span class="card__read-time" data-tr="9 dk okuma" data-en="9 min read">9 dk okuma</span>
@@ -458,7 +503,7 @@
           </div>
         </a>
 
-        <a href="blog/posts/ros2-baslangic.html" class="card card--blog fade-in delay-2">
+        <a href="blog/posts/ros2-baslangic.html" class="card card--blog fade-in delay-3">
           <div class="card__meta">
             <span class="card__date">2025-06-20</span>
             <span class="card__read-time" data-tr="5 dk okuma" data-en="5 min read">5 dk okuma</span>
@@ -470,22 +515,6 @@
             Robot Operating System 2'ye giriş. Temel kavramlar, kurulum ve ilk node oluşturma.</p>
           <div class="card__badge-row" style="margin-top: var(--space-4);">
             <span class="badge" data-tr="Robotik" data-en="Robotics">Robotik</span><span class="badge--green badge">Tutorial</span>
-          </div>
-        </a>
-
-        <a href="blog/posts/isaac-sim-quadruped.html" class="card card--blog fade-in delay-3">
-          <div class="card__meta">
-            <span class="card__date">2025-06-15</span>
-            <span class="card__read-time" data-tr="8 dk okuma" data-en="8 min read">8 dk okuma</span>
-          </div>
-          <h3 class="card__title" data-tr="Isaac Sim ile Quadruped Robot Simülasyonu"
-            data-en="Quadruped Robot Simulation with Isaac Sim">Isaac Sim ile Quadruped Robot Simülasyonu</h3>
-          <p class="card__desc"
-            data-tr="NVIDIA Isaac Sim ortamında dört ayaklı robot simülasyonu ve RL ile yürüyüş öğrenme."
-            data-en="Quadruped robot simulation in NVIDIA Isaac Sim and locomotion learning with Reinforcement Learning.">
-            NVIDIA Isaac Sim ortamında dört ayaklı robot simülasyonu ve RL ile yürüyüş öğrenme.</p>
-          <div class="card__badge-row" style="margin-top: var(--space-4);">
-            <span class="badge--purple badge">AI</span><span class="badge" data-tr="Robotik" data-en="Robotics">Robotik</span>
           </div>
         </a>
       </div>
@@ -623,12 +652,25 @@
     </div>
   </footer>
 
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+    <div class="project-modal__dialog">
+      <button type="button" class="project-modal__close" id="projectModalClose" aria-label="Kapat">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="project-modal__title" id="projectModalTitle"></h3>
+      <p class="project-modal__desc" id="projectModalDesc"></p>
+      <div class="project-modal__badges" id="projectModalBadges"></div>
+      <div class="project-modal__links" id="projectModalLinks"></div>
+    </div>
+  </div>
+
   <!-- SCROLL TO TOP -->
   <button class="scroll-top" id="scrollTop" aria-label="Yukarı"><i class="fa-solid fa-chevron-up"></i></button>
 
-  <script src="assets/js/theme.js?v=20261205"></script>
-  <script src="assets/js/particles.js?v=20261205"></script>
-  <script src="assets/js/main.js?v=20261205"></script>
+  <script src="assets/js/theme.js?v=20261206e"></script>
+  <script src="assets/js/particles.js?v=20261206e"></script>
+  <script src="assets/js/main.js?v=20261206e"></script>
 </body>
 
 </html>

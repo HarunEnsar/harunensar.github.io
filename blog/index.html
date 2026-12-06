@@ -27,9 +27,9 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="../assets/css/index.css?v=20261205">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261205">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=20261205">
+  <link rel="stylesheet" href="../assets/css/index.css?v=20261206f">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261206f">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261206f">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     .blog-page { padding-top: 100px; min-height: 100vh; }
@@ -90,6 +90,17 @@
     </div>
 
     <div class="blog-grid" id="blogGrid">
+      <a href="posts/humanoid-rl-motion-tracking.html" class="card card--blog" data-category="robotics ai">
+        <video src="../assets/videos/asimov1_showcase_final_hd.mp4" class="blog-card__img" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="card__meta">
+          <span class="card__date">2026-12-06</span>
+          <span class="card__read-time">8 dk okuma</span>
+        </div>
+        <h3 class="card__title">İnsansı Robotlarda Tüm-Vücut Hareket Takibi ve RL Deneyimlerim</h3>
+        <p class="card__desc">GTX 1650 (4 GB VRAM) + WSL2 üzerinde 280.3M adımlık RL eğitimi, ayna-simetrik yürüyüş, 3-politikalı FSM geçişleri ve otomatik düşme koruması.</p>
+        <div class="blog-card__category"><span class="badge--green badge">Devam Ediyor</span> <span class="badge--purple badge">Physical AI</span> <span class="badge">Robotik</span></div>
+      </a>
+
       <a href="posts/wsl-uav-moving-platform-landing.html" class="card card--blog" data-category="uav robotics tutorial">
         <img src="../assets/img/uav-landing/1.png" alt="WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi" class="blog-card__img" loading="lazy">
         <div class="card__meta">
@@ -103,9 +114,7 @@
 
       <!-- Example post card -->
       <a href="posts/ros2-baslangic.html" class="card card--blog" data-category="robotics tutorial">
-        <div style="height:200px;border-radius:var(--radius-lg);background:var(--gradient-subtle);border:1px solid var(--clr-border);display:flex;align-items:center;justify-content:center;color:var(--clr-text-muted);font-family:var(--font-mono);font-size:var(--fs-sm);margin-bottom:var(--space-4)">
-          <i class="fa-solid fa-robot" style="font-size:3rem;opacity:.3"></i>
-        </div>
+        <img src="../assets/img/blog-covers/ros2-humble.png" alt="ROS 2 Humble Resmi Görseli" class="blog-card__img" style="object-fit:contain;padding:16px;background:#0F172A" loading="lazy">
         <div class="card__meta">
           <span class="card__date">2025-06-20</span>
           <span class="card__read-time">5 dk okuma</span>
@@ -116,9 +125,7 @@
       </a>
 
       <a href="posts/isaac-sim-quadruped.html" class="card card--blog" data-category="robotics ai">
-        <div style="height:200px;border-radius:var(--radius-lg);background:var(--gradient-subtle);border:1px solid var(--clr-border);display:flex;align-items:center;justify-content:center;color:var(--clr-text-muted);font-family:var(--font-mono);font-size:var(--fs-sm);margin-bottom:var(--space-4)">
-          <i class="fa-solid fa-paw" style="font-size:3rem;opacity:.3"></i>
-        </div>
+        <img src="../assets/img/blog-covers/isaac-quadruped.jpg" alt="NVIDIA Isaac Sim / Isaac Lab ANYmal-C Quadruped Simülasyonu" class="blog-card__img" loading="lazy">
         <div class="card__meta">
           <span class="card__date">2025-06-15</span>
           <span class="card__read-time">8 dk okuma</span>

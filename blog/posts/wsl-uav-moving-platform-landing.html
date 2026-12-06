@@ -36,9 +36,9 @@
     "keywords": ["WSL2", "ROS Noetic", "Gazebo", "ArduPilot SITL", "ArUco", "UAV", "PID", "Moving Platform Landing"]
   }
   </script>
-  <link rel="stylesheet" href="../../assets/css/index.css?v=20261205">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261205">
-  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261205">
+  <link rel="stylesheet" href="../../assets/css/index.css?v=20261206b">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261206b">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261206b">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     .post { padding-top: 100px; max-width: 820px; margin: 0 auto; padding-inline: var(--space-8); }
@@ -153,7 +153,7 @@
       </a>
     </div>
 
-    <h2>&gt;_ Sistem Algoritması ve Akış</h2>
+    <h2>Sistem Algoritması ve Akış</h2>
     <p>Sistem; İHA'nın kalkışı, hareketli Husky UGV platformunun üzerine konumlanması, kamera görüntüsünden ArUco işaretleyicisinin tespiti, özel PID kontrolcüsüyle hizalanarak alçalma ve irtifa eşiğine ulaşıldığında motorların kapatılması adımlarından oluşuyor:</p>
 
     <figure class="post__figure">
@@ -161,7 +161,7 @@
       <figcaption>Hareketli platforma otonom İHA inişi algoritma akış şeması</figcaption>
     </figure>
 
-    <h2>&gt;_ 1. WSL2 / WSLg Grafik Performansı ve 1000Hz Fizik Tuzağı</h2>
+    <h2>1. WSL2 / WSLg Grafik Performansı ve 1000Hz Fizik Tuzağı</h2>
     <p>WSL2 üzerinde Gazebo'yu ilk açtığımda en büyük problem düşük FPS ve ciddi takılmalardı. Bunun temel sebebi OpenGL'in yazılımsal render (<code>LIBGL_ALWAYS_SOFTWARE</code>) moduna düşmesi ve Gazebo'nun her açılışta online model veritabanını taramasıydı.</p>
 
     <p>Performansı düzeltmek için <code>start_simulation.sh</code> içine WSLg donanım hızlandırma ayarlarını ekledim, gölgeleri ve ağır shader'ları kapattım, online model aramasını devre dışı bıraktım:</p>
@@ -181,7 +181,7 @@ export SVGA_VGPU10=0</code></pre>
       <p><strong>Kritik Ders — Fizik Oranını Düşürmeyin:</strong> FPS kazanmak için <code>runway.world</code> içindeki Gazebo fizik güncelleme oranını düşürmeyi denediğimde, ArduPilot SITL tarafında drone'un yerde kendi kendine kayması (<em>slipping</em>) sorunu ortaya çıktı. ArduPilot Gazebo eklentisi zamanlama konusunda hassas olduğu için fizik oranını tekrar <code>1000Hz</code> değerine geri almak gerekti.</p>
     </div>
 
-    <h2>&gt;_ 2. Bağlantı Mimarisi: SITL → MAVProxy → DroneKit</h2>
+    <h2>2. Bağlantı Mimarisi: SITL → MAVProxy → DroneKit</h2>
     <p>WSL2 tarafında en çok zaman alan sorunlardan biri <code>[Errno 114] Operation already in progress</code> ve DroneKit <code>wait_ready=True</code> timeout hataları oldu. Doğrudan DroneKit ile SITL'in <code>TCP 5760</code> portuna bağlanmak parametre senkronizasyonunda takılmalara yol açıyordu.</p>
 
     <p>Çözüm, araya <strong>MAVProxy</strong>'yi köprü olarak koymak ve arka planda çökmemesi için <code>--daemon --non-interactive</code> bayraklarıyla başlatmak oldu:</p>
@@ -221,7 +221,7 @@ export SVGA_VGPU10=0</code></pre>
 
     <p>Buradaki ince detay, SITL başlatıldıktan sonra <code>5760</code> portunun hazır olması için MAVProxy'den önce <strong>en az 5 saniye (<code>sleep 5</code>)</strong> beklemekti. Aksi halde MAVProxy anında kapanıyor ve DroneKit <code>14550</code> portundan veri alamayıp timeout'a düşüyordu. Buna ek olarak <code>drone_pose_controller.py</code> içine UDP/TCP fallback ve retry mekanizması ekledim.</p>
 
-    <h2>&gt;_ 3. ArUco Marker, OpenCV Uyumluluğu ve ROS Topic Döngüsü</h2>
+    <h2>3. ArUco Marker, OpenCV Uyumluluğu ve ROS Topic Döngüsü</h2>
     <p>Simülasyon tarafında Husky UGV üzerindeki yer tutucu marker dokusunu, tespit kararlılığını artırmak için beyaz çerçeveli standart <strong>5x5 ArUco</strong> (<code>DICT_5X5_250</code>, ID: <code>72</code>, boyut: <code>0.213 m</code>) ile güncelledim.</p>
 
     <ul>
@@ -230,7 +230,7 @@ export SVGA_VGPU10=0</code></pre>
       <li><strong>Otomatik Görselleştirme:</strong> <code>start_simulation.sh</code> içine <code>rqt_image_view /webcam/image_marked</code> eklendi; böylece drone kamerasından ArUco tespiti ve tahmini irtifa anlık izlenebiliyor.</li>
     </ul>
 
-    <h2>&gt;_ 4. ArduPilot LAND Salınımlarından Özel Python PID Kontrolcüsüne</h2>
+    <h2>4. ArduPilot LAND Salınımlarından Özel Python PID Kontrolcüsüne</h2>
     <p>İlk denemelerde ArduPilot'un dahili Precision Landing (<code>PLND</code>) ve <code>LAND</code> modu kullanıldığında, hareketli hedef üzerinde drone'un agresif salınımlar (<em>oscillations</em>) yaptığı görüldü. Bunu çözmek için <code>drone_pose_controller.py</code> içine doğrudan <code>GUIDED</code> modda çalışan <strong>özel bir Python PID kontrolcüsü</strong> yazdım:</p>
 
     <pre><code># Kamera eksenlerinden Drone BODY_OFFSET_NED eksenlerine dönüşüm
@@ -252,7 +252,7 @@ send_local_ned_velocity(vx, vy, vz)</code></pre>
 
     <p>Bu yapı sayesinde drone hem hareketli platformun hızına yumuşak biçimde uyum sağlıyor hem de integral windup koruması ve <code>±2.0 m/s</code> hız limiti sayesinde aşırı tepki vermiyor. Marker görüş alanından çıkarsa hızı <code>(0, 0, 0)</code> yaparak güvenle bekliyor; irtifa <code>0.36 m</code> altına indiğinde ise arka plandaki <code>disarm_on_landing</code> thread'i motorları kapatıyor.</p>
 
-    <h2>&gt;_ 5. Hareketli Platform (Husky UGV): twist_mux Timeout ve Fizik Glitch'leri</h2>
+    <h2>5. Hareketli Platform (Husky UGV): twist_mux Timeout ve Fizik Glitch'leri</h2>
     <p>WSL2 ortamındaki ufak zamanlama gecikmeleri Husky aracının hareketinde dur-kalk (<em>jerking</em>) problemine neden oluyordu. Bunu çözmek için iki yaklaşım denedim:</p>
 
     <ul>
@@ -262,7 +262,7 @@ send_local_ned_velocity(vx, vy, vz)</code></pre>
 
     <p>Ayrıca <code>move_platform.py</code>, <code>/gazebo/model_states</code> topic'ini dinleyerek drone'un kalkıp Husky'nin üzerine konumlanmasını (<code>z &gt; 3.5m</code>, <code>dx &lt; 2.0m</code>, <code>dy &lt; 2.0m</code>) bekliyor ve ancak o zaman <code>0.40 m/s</code> hızla harekete geçiyor.</p>
 
-    <h2>&gt;_ Simülasyondan Kareler</h2>
+    <h2>Simülasyondan Kareler</h2>
     <div class="post__gallery">
       <figure>
         <img src="../../assets/img/uav-landing/1.png" alt="Gazebo simülasyon ortamında İHA ve Husky UGV" loading="lazy">
@@ -282,7 +282,7 @@ send_local_ned_velocity(vx, vy, vz)</code></pre>
       </figure>
     </div>
 
-    <h2>&gt;_ 6. Tek Komutla Tüm Simülasyonu Başlatma</h2>
+    <h2>6. Tek Komutla Tüm Simülasyonu Başlatma</h2>
     <p>Önceden 4-5 ayrı terminalde sırayla komut çalıştırmak gerekirken, <code>wsl</code> branch'indeki <code>start_simulation.sh</code> ile tüm süreç tek komuta indirildi:</p>
 
     <pre><code>cd ~/my_projects/catkin_ws/src/moving_platform_uav_landing/scripts
@@ -296,14 +296,14 @@ send_local_ned_velocity(vx, vy, vz)</code></pre>
 
     <p>Script sırasıyla eski süreçleri temizliyor, Gazebo + ROS'u açıyor, ArduPilot SITL ve MAVProxy daemon'unu başlatıyor, ardından <code>drone_pose_controller.py</code>, <code>move_platform.py</code> ve <code>rqt_image_view</code> düğümlerini devreye alıyor.</p>
 
-    <h2>&gt;_ Sonuç</h2>
+    <h2>Sonuç</h2>
     <p>WSL2 + WSLg üzerinde ROS Noetic, Gazebo 11 ve ArduPilot SITL gibi zamanlama ve grafik açısından hassas bir robotik yığını çalıştırmak başlangıçta ciddi sürprizler çıkarsa da; GPU hızlandırma ayarları, MAVProxy daemon köprüsü, özel Python PID kontrolcüsü ve <code>twist_mux</code> bypass çözümleriyle oldukça kararlı ve tekrarlanabilir bir simülasyon ortamı elde ettim.</p>
 
     <p>Tüm kodlara ve bağlantı mimarisi dokümantasyonuna <a href="https://github.com/HarunEnsar/moving_platform_uav_landing/tree/wsl" target="_blank" style="color: var(--clr-cyan);">GitHub wsl branch'inden</a> ulaşabilirsiniz.</p>
   </div>
 
   <div class="post__nav">
-    <span></span>
+    <a href="humanoid-rl-motion-tracking.html">← İnsansı Robot RL Deneyimlerim</a>
     <a href="ros2-baslangic.html">ROS 2 ile Başlangıç Rehberi →</a>
   </div>
 </article>
