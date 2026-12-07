@@ -31,103 +31,138 @@
     "keywords": ["Physical AI", "Humanoid Robotics", "Whole-Body Motion Tracking", "Reinforcement Learning", "MuJoCo", "WSL2", "FSM", "Sim2Real"]
   }
   </script>
-  <link rel="stylesheet" href="../../assets/css/index.css?v=20261206f">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261206f">
-  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261206f">
+  <link rel="stylesheet" href="../../assets/css/index.css?v=20261207g">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261207g">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261207g">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    .post { padding-top: 100px; max-width: 860px; margin: 0 auto; padding-inline: var(--space-8); }
-    .post__header { margin-bottom: var(--space-10); }
-    .post__back { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--clr-cyan); margin-bottom: var(--space-6); }
-    .post__back:hover { gap: var(--space-3); }
-    .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-top: var(--space-4); }
-    .post__title { font-size: clamp(var(--fs-3xl), 4vw, var(--fs-5xl)); }
-    .post__body { line-height: 1.9; color: var(--clr-text-secondary); }
-    .post__body h2 { font-size: var(--fs-2xl); color: var(--clr-text-primary); margin: var(--space-10) 0 var(--space-4); }
+    .post { padding-top: 100px; max-width: 820px; margin: 0 auto; padding-inline: var(--space-8); }
+    .post__header { margin-bottom: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--clr-border); }
+    .post__back { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-bottom: var(--space-5); transition: color var(--transition-fast); }
+    .post__back:hover { color: var(--clr-text-primary); }
+    .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-top: var(--space-4); }
+    .post__title { font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl)); font-weight: 500; letter-spacing: -0.025em; }
+    .post__body { line-height: 1.8; color: var(--clr-text-secondary); }
+    .post__body a:not(.btn) { color: var(--clr-accent); text-decoration: underline; text-underline-offset: 3px; }
+    .post__body a:not(.btn):hover { opacity: 0.8; }
+    .post__body h2 { font-size: var(--fs-xl); font-weight: 500; color: var(--clr-text-primary); margin: var(--space-10) 0 var(--space-4); }
     .post__body p { margin-bottom: var(--space-5); }
-    .post__body strong { color: var(--clr-text-primary); }
-    .post__body ul { margin: 0 0 var(--space-6) var(--space-6); list-style: disc; }
+    .post__body strong { color: var(--clr-text-primary); font-weight: 600; }
+    .post__body em { font-style: normal; color: var(--clr-text-primary); }
+    .post__body code { font-family: var(--font-mono); background: var(--clr-surface-2); border: 1px solid var(--clr-border); padding: 1px 6px; border-radius: var(--radius-sm); font-size: 0.85em; color: var(--clr-text-primary); }
+    .post__body ul { margin: 0 0 var(--space-6) var(--space-5); list-style: disc; }
     .post__body li { margin-bottom: var(--space-2); }
-    .post__callout { background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.2); border-left: 3px solid var(--clr-cyan); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-6); margin: var(--space-6) 0; }
+    .post__callout { background: var(--clr-surface); border: 1px solid var(--clr-border); border-left: 2px solid var(--clr-accent); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); margin: var(--space-6) 0; }
     .post__callout p:last-child { margin-bottom: 0; }
     .post__showcase { margin: var(--space-8) 0; }
-    .post__showcase video { width: 100%; border-radius: var(--radius-xl); border: 1px solid var(--clr-border); background: #0D0D12; box-shadow: var(--shadow-card); display: block; }
-    .post__showcase figcaption { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); text-align: center; margin-top: var(--space-3); }
+    .post__showcase video { width: 100%; border-radius: var(--radius-xl); border: 1px solid var(--clr-border-strong); background: #080a0f; display: block; }
+    .post__showcase figcaption { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); text-align: left; margin-top: var(--space-3); }
 
-    /* KPI Stats Grid */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); margin: var(--space-8) 0; }
-    .kpi-card { background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius-xl); padding: var(--space-5); text-align: center; transition: border-color var(--transition-base), transform var(--transition-base); }
-    .kpi-card:hover { border-color: var(--clr-border-glow); transform: translateY(-2px); }
-    .kpi-card__val { font-family: var(--font-display); font-size: clamp(1.35rem, 2.5vw, 1.85rem); font-weight: 800; background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.15; margin-bottom: var(--space-2); }
-    .kpi-card__label { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); line-height: 1.4; }
-    @media (max-width: 768px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    /* Chart Card */
-    .chart-card { background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius-xl); padding: var(--space-6); margin: var(--space-8) 0; box-shadow: var(--shadow-card); }
-    .chart-card__header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
-    .chart-card__title { font-family: var(--font-display); font-size: var(--fs-base); color: var(--clr-text-primary); margin: 0; }
-    .chart-card__sub { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); }
-    .chart-card__caption { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--clr-border); font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.55; color: var(--clr-text-muted); }
-    .chart-card__caption strong { color: var(--clr-text-secondary); }
-
-    /* Horizontal Bar Chart (Benchmark) */
-    .bar-chart { display: flex; flex-direction: column; gap: var(--space-4); }
-    .bar-row { display: grid; grid-template-columns: 95px 1fr 130px; align-items: center; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--fs-xs); }
-    .bar-row__label { color: var(--clr-text-primary); font-weight: 600; }
-    .bar-row__track { height: 22px; background: var(--clr-surface-2); border-radius: var(--radius-full); overflow: hidden; border: 1px solid var(--clr-border); }
-    .bar-row__fill { height: 100%; border-radius: var(--radius-full); background: var(--gradient-main); display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: #fff; font-weight: 600; font-size: 0.7rem; }
-    .bar-row__fill--muted { background: linear-gradient(90deg, rgba(0, 229, 255, 0.35), rgba(124, 58, 237, 0.45)); color: var(--clr-text-primary); }
-    .bar-row__meta { color: var(--clr-text-muted); text-align: right; }
-    @media (max-width: 600px) {
-      .bar-row { grid-template-columns: 75px 1fr; }
-      .bar-row__meta { grid-column: 2; text-align: left; margin-top: -10px; }
+    /* KPI Stats Strip — Editorial hairline metrics, tabular-nums */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: var(--space-8) 0; border-top: 1px solid var(--clr-border-strong); border-bottom: 1px solid var(--clr-border-strong); }
+    .kpi-card { padding: var(--space-5) var(--space-4); text-align: left; border-right: 1px solid var(--clr-border); }
+    .kpi-card:last-child { border-right: none; }
+    .kpi-card__val { font-family: var(--font-mono); font-size: clamp(1.2rem, 2.1vw, 1.55rem); font-weight: 500; color: var(--clr-text-primary); line-height: 1.15; margin-bottom: var(--space-2); font-variant-numeric: tabular-nums; }
+    .kpi-card__label { font-size: var(--fs-xs); color: var(--clr-text-muted); line-height: 1.4; }
+    @media (max-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-card { border-right: 1px solid var(--clr-border); border-bottom: 1px solid var(--clr-border); }
+      .kpi-card:nth-child(2n) { border-right: none; }
+      .kpi-card:nth-last-child(-n+2) { border-bottom: none; }
     }
 
-    /* SVG Line Charts */
+    /* Chart Card — Clean scientific / technical figure (no area-gradient glow, no rainbow) */
+    .chart-card { background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius-lg); padding: var(--space-5); margin: var(--space-8) 0; }
+    .chart-card__header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); padding-bottom: var(--space-3); border-bottom: 1px solid var(--clr-border); }
+    .chart-card__title { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; color: var(--clr-text-primary); margin: 0; letter-spacing: -0.01em; }
+    .chart-card__sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--clr-text-muted); font-variant-numeric: tabular-nums; }
+    .chart-card__caption { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--clr-border); font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.55; color: var(--clr-text-muted); }
+    .chart-card__caption strong { color: var(--clr-text-secondary); font-weight: 500; }
+
+    /* Horizontal Bar Chart — Slim technical bars + outside tabular numbers */
+    .bar-chart { display: flex; flex-direction: column; gap: var(--space-4); }
+    .bar-row { display: grid; grid-template-columns: 88px 1fr 168px; align-items: center; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+    .bar-row__label { color: var(--clr-text-secondary); font-weight: 500; }
+    .bar-row__label--active { color: var(--clr-text-primary); }
+    .bar-row__track { height: 8px; background: var(--clr-surface-2); border-radius: 2px; overflow: hidden; }
+    .bar-row__fill { height: 100%; border-radius: 2px; background: var(--clr-accent); }
+    .bar-row__fill--muted { background: var(--clr-text-muted); opacity: 0.55; }
+    .bar-row__meta { color: var(--clr-text-muted); text-align: right; white-space: nowrap; }
+    .bar-row__meta strong { color: var(--clr-text-primary); font-weight: 500; }
+    @media (max-width: 600px) {
+      .bar-row { grid-template-columns: 76px 1fr; gap: var(--space-2) var(--space-3); }
+      .bar-row__meta { grid-column: 2; text-align: left; }
+    }
+
+    /* Symmetry comparison rows (clean slim bars + aligned numbers) */
+    .sym-list { display: flex; flex-direction: column; gap: var(--space-4); }
+    .sym-item__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); font-family: var(--font-mono); font-size: 0.72rem; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .sym-item__name { color: var(--clr-text-primary); font-weight: 500; }
+    .sym-item__note { color: var(--clr-text-muted); }
+    .sym-item__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+    .sym-bar { display: grid; grid-template-columns: 14px 1fr 42px; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--clr-text-muted); font-variant-numeric: tabular-nums; }
+    .sym-bar__track { height: 6px; background: var(--clr-surface-2); border-radius: 2px; overflow: hidden; }
+    .sym-bar__fill { height: 100%; background: var(--clr-accent); border-radius: 2px; }
+    .sym-bar__fill--muted { background: var(--clr-text-muted); opacity: 0.55; }
+    .sym-bar__val { text-align: right; color: var(--clr-text-secondary); }
+
+    /* SVG Line Charts — Minimal scientific axes, crisp 1.5px stroke, no area gradients */
     .charts-two { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); margin: var(--space-8) 0; }
     .charts-two .chart-card { margin: 0; }
     @media (max-width: 768px) { .charts-two { grid-template-columns: 1fr; } }
     .svg-chart { width: 100%; height: auto; display: block; overflow: visible; }
-    .svg-chart text { font-family: var(--font-mono); fill: var(--clr-text-muted); font-size: 10px; }
-    .svg-chart .val-label { fill: var(--clr-text-primary); font-weight: 600; font-size: 10.5px; }
-    .svg-chart .grid-line { stroke: var(--clr-border); stroke-dasharray: 3 3; }
+    .svg-chart text { font-family: var(--font-mono); fill: var(--clr-text-muted); font-size: 9.5px; font-variant-numeric: tabular-nums; }
+    .svg-chart .val-label { fill: var(--clr-text-secondary); font-weight: 500; font-size: 9.5px; }
+    .svg-chart .val-label--end { fill: var(--clr-text-primary); font-weight: 600; }
+    .svg-chart .grid-line { stroke: var(--clr-border); stroke-width: 1; }
+    .svg-chart .axis-line { stroke: var(--clr-border-strong); stroke-width: 1; }
+    .svg-chart .data-line { fill: none; stroke: var(--clr-text-secondary); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-chart .data-line--accent { stroke: var(--clr-accent); }
+    .svg-chart .data-dot { fill: var(--clr-surface); stroke: var(--clr-text-secondary); stroke-width: 1.75; }
+    .svg-chart .data-dot--accent { fill: var(--clr-surface); stroke: var(--clr-accent); stroke-width: 1.75; }
+    .svg-chart .data-dot--end { fill: var(--clr-accent); stroke: var(--clr-accent); stroke-width: 1.75; }
+    .svg-chart .data-dot--warn { fill: var(--clr-surface); stroke: var(--clr-amber); stroke-width: 1.75; }
 
     /* Table */
     .post__table-wrap { overflow-x: auto; margin: var(--space-6) 0; }
     .post__table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius-lg); overflow: hidden; }
     .post__table th, .post__table td { padding: var(--space-3) var(--space-4); text-align: left; border-bottom: 1px solid var(--clr-border); }
-    .post__table th { font-family: var(--font-mono); color: var(--clr-cyan); background: var(--clr-surface-2); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; }
-    .status-pass { color: var(--clr-green); font-family: var(--font-mono); font-weight: 600; font-size: var(--fs-xs); }
-    .status-wip { color: var(--clr-purple); font-family: var(--font-mono); font-weight: 600; font-size: var(--fs-xs); }
+    .post__table th { font-family: var(--font-mono); color: var(--clr-text-muted); background: var(--clr-surface-2); font-size: var(--fs-xs); font-weight: 500; }
+    .post__table tbody tr:last-child td { border-bottom: none; }
+    .status-pass { color: var(--clr-green); font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-xs); }
 
     /* Reward Hacking Feature Card */
-    .reward-hack-box { display: grid; grid-template-columns: 1fr 220px; gap: var(--space-6); align-items: center; background: var(--clr-surface); border: 1px solid var(--clr-border); border-left: 3px solid var(--clr-purple); border-radius: var(--radius-xl); padding: var(--space-6); margin: var(--space-6) 0 var(--space-8); box-shadow: var(--shadow-card); }
-    .reward-hack-box__label { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-purple); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-2); }
-    .reward-hack-box__title { font-family: var(--font-display); font-size: var(--fs-lg); color: var(--clr-text-primary); margin-bottom: var(--space-3); }
+    .reward-hack-box { display: grid; grid-template-columns: 1fr 220px; gap: var(--space-6); align-items: center; background: var(--clr-surface); border: 1px solid var(--clr-border); border-left: 2px solid var(--clr-accent); border-radius: var(--radius-xl); padding: var(--space-6); margin: var(--space-6) 0 var(--space-8); }
+    .reward-hack-box__label { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-bottom: var(--space-2); }
+    .reward-hack-box__title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; color: var(--clr-text-primary); margin-bottom: var(--space-3); }
     .reward-hack-box__figure { margin: 0; text-align: center; }
-    .reward-hack-box__figure img { width: 100%; max-width: 220px; border-radius: var(--radius-lg); border: 1px solid var(--clr-border); margin: 0 auto; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+    .reward-hack-box__figure img { width: 100%; max-width: 220px; border-radius: var(--radius-md); border: 1px solid var(--clr-border); margin: 0 auto; }
     .reward-hack-box__figure figcaption { font-family: var(--font-mono); font-size: 0.7rem; color: var(--clr-text-muted); margin-top: var(--space-2); }
     @media (max-width: 640px) { .reward-hack-box { grid-template-columns: 1fr; } .reward-hack-box__figure img { max-width: 200px; } }
 
-    .post__nav { display: flex; justify-content: space-between; border-top: 1px solid var(--clr-border); padding-top: var(--space-8); margin-top: var(--space-12); margin-bottom: var(--space-16); }
-    .post__nav a { color: var(--clr-cyan); font-family: var(--font-mono); font-size: var(--fs-sm); }
+    .post__nav { display: flex; justify-content: space-between; border-top: 1px solid var(--clr-border); padding-top: var(--space-6); margin-top: var(--space-12); margin-bottom: var(--space-16); }
+    .post__nav a { color: var(--clr-accent); font-family: var(--font-mono); font-size: var(--fs-xs); }
   </style>
 </head>
 <body>
-<nav class="navbar scrolled">
+<nav class="navbar" id="navbar">
   <div class="container navbar__inner">
-    <a href="../../index.html" class="navbar__logo">H<span>.</span>E</a>
+    <a href="../../index.html" class="navbar__logo">Harun Ensarioğlu<span>.</span></a>
     <div class="navbar__nav">
-      <a href="../../index.html#projects" class="navbar__link">Projeler</a>
-      <a href="../../index.html#about" class="navbar__link">Hakkımda</a>
-      <a href="../index.html" class="navbar__link active">Blog</a>
-      <a href="../../cv/index.html" class="navbar__link">CV</a>
-      <a href="../../index.html#contact" class="navbar__link">İletişim</a>
+      <a href="../../projects/index.html" class="navbar__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+      <a href="../../about/index.html" class="navbar__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+      <a href="../index.html" class="navbar__link active" data-tr="Blog" data-en="Blog">Blog</a>
+      <a href="../../cv/index.html" class="navbar__link" data-tr="CV" data-en="CV">CV</a>
+      <a href="../../contact/index.html" class="navbar__link" data-tr="İletişim" data-en="Contact">İletişim</a>
     </div>
     <div class="navbar__actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Gündüz moduna geç" title="Gündüz moduna geç">
         <i class="fa-solid fa-sun"></i>
       </button>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Menü">
       <span class="hamburger__line"></span>
@@ -138,37 +173,52 @@
 </nav>
 
 <div class="mobile-nav" id="mobileNav">
-  <a href="../../index.html#projects" class="mobile-nav__link">Projeler</a>
-  <a href="../../index.html#about" class="mobile-nav__link">Hakkımda</a>
-  <a href="../index.html" class="mobile-nav__link">Blog</a>
-  <a href="../../cv/index.html" class="mobile-nav__link">CV</a>
-  <a href="../../index.html#contact" class="mobile-nav__link">İletişim</a>
+  <a href="../../projects/index.html" class="mobile-nav__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+  <a href="../../about/index.html" class="mobile-nav__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+  <a href="../index.html" class="mobile-nav__link" data-tr="Blog" data-en="Blog">Blog</a>
+  <a href="../../cv/index.html" class="mobile-nav__link" data-tr="CV" data-en="CV">CV</a>
+  <a href="../../contact/index.html" class="mobile-nav__link" data-tr="İletişim" data-en="Contact">İletişim</a>
 </div>
 
 <article class="post">
   <div class="post__header">
-    <a href="../index.html" class="post__back">← Blog'a Dön</a>
-    <h1 class="post__title">İnsansı Robotlarda <span class="highlight">Tüm-Vücut Hareket Takibi</span> ve RL Deneyimlerim</h1>
+    <a href="../index.html" class="post__back" data-tr="← Blog'a Dön" data-en="← Back to Blog">← Blog'a Dön</a>
+    <h1 class="post__title"
+      data-tr="İnsansı Robotlarda Tüm-Vücut Hareket Takibi ve RL Deneyimlerim"
+      data-en="Whole-Body Motion Tracking &amp; RL Experiences on a 25-DOF Humanoid">İnsansı Robotlarda Tüm-Vücut Hareket Takibi ve RL Deneyimlerim</h1>
     <div class="post__meta">
-      <span><i class="fa-regular fa-calendar"></i> Son Güncelleme: 2026-12-06</span>
-      <span><i class="fa-regular fa-clock"></i> 8 dk okuma</span>
-      <span><span class="badge badge--green">Devam Ediyor</span></span>
-      <span><span class="badge badge--purple">Physical AI</span></span>
-      <span><span class="badge">Humanoid RL</span></span>
+      <span data-tr="Güncelleme: 2026-12-06" data-en="Updated: 2026-12-06">Güncelleme: 2026-12-06</span>
+      <span>·</span>
+      <span data-tr="8 dk okuma" data-en="8 min read">8 dk okuma</span>
+      <span class="badge badge--green" data-tr="Devam ediyor" data-en="In progress">Devam ediyor</span>
+      <span class="badge">Physical AI</span>
+      <span class="badge">Humanoid RL</span>
     </div>
   </div>
 
   <div class="post__body">
-    <p>İnsansı robotlarda pekiştirmeli öğrenme (<em>Reinforcement Learning — RL</em>) dendiğinde akla genellikle veri merkezleri, çoklu A100 kümeleri veya 24 GB+ VRAM'li iş istasyonları gelir. Bu projede tam tersi bir sorunun peşine düştüm: <strong>Tüketici seviyesi tek bir NVIDIA GTX 1650 (4 GB VRAM) ve WSL2 üzerinde, 25 serbestlik dereceli (25-DOF) bir insansı robota hem tüm-vücut dans koreografisi hem de doğal, ayna-simetrik yürüyüş öğretip bunları gerçek zamanlı, güvenli bir Sonlu Durum Makinesi (FSM) içinde birleştirebilir miyiz?</strong></p>
+    <div data-lang-block="tr">
+      <p>İnsansı robotlarda pekiştirmeli öğrenme (<em>Reinforcement Learning — RL</em>) dendiğinde akla genellikle veri merkezleri, çoklu A100 kümeleri veya 24 GB+ VRAM'li iş istasyonları gelir. Bu projede tam tersi bir sorunun peşine düştüm: <strong>Tüketici seviyesi tek bir NVIDIA GTX 1650 (4 GB VRAM) ve WSL2 üzerinde, 25 serbestlik dereceli (25-DOF) bir insansı robota hem tüm-vücut dans koreografisi hem de doğal, ayna-simetrik yürüyüş öğretip bunları gerçek zamanlı, güvenli bir Sonlu Durum Makinesi (FSM) içinde birleştirebilir miyiz?</strong></p>
 
-    <p>Kısa cevap: <strong>Evet.</strong> Menlo Research'ün açık kaynak <strong>Asimov-1 (25-DOF)</strong> insansı robotu üzerinde <code>mjlab</code> (MuJoCo Warp) ve <code>RSL-RL</code> (PPO) kullanarak 512 paralel ortamda yalnızca <strong>~361 MiB VRAM</strong> ile <strong>10.000–14.174 adım/sn</strong> simülasyon hızına ulaştım. Toplam <strong>~7 saat 13 dakika</strong> duvar saati süresinde (~280.3 milyon adım, yani gerçek zamanda ~64.9 gün kesintisiz robot deneyimi) uçtan uca çalışan, itme bozucularına dayanıklı ve otomatik düşme korumalı bir kontrol sistemi geliştirdim. Aşağıda bu süreçte sahada gerçekten neyin belirleyici olduğunu, nerelerde vakit kaybedildiğini ve elde ettiğim deneysel bulguları özetliyorum.</p>
+      <p>Kısa cevap: <strong>Evet.</strong> Menlo Research'ün açık kaynak <strong>Asimov-1 (25-DOF)</strong> insansı robotu üzerinde <code>mjlab</code> (MuJoCo Warp) ve <code>RSL-RL</code> (PPO) kullanarak 512 paralel ortamda yalnızca <strong>~361 MiB VRAM</strong> ile <strong>10.000–14.174 adım/sn</strong> simülasyon hızına ulaştım. Toplam <strong>~7 saat 13 dakika</strong> duvar saati süresinde (~280.3 milyon adım, yani gerçek zamanda ~64.9 gün kesintisiz robot deneyimi) uçtan uca çalışan, itme bozucularına dayanıklı ve otomatik düşme korumalı bir kontrol sistemi geliştirdim. Aşağıda bu süreçte sahada gerçekten neyin belirleyici olduğunu, nerelerde vakit kaybedildiğini ve elde ettiğim deneysel bulguları özetliyorum.</p>
+    </div>
+
+    <div data-lang-block="en" hidden>
+      <p>When people think about Reinforcement Learning (<em>RL</em>) for humanoid robots, they usually picture data centers, multi-A100 clusters, or 24 GB+ VRAM workstations. In this project, I pursued the opposite question: <strong>on a single consumer NVIDIA GTX 1650 (4 GB VRAM) under WSL2, can we train a 25-DOF humanoid robot for both whole-body dance motion tracking and natural mirror-symmetric walking, then unify them inside a real-time, safety-guarded Finite State Machine (FSM)?</strong></p>
+
+      <p>The short answer: <strong>yes.</strong> Using Menlo Research's open-source <strong>Asimov-1 (25-DOF)</strong> humanoid with <code>mjlab</code> (MuJoCo Warp) and <code>RSL-RL</code> (PPO), I reached <strong>10,000–14,174 steps/sec</strong> across 512 parallel environments using only <strong>~361 MiB VRAM</strong>. Across <strong>~7h 13m</strong> of wall-clock time (~280.3M simulation steps, equivalent to ~64.9 days of continuous real-time robot experience), I built an end-to-end control system that resists lateral pushes and triggers automatic fall damping. Below I summarize what truly mattered, where time was lost, and the experimental findings.</p>
+    </div>
 
     <figure class="post__showcase">
       <video src="../../assets/videos/asimov1_showcase_final_hd.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
-      <figcaption>57.8 sn Uçtan Uca Doğrulama Senaryosu · 3-Politikalı FSM (STAND ↔ WALK ↔ DANCE) · Ayna-Simetrik Kollar · 2× Dış İtme (3D Kuvvet Oku) · Kalibre İtme → Otomatik Safety Damping</figcaption>
+      <figcaption
+        data-tr="57.8 sn Uçtan Uca Doğrulama Senaryosu · 3-Politikalı FSM (STAND ↔ WALK ↔ DANCE) · Ayna-Simetrik Kollar · 2× Dış İtme (3D Kuvvet Oku) · Kalibre İtme → Otomatik Safety Damping"
+        data-en="57.8 s End-to-End Verification Scenario · 3-Policy FSM (STAND ↔ WALK ↔ DANCE) · Mirror-Symmetric Arms · 2× Lateral Pushes (3D Force Arrow) · Calibrated Push → Automatic Safety Damping">57.8 sn Uçtan Uca Doğrulama Senaryosu · 3-Politikalı FSM (STAND ↔ WALK ↔ DANCE) · Ayna-Simetrik Kollar · 2× Dış İtme (3D Kuvvet Oku) · Kalibre İtme → Otomatik Safety Damping</figcaption>
     </figure>
 
-    <!-- Kümülatif İstatistik Kartları -->
+    <div data-lang-block="tr">
+
+    <!-- Kümülatif İstatistik Şeridi -->
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-card__val">280.3M</div>
@@ -206,33 +256,33 @@
     <div class="chart-card">
       <div class="chart-card__header">
         <h3 class="chart-card__title">GTX 1650 (4 GB VRAM) — Paralel Ortam Ölçekleme</h3>
-        <span class="chart-card__sub">WSL2 · Adım/sn &amp; VRAM Kullanımı</span>
+        <span class="chart-card__sub">WSL2 · adım/sn · VRAM</span>
       </div>
       <div class="bar-chart">
         <div class="bar-row">
           <span class="bar-row__label">128 ortam</span>
           <div class="bar-row__track">
-            <div class="bar-row__fill bar-row__fill--muted" style="width: 24%;">3.360/sn</div>
+            <div class="bar-row__fill bar-row__fill--muted" style="width: 24%;"></div>
           </div>
-          <span class="bar-row__meta">~139 MiB VRAM</span>
+          <span class="bar-row__meta"><strong>3.360/sn</strong> · 139 MiB</span>
         </div>
         <div class="bar-row">
           <span class="bar-row__label">256 ortam</span>
           <div class="bar-row__track">
-            <div class="bar-row__fill bar-row__fill--muted" style="width: 43%;">6.079/sn</div>
+            <div class="bar-row__fill bar-row__fill--muted" style="width: 43%;"></div>
           </div>
-          <span class="bar-row__meta">~273 MiB VRAM</span>
+          <span class="bar-row__meta"><strong>6.079/sn</strong> · 273 MiB</span>
         </div>
         <div class="bar-row">
-          <span class="bar-row__label">512 ortam ★</span>
+          <span class="bar-row__label bar-row__label--active">512 ortam</span>
           <div class="bar-row__track">
-            <div class="bar-row__fill" style="width: 100%;">14.174/sn (280×)</div>
+            <div class="bar-row__fill" style="width: 100%;"></div>
           </div>
-          <span class="bar-row__meta">~361 MiB VRAM</span>
+          <span class="bar-row__meta"><strong>14.174/sn</strong> · 361 MiB</span>
         </div>
       </div>
       <div class="chart-card__caption">
-        <strong>Y ekseni (sol):</strong> Aynı anda koşan paralel robot sayısı · <strong>X ekseni (çubuk):</strong> Saniyedeki toplam simülasyon adımı (adım/sn) · <strong>Sağ sütun:</strong> Ölçülen GPU VRAM tüketimi.
+        <strong>Y ekseni (sol):</strong> Aynı anda koşan paralel robot sayısı · <strong>X ekseni (çubuk):</strong> Saniyedeki toplam simülasyon adımı (adım/sn, 512 ortamda 280× gerçek zaman) · <strong>Sağ sütun:</strong> Ölçülen GPU VRAM tüketimi.
       </div>
     </div>
 
@@ -246,56 +296,43 @@
     <h2>3. Deneysel İlerleme: Ham İterasyon Yetmiyor</h2>
     <p>Dans hareketi takibi eğitiminde 6 aşamalı (toplam <strong>8.000 iterasyon / ~92.2M adım</strong>) bir süreç yürüttüm. En çarpıcı gözlem şuydu: sadece iterasyon sayısını artırmak robotu ayakları yerden kalkmayan bir <em>yerel minimuma</em> kilitliyor. Mühendislik müdahaleleriyle (ödül şekillendirme, gerçek aktüatör tork sınırlarını tutarlı açma, kök konum takibi ve hareket yumuşatma) elde edilen sıçrama grafiklerde çok net görünüyor:</p>
 
-    <!-- Grafik 2: İki Yan Yana SVG Eğri Grafiği -->
+    <!-- Grafik 2: İki Yan Yana Minimal Bilimsel SVG Grafiği (area gradient yok, tek aksan) -->
     <div class="charts-two">
       <!-- Sol Grafik: Tüm Gövde Takip Hatası (cm) -->
       <div class="chart-card">
         <div class="chart-card__header">
-          <h3 class="chart-card__title">Gövde Takip Hatası (↓)</h3>
-          <span class="chart-card__sub">20.9 cm → 4.5 cm</span>
+          <h3 class="chart-card__title">Gövde Takip Hatası (cm)</h3>
+          <span class="chart-card__sub">20.9 → 4.5</span>
         </div>
         <svg class="svg-chart" viewBox="0 0 320 175" role="img" aria-label="6 koşu boyunca gövde takip hatasının 20.9 cm'den 4.5 cm'ye düşüş grafiği">
-          <defs>
-            <linearGradient id="errArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <!-- Yatay grid -->
-          <line class="grid-line" x1="32" y1="25" x2="305" y2="25"/>
-          <line class="grid-line" x1="32" y1="65" x2="305" y2="65"/>
-          <line class="grid-line" x1="32" y1="105" x2="305" y2="105"/>
-          <line class="grid-line" x1="32" y1="145" x2="305" y2="145"/>
-          <text x="4" y="29">24cm</text>
-          <text x="4" y="69">16cm</text>
-          <text x="4" y="109">8cm</text>
-          <text x="4" y="149">0cm</text>
-          <!-- Alan ve çizgi: y = 145 - (val/24)*120 -->
-          <!-- Değerler: 20.9->40.5, 13.0->80, 12.6->82, 9.5->97.5, 7.5->107.5, 4.5->122.5 -->
-          <polygon points="48,40.5 98,80 148,82 198,97.5 248,107.5 296,122.5 296,145 48,145" fill="url(#errArea)"/>
-          <polyline fill="none" stroke="var(--clr-cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-            points="48,40.5 98,80 148,82 198,97.5 248,107.5 296,122.5"/>
-          <!-- Noktalar -->
-          <circle cx="48" cy="40.5" r="4" fill="var(--clr-cyan)"/>
-          <circle cx="98" cy="80" r="4" fill="var(--clr-cyan)"/>
-          <circle cx="148" cy="82" r="4" fill="var(--clr-cyan)"/>
-          <circle cx="198" cy="97.5" r="4" fill="var(--clr-cyan)"/>
-          <circle cx="248" cy="107.5" r="4" fill="var(--clr-cyan)"/>
-          <circle cx="296" cy="122.5" r="5" fill="var(--clr-green)"/>
-          <!-- Değer etiketleri -->
-          <text class="val-label" x="48" y="31" text-anchor="middle">20.9</text>
-          <text class="val-label" x="98" y="71" text-anchor="middle">13.0</text>
+          <line class="grid-line" x1="36" y1="25" x2="304" y2="25"/>
+          <line class="grid-line" x1="36" y1="65" x2="304" y2="65"/>
+          <line class="grid-line" x1="36" y1="105" x2="304" y2="105"/>
+          <line class="axis-line" x1="36" y1="145" x2="304" y2="145"/>
+          <text x="30" y="28" text-anchor="end">24</text>
+          <text x="30" y="68" text-anchor="end">16</text>
+          <text x="30" y="108" text-anchor="end">8</text>
+          <text x="30" y="148" text-anchor="end">0</text>
+          <polyline class="data-line data-line--accent"
+            points="50,40.5 99,80 148,82 197,97.5 246,107.5 295,122.5"/>
+          <circle class="data-dot--accent" cx="50" cy="40.5" r="3"/>
+          <circle class="data-dot--accent" cx="99" cy="80" r="3"/>
+          <circle class="data-dot--accent" cx="148" cy="82" r="3"/>
+          <circle class="data-dot--accent" cx="197" cy="97.5" r="3"/>
+          <circle class="data-dot--accent" cx="246" cy="107.5" r="3"/>
+          <circle class="data-dot--end" cx="295" cy="122.5" r="3.5"/>
+          <text class="val-label" x="50" y="31" text-anchor="middle">20.9</text>
+          <text class="val-label" x="99" y="71" text-anchor="middle">13.0</text>
           <text class="val-label" x="148" y="73" text-anchor="middle">12.6</text>
-          <text class="val-label" x="198" y="88" text-anchor="middle">9.5</text>
-          <text class="val-label" x="248" y="98" text-anchor="middle">7.5</text>
-          <text class="val-label" x="292" y="113" text-anchor="middle">4.5</text>
-          <!-- X ekseni -->
-          <text x="48" y="164" text-anchor="middle">R1</text>
-          <text x="98" y="164" text-anchor="middle">R2</text>
-          <text x="148" y="164" text-anchor="middle">R3</text>
-          <text x="198" y="164" text-anchor="middle">R4</text>
-          <text x="248" y="164" text-anchor="middle">R5</text>
-          <text x="296" y="164" text-anchor="middle">R6</text>
+          <text class="val-label" x="197" y="88" text-anchor="middle">9.5</text>
+          <text class="val-label" x="246" y="98" text-anchor="middle">7.5</text>
+          <text class="val-label val-label--end" x="295" y="113" text-anchor="middle">4.5</text>
+          <text x="50" y="163" text-anchor="middle">R1</text>
+          <text x="99" y="163" text-anchor="middle">R2</text>
+          <text x="148" y="163" text-anchor="middle">R3</text>
+          <text x="197" y="163" text-anchor="middle">R4</text>
+          <text x="246" y="163" text-anchor="middle">R5</text>
+          <text x="295" y="163" text-anchor="middle">R6</text>
         </svg>
         <div class="chart-card__caption">
           <strong>X:</strong> 6 dans iyileştirme aşaması (R1 ilk deneme → R6 final) · <strong>Y (cm):</strong> Eğitim içi (<em>train</em>) ortalama 3B gövde konum hatası (düşük = daha isabetli; deterministik testte tüm gövde <strong>7.97 cm</strong>, pelvis <strong>6.37 cm</strong>).
@@ -305,47 +342,38 @@
       <!-- Sağ Grafik: Ortalama Ödül Gelişimi -->
       <div class="chart-card">
         <div class="chart-card__header">
-          <h3 class="chart-card__title">Eğitim Ödülü (↑)</h3>
+          <h3 class="chart-card__title">Eğitim Ödülü (PPO)</h3>
           <span class="chart-card__sub">+1.7 → +52.9</span>
         </div>
         <svg class="svg-chart" viewBox="0 0 320 175" role="img" aria-label="6 koşu boyunca eğitim ödülünün 1.7'den 52.9'a yükseliş grafiği">
-          <defs>
-            <linearGradient id="rewArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <line class="grid-line" x1="32" y1="25" x2="305" y2="25"/>
-          <line class="grid-line" x1="32" y1="65" x2="305" y2="65"/>
-          <line class="grid-line" x1="32" y1="105" x2="305" y2="105"/>
-          <line class="grid-line" x1="32" y1="145" x2="305" y2="145"/>
-          <text x="4" y="29">60</text>
-          <text x="4" y="69">40</text>
-          <text x="4" y="109">20</text>
-          <text x="4" y="149">0</text>
-          <!-- y = 145 - (val/60)*120 -->
-          <!-- Değerler: 1.73->141.5, 12.43->120.1, 23.28->98.4, 31.66->81.7, 52.38->40.2, 52.87->39.3 -->
-          <polygon points="48,141.5 98,120.1 148,98.4 198,81.7 248,40.2 296,39.3 296,145 48,145" fill="url(#rewArea)"/>
-          <polyline fill="none" stroke="var(--clr-purple)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-            points="48,141.5 98,120.1 148,98.4 198,81.7 248,40.2 296,39.3"/>
-          <circle cx="48" cy="141.5" r="4" fill="var(--clr-purple)"/>
-          <circle cx="98" cy="120.1" r="4" fill="var(--clr-purple)"/>
-          <circle cx="148" cy="98.4" r="4" fill="var(--clr-purple)"/>
-          <circle cx="198" cy="81.7" r="4" fill="var(--clr-purple)"/>
-          <circle cx="248" cy="40.2" r="4" fill="var(--clr-purple)"/>
-          <circle cx="296" cy="39.3" r="5" fill="var(--clr-green)"/>
-          <text class="val-label" x="48" y="133" text-anchor="middle">1.7</text>
-          <text class="val-label" x="98" y="111" text-anchor="middle">12.4</text>
+          <line class="grid-line" x1="36" y1="25" x2="304" y2="25"/>
+          <line class="grid-line" x1="36" y1="65" x2="304" y2="65"/>
+          <line class="grid-line" x1="36" y1="105" x2="304" y2="105"/>
+          <line class="axis-line" x1="36" y1="145" x2="304" y2="145"/>
+          <text x="30" y="28" text-anchor="end">60</text>
+          <text x="30" y="68" text-anchor="end">40</text>
+          <text x="30" y="108" text-anchor="end">20</text>
+          <text x="30" y="148" text-anchor="end">0</text>
+          <polyline class="data-line data-line--accent"
+            points="50,141.5 99,120.1 148,98.4 197,81.7 246,40.2 295,39.3"/>
+          <circle class="data-dot--accent" cx="50" cy="141.5" r="3"/>
+          <circle class="data-dot--accent" cx="99" cy="120.1" r="3"/>
+          <circle class="data-dot--accent" cx="148" cy="98.4" r="3"/>
+          <circle class="data-dot--accent" cx="197" cy="81.7" r="3"/>
+          <circle class="data-dot--accent" cx="246" cy="40.2" r="3"/>
+          <circle class="data-dot--end" cx="295" cy="39.3" r="3.5"/>
+          <text class="val-label" x="50" y="133" text-anchor="middle">1.7</text>
+          <text class="val-label" x="99" y="111" text-anchor="middle">12.4</text>
           <text class="val-label" x="148" y="89" text-anchor="middle">23.3</text>
-          <text class="val-label" x="198" y="72" text-anchor="middle">31.7</text>
+          <text class="val-label" x="197" y="72" text-anchor="middle">31.7</text>
           <text class="val-label" x="246" y="31" text-anchor="middle">52.4</text>
-          <text class="val-label" x="292" y="30" text-anchor="middle">52.9</text>
-          <text x="48" y="164" text-anchor="middle">R1</text>
-          <text x="98" y="164" text-anchor="middle">R2</text>
-          <text x="148" y="164" text-anchor="middle">R3</text>
-          <text x="198" y="164" text-anchor="middle">R4</text>
-          <text x="248" y="164" text-anchor="middle">R5</text>
-          <text x="296" y="164" text-anchor="middle">R6</text>
+          <text class="val-label val-label--end" x="295" y="30" text-anchor="middle">52.9</text>
+          <text x="50" y="163" text-anchor="middle">R1</text>
+          <text x="99" y="163" text-anchor="middle">R2</text>
+          <text x="148" y="163" text-anchor="middle">R3</text>
+          <text x="197" y="163" text-anchor="middle">R4</text>
+          <text x="246" y="163" text-anchor="middle">R5</text>
+          <text x="295" y="163" text-anchor="middle">R6</text>
         </svg>
         <div class="chart-card__caption">
           <strong>X:</strong> Aynı 6 iyileştirme aşaması (R1 → R6) · <strong>Y (puan):</strong> Bölüm başına toplanan ortalama PPO ödül skoru (yüksek = hedef harekete daha yakın takip).
@@ -363,46 +391,38 @@
       <!-- Sol: Yürüyüş & Denge Bölüm Uzunluğu Evrimi -->
       <div class="chart-card">
         <div class="chart-card__header">
-          <h3 class="chart-card__title">Ayakta Kalma Süresi (Adım / 1000)</h3>
-          <span class="chart-card__sub">1000 adım ≈ 20 sn kesintisiz denge</span>
+          <h3 class="chart-card__title">Ayakta Kalma Süresi (Adım)</h3>
+          <span class="chart-card__sub">maks. 1000 adım ≈ 20 sn</span>
         </div>
         <svg class="svg-chart" viewBox="0 0 320 175" role="img" aria-label="Denge ve yürüyüş aşamaları boyunca ayakta kalma süresi evrimi">
-          <defs>
-            <linearGradient id="walkArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#00FF88" stop-opacity="0.25"/>
-              <stop offset="100%" stop-color="#00FF88" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <line class="grid-line" x1="34" y1="25" x2="305" y2="25"/>
-          <line class="grid-line" x1="34" y1="65" x2="305" y2="65"/>
-          <line class="grid-line" x1="34" y1="105" x2="305" y2="105"/>
-          <line class="grid-line" x1="34" y1="145" x2="305" y2="145"/>
-          <text x="2" y="29">1000</text>
-          <text x="6" y="69">667</text>
-          <text x="6" y="109">333</text>
-          <text x="16" y="149">0</text>
-          <!-- y = 145 - (val/1000)*120 -->
-          <polygon points="48,68.1 98,38.2 148,105.0 198,37.4 248,28.2 296,31.5 296,145 48,145" fill="url(#walkArea)"/>
-          <polyline fill="none" stroke="var(--clr-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-            points="48,68.1 98,38.2 148,105.0 198,37.4 248,28.2 296,31.5"/>
-          <circle cx="48" cy="68.1" r="4" fill="var(--clr-green)"/>
-          <circle cx="98" cy="38.2" r="4" fill="var(--clr-green)"/>
-          <circle cx="148" cy="105.0" r="4.5" fill="var(--clr-purple)"/>
-          <circle cx="198" cy="37.4" r="4" fill="var(--clr-green)"/>
-          <circle cx="248" cy="28.2" r="4" fill="var(--clr-green)"/>
-          <circle cx="296" cy="31.5" r="5" fill="var(--clr-cyan)"/>
-          <text class="val-label" x="48" y="59" text-anchor="middle">641</text>
-          <text class="val-label" x="98" y="29" text-anchor="middle">890</text>
+          <line class="grid-line" x1="36" y1="25" x2="304" y2="25"/>
+          <line class="grid-line" x1="36" y1="65" x2="304" y2="65"/>
+          <line class="grid-line" x1="36" y1="105" x2="304" y2="105"/>
+          <line class="axis-line" x1="36" y1="145" x2="304" y2="145"/>
+          <text x="30" y="28" text-anchor="end">1000</text>
+          <text x="30" y="68" text-anchor="end">667</text>
+          <text x="30" y="108" text-anchor="end">333</text>
+          <text x="30" y="148" text-anchor="end">0</text>
+          <polyline class="data-line data-line--accent"
+            points="50,68.1 99,38.2 148,105.0 197,37.4 246,28.2 295,31.5"/>
+          <circle class="data-dot--accent" cx="50" cy="68.1" r="3"/>
+          <circle class="data-dot--accent" cx="99" cy="38.2" r="3"/>
+          <circle class="data-dot--warn" cx="148" cy="105.0" r="3"/>
+          <circle class="data-dot--accent" cx="197" cy="37.4" r="3"/>
+          <circle class="data-dot--accent" cx="246" cy="28.2" r="3"/>
+          <circle class="data-dot--end" cx="295" cy="31.5" r="3.5"/>
+          <text class="val-label" x="50" y="59" text-anchor="middle">641</text>
+          <text class="val-label" x="99" y="29" text-anchor="middle">890</text>
           <text class="val-label" x="148" y="96" text-anchor="middle">333*</text>
-          <text class="val-label" x="198" y="28" text-anchor="middle">897</text>
-          <text class="val-label" x="248" y="19" text-anchor="middle">973</text>
-          <text class="val-label" x="292" y="22" text-anchor="middle">946</text>
-          <text x="48" y="164" text-anchor="middle">Denge</text>
-          <text x="98" y="164" text-anchor="middle">Sabit</text>
-          <text x="148" y="164" text-anchor="middle">Hack*</text>
-          <text x="198" y="164" text-anchor="middle">Faz</text>
-          <text x="248" y="164" text-anchor="middle">Simetri</text>
-          <text x="296" y="164" text-anchor="middle">Final</text>
+          <text class="val-label" x="197" y="28" text-anchor="middle">897</text>
+          <text class="val-label" x="246" y="19" text-anchor="middle">973</text>
+          <text class="val-label val-label--end" x="295" y="22" text-anchor="middle">946</text>
+          <text x="50" y="163" text-anchor="middle">Denge</text>
+          <text x="99" y="163" text-anchor="middle">Sabit</text>
+          <text x="148" y="163" text-anchor="middle">Hack*</text>
+          <text x="197" y="163" text-anchor="middle">Faz</text>
+          <text x="246" y="163" text-anchor="middle">Simetri</text>
+          <text x="295" y="163" text-anchor="middle">Final</text>
         </svg>
         <div class="chart-card__caption">
           <strong>X:</strong> Yürüyüş geliştirme aşamaları · <strong>Y (adım):</strong> Robotun düşmeden kesintisiz ayakta kalabildiği ortalama adım sayısı (50 Hz'de 1000 adım = 20 sn maksimum test süresi).
@@ -413,37 +433,63 @@
       <div class="chart-card">
         <div class="chart-card__header">
           <h3 class="chart-card__title">Sol / Sağ Ayak Temas Oranı</h3>
-          <span class="chart-card__sub">Her iki ayağın yere basma yüzdesi</span>
+          <span class="chart-card__sub">zemine basma (%)</span>
         </div>
-        <div class="bar-chart" style="gap: var(--space-3); margin-top: var(--space-2);">
-          <div>
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;margin-bottom:4px;">
-              <span style="color:var(--clr-text-primary);font-weight:600;">Asimetrik (Topal) Aşama</span>
-              <span style="color:var(--clr-purple);">Sol %100 · Sağ %49</span>
+        <div class="sym-list">
+          <div class="sym-item">
+            <div class="sym-item__head">
+              <span class="sym-item__name">Asimetrik (Topal) Aşama</span>
+              <span class="sym-item__note">fark 50.7 puan</span>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-              <div class="bar-row__track" style="height:16px;"><div class="bar-row__fill bar-row__fill--muted" style="width:100%;font-size:0.65rem;">L %100</div></div>
-              <div class="bar-row__track" style="height:16px;"><div class="bar-row__fill bar-row__fill--muted" style="width:49.3%;font-size:0.65rem;">R %49</div></div>
-            </div>
-          </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;margin-bottom:4px;">
-              <span style="color:var(--clr-text-primary);font-weight:600;">Simetrik Yürüyüş Aşaması</span>
-              <span style="color:var(--clr-green);">%100 Simetri · Kafa ±0.8°</span>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-              <div class="bar-row__track" style="height:16px;"><div class="bar-row__fill" style="width:72%;font-size:0.65rem;">L %72</div></div>
-              <div class="bar-row__track" style="height:16px;"><div class="bar-row__fill" style="width:72%;font-size:0.65rem;">R %72</div></div>
+            <div class="sym-item__pair">
+              <div class="sym-bar">
+                <span>L</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill sym-bar__fill--muted" style="width: 100%;"></div></div>
+                <span class="sym-bar__val">100%</span>
+              </div>
+              <div class="sym-bar">
+                <span>R</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill sym-bar__fill--muted" style="width: 49.3%;"></div></div>
+                <span class="sym-bar__val">49.3%</span>
+              </div>
             </div>
           </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;margin-bottom:4px;">
-              <span style="color:var(--clr-text-primary);font-weight:600;">Final (Ayna-Simetrik Kol)</span>
-              <span style="color:var(--clr-cyan);">Kol 0.1°–0.4° · Kafa ±0.6°</span>
+
+          <div class="sym-item">
+            <div class="sym-item__head">
+              <span class="sym-item__name">Simetrik Yürüyüş Aşaması</span>
+              <span class="sym-item__note">kafa ±0.8°</span>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-              <div class="bar-row__track" style="height:16px;"><div class="bar-row__fill" style="width:64.5%;font-size:0.65rem;">L %64.5</div></div>
-              <div class="bar-row__track" style="height:16px;"><div class="bar-row__fill" style="width:70.9%;font-size:0.65rem;">R %70.9</div></div>
+            <div class="sym-item__pair">
+              <div class="sym-bar">
+                <span>L</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill" style="width: 72%;"></div></div>
+                <span class="sym-bar__val">72.0%</span>
+              </div>
+              <div class="sym-bar">
+                <span>R</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill" style="width: 72%;"></div></div>
+                <span class="sym-bar__val">72.0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sym-item">
+            <div class="sym-item__head">
+              <span class="sym-item__name">Final (Ayna-Simetrik Kol)</span>
+              <span class="sym-item__note">kol 0.1°–0.4° · ±0.6°</span>
+            </div>
+            <div class="sym-item__pair">
+              <div class="sym-bar">
+                <span>L</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill" style="width: 64.5%;"></div></div>
+                <span class="sym-bar__val">64.5%</span>
+              </div>
+              <div class="sym-bar">
+                <span>R</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill" style="width: 70.9%;"></div></div>
+                <span class="sym-bar__val">70.9%</span>
+              </div>
             </div>
           </div>
         </div>
@@ -578,47 +624,441 @@
 
     <h2>Referanslar &amp; Açık Kaynak</h2>
     <ul>
-      <li><a href="https://github.com/menloresearch/asimov-1" target="_blank" style="color: var(--clr-cyan);">Menlo Research — Asimov-1 (25-DOF)</a> (Açık kaynaklı insansı robot modeli)</li>
-      <li><a href="https://github.com/mujocolab/mjlab" target="_blank" style="color: var(--clr-cyan);">mjlab</a> (MuJoCo Warp tabanlı RL simülasyon altyapısı)</li>
+      <li><a href="https://github.com/menloresearch/asimov-1" target="_blank" rel="noopener noreferrer">Menlo Research — Asimov-1 (25-DOF)</a> (Açık kaynaklı insansı robot modeli)</li>
+      <li><a href="https://github.com/mujocolab/mjlab" target="_blank" rel="noopener noreferrer">mjlab</a> (MuJoCo Warp tabanlı RL simülasyon altyapısı)</li>
     </ul>
+    </div>
+
+    <!-- ENGLISH BODY -->
+    <div data-lang-block="en" hidden>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-card__val">280.3M</div>
+        <div class="kpi-card__label">Total Simulation Steps</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__val">~64.9 Days</div>
+        <div class="kpi-card__label">Simulated Robot Time (~1,557 h)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__val">~7h 13m</div>
+        <div class="kpi-card__label">Wall-Clock Training Time</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__val">280×</div>
+        <div class="kpi-card__label">Peak Real-Time Factor</div>
+      </div>
+    </div>
+
+    <h2>1. Before Training: Motion Data &amp; Kinematic Verification</h2>
+    <p>One of the most common traps in humanoid RL is feeding raw motion data directly into the training loop and expecting the algorithm to figure everything out on its own. When retargeting motion from another morphology onto a target humanoid, subtle kinematic mismatches—opposite joint axes, a <strong>1.4294 rad (~82°)</strong> elbow zero-pose offset, a <strong>0.796</strong> leg-length scale factor, or foot-ground contact drift—can waste hours of training.</p>
+
+    <p>The best habit I picked up from this project is simple: <strong>watch the retargeted motion in slow motion inside the simulator before running a single training iteration.</strong> Do the feet actually plant on the floor, are joint limits saturated, and is torso balance physically plausible? Verifying this visually up front is orders of magnitude faster than hunting for bugs in reward terms later.</p>
+
+    <h2>2. Breaking the Hardware Barrier: WSL2 &amp; 4 GB VRAM Benchmark</h2>
+    <p>Humanoid RL and physics simulation are usually associated with native Linux workstations and multi-GPU servers. I ran this entire workflow on my daily machine without dual-booting or a remote server, using <strong>Windows + WSL2 (Ubuntu 22.04)</strong> and an <strong>NVIDIA GeForce GTX 1650 (4 GB VRAM)</strong>.</p>
+
+    <div class="post__callout">
+      <p><strong>Setup:</strong> Windows + WSL2 (Ubuntu 22.04) · GPU: NVIDIA GeForce GTX 1650 (4 GB VRAM, Turing) · 12-thread CPU · MuJoCo Warp / mjlab · PPO</p>
+    </div>
+
+    <p>Measured throughput and VRAM scaling across parallel environments on a 4 GB consumer GPU:</p>
+
+    <div class="chart-card">
+      <div class="chart-card__header">
+        <h3 class="chart-card__title">GTX 1650 (4 GB VRAM) — Parallel Environment Scaling</h3>
+        <span class="chart-card__sub">WSL2 · steps/sec · VRAM</span>
+      </div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-row__label">128 envs</span>
+          <div class="bar-row__track">
+            <div class="bar-row__fill bar-row__fill--muted" style="width: 24%;"></div>
+          </div>
+          <span class="bar-row__meta"><strong>3,360/s</strong> · 139 MiB</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-row__label">256 envs</span>
+          <div class="bar-row__track">
+            <div class="bar-row__fill bar-row__fill--muted" style="width: 43%;"></div>
+          </div>
+          <span class="bar-row__meta"><strong>6,079/s</strong> · 273 MiB</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-row__label bar-row__label--active">512 envs</span>
+          <div class="bar-row__track">
+            <div class="bar-row__fill" style="width: 100%;"></div>
+          </div>
+          <span class="bar-row__meta"><strong>14,174/s</strong> · 361 MiB</span>
+        </div>
+      </div>
+      <div class="chart-card__caption">
+        <strong>Y axis (left):</strong> Parallel robot instances running simultaneously · <strong>X axis (bar):</strong> Total simulation steps per second (280× real-time at 512 envs) · <strong>Right column:</strong> Measured GPU VRAM usage.
+      </div>
+    </div>
+
+    <p>Running <strong>512 parallel environments in only ~361 MiB VRAM</strong> at 10,000–14,174 steps/sec (~<strong>200–280× real-time</strong>) means simulating 65 days of robot experience in just over 7 hours. Reaching that stability on 4 GB VRAM + WSL2 required solving two system bottlenecks:</p>
+
+    <ul>
+      <li><strong>Raycast BVH VRAM Overflow:</strong> Measuring foot height with a raycast sensor on flat terrain exceeded the 4 GB VRAM limit during MuJoCo Warp's <code>build_mesh_bvh</code> stage. Replacing flat-ground raycasting with direct foot <code>site</code> Z-coordinate reads eliminated BVH memory overhead completely.</li>
+      <li><strong>WSL2 RAM Freeze During Video Recording:</strong> Buffering all frames in RAM during long motion captures consumed <strong>13.6 GB RAM</strong> and froze WSL2. Switching to a streaming <code>VideoWriter</code> pipeline that writes frames directly to disk dropped memory usage to a constant <strong>~2 MB RAM</strong>.</li>
+    </ul>
+
+    <h2>3. Experimental Progress: Raw Iterations Are Not Enough</h2>
+    <p>For whole-body dance tracking, I ran a 6-stage progression (<strong>8,000 iterations / ~92.2M steps</strong> total). The clearest takeaway was that simply adding more iterations locks the policy into a flat-footed local minimum. Targeted engineering interventions—reward shaping, unlocking consistent peak actuator torques, root position anchoring, and action smoothing—drove the real gains:</p>
+
+    <div class="charts-two">
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h3 class="chart-card__title">Body Tracking Error (cm)</h3>
+          <span class="chart-card__sub">20.9 → 4.5</span>
+        </div>
+        <svg class="svg-chart" viewBox="0 0 320 175" role="img" aria-label="Whole-body tracking error dropping from 20.9 cm to 4.5 cm across 6 runs">
+          <line class="grid-line" x1="36" y1="25" x2="304" y2="25"/>
+          <line class="grid-line" x1="36" y1="65" x2="304" y2="65"/>
+          <line class="grid-line" x1="36" y1="105" x2="304" y2="105"/>
+          <line class="axis-line" x1="36" y1="145" x2="304" y2="145"/>
+          <text x="30" y="28" text-anchor="end">24</text>
+          <text x="30" y="68" text-anchor="end">16</text>
+          <text x="30" y="108" text-anchor="end">8</text>
+          <text x="30" y="148" text-anchor="end">0</text>
+          <polyline class="data-line data-line--accent"
+            points="50,40.5 99,80 148,82 197,97.5 246,107.5 295,122.5"/>
+          <circle class="data-dot--accent" cx="50" cy="40.5" r="3"/>
+          <circle class="data-dot--accent" cx="99" cy="80" r="3"/>
+          <circle class="data-dot--accent" cx="148" cy="82" r="3"/>
+          <circle class="data-dot--accent" cx="197" cy="97.5" r="3"/>
+          <circle class="data-dot--accent" cx="246" cy="107.5" r="3"/>
+          <circle class="data-dot--end" cx="295" cy="122.5" r="3.5"/>
+          <text class="val-label" x="50" y="31" text-anchor="middle">20.9</text>
+          <text class="val-label" x="99" y="71" text-anchor="middle">13.0</text>
+          <text class="val-label" x="148" y="73" text-anchor="middle">12.6</text>
+          <text class="val-label" x="197" y="88" text-anchor="middle">9.5</text>
+          <text class="val-label" x="246" y="98" text-anchor="middle">7.5</text>
+          <text class="val-label val-label--end" x="295" y="113" text-anchor="middle">4.5</text>
+          <text x="50" y="163" text-anchor="middle">R1</text>
+          <text x="99" y="163" text-anchor="middle">R2</text>
+          <text x="148" y="163" text-anchor="middle">R3</text>
+          <text x="197" y="163" text-anchor="middle">R4</text>
+          <text x="246" y="163" text-anchor="middle">R5</text>
+          <text x="295" y="163" text-anchor="middle">R6</text>
+        </svg>
+        <div class="chart-card__caption">
+          <strong>X:</strong> 6 dance refinement runs (R1 baseline → R6 final) · <strong>Y (cm):</strong> Mean in-training 3D body position error (lower is better; deterministic eval: full body <strong>7.97 cm</strong>, pelvis <strong>6.37 cm</strong>).
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h3 class="chart-card__title">Training Reward (PPO)</h3>
+          <span class="chart-card__sub">+1.7 → +52.9</span>
+        </div>
+        <svg class="svg-chart" viewBox="0 0 320 175" role="img" aria-label="PPO training reward increasing from 1.7 to 52.9 across 6 runs">
+          <line class="grid-line" x1="36" y1="25" x2="304" y2="25"/>
+          <line class="grid-line" x1="36" y1="65" x2="304" y2="65"/>
+          <line class="grid-line" x1="36" y1="105" x2="304" y2="105"/>
+          <line class="axis-line" x1="36" y1="145" x2="304" y2="145"/>
+          <text x="30" y="28" text-anchor="end">60</text>
+          <text x="30" y="68" text-anchor="end">40</text>
+          <text x="30" y="108" text-anchor="end">20</text>
+          <text x="30" y="148" text-anchor="end">0</text>
+          <polyline class="data-line data-line--accent"
+            points="50,141.5 99,120.1 148,98.4 197,81.7 246,40.2 295,39.3"/>
+          <circle class="data-dot--accent" cx="50" cy="141.5" r="3"/>
+          <circle class="data-dot--accent" cx="99" cy="120.1" r="3"/>
+          <circle class="data-dot--accent" cx="148" cy="98.4" r="3"/>
+          <circle class="data-dot--accent" cx="197" cy="81.7" r="3"/>
+          <circle class="data-dot--accent" cx="246" cy="40.2" r="3"/>
+          <circle class="data-dot--end" cx="295" cy="39.3" r="3.5"/>
+          <text class="val-label" x="50" y="133" text-anchor="middle">1.7</text>
+          <text class="val-label" x="99" y="111" text-anchor="middle">12.4</text>
+          <text class="val-label" x="148" y="89" text-anchor="middle">23.3</text>
+          <text class="val-label" x="197" y="72" text-anchor="middle">31.7</text>
+          <text class="val-label" x="246" y="31" text-anchor="middle">52.4</text>
+          <text class="val-label val-label--end" x="295" y="30" text-anchor="middle">52.9</text>
+          <text x="50" y="163" text-anchor="middle">R1</text>
+          <text x="99" y="163" text-anchor="middle">R2</text>
+          <text x="148" y="163" text-anchor="middle">R3</text>
+          <text x="197" y="163" text-anchor="middle">R4</text>
+          <text x="246" y="163" text-anchor="middle">R5</text>
+          <text x="295" y="163" text-anchor="middle">R6</text>
+        </svg>
+        <div class="chart-card__caption">
+          <strong>X:</strong> Same 6 refinement stages (R1 → R6) · <strong>Y (score):</strong> Mean episodic PPO reward (higher = closer tracking to reference motion).
+        </div>
+      </div>
+    </div>
+
+    <p>Deterministic evaluations achieved zero-fall survival across the full clip (<code>749/749</code> frames); 3D pelvis error dropped from <strong>14.67 cm to 6.37 cm</strong>, neck orientation error fell from <strong>28.18° to ~1.5°</strong>, and left-foot lift amplitude rose from <strong>15.9% to 83%</strong>. <em>(R1–R6 track progression from initial defaults through reward sharpening, peak actuator torques, root anchoring, and motion smoothing.)</em></p>
+
+    <h2>4. Humanoid Gait Evolution &amp; FSM Transition Verification</h2>
+    <p>Tracking a single dance clip is step one; the harder engineering challenge is building <strong>fall-free, controlled transitions between active standing balance, symmetric human walking, and dynamic motion</strong>. Stability and symmetry across 12 iterative standing/walking runs are summarized below (1,000 steps ≈ 20 s max evaluation horizon):</p>
+
+    <div class="charts-two">
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h3 class="chart-card__title">Survival Horizon (Steps)</h3>
+          <span class="chart-card__sub">max 1,000 steps ≈ 20 s</span>
+        </div>
+        <svg class="svg-chart" viewBox="0 0 320 175" role="img" aria-label="Mean standing and walking survival horizon across development stages">
+          <line class="grid-line" x1="36" y1="25" x2="304" y2="25"/>
+          <line class="grid-line" x1="36" y1="65" x2="304" y2="65"/>
+          <line class="grid-line" x1="36" y1="105" x2="304" y2="105"/>
+          <line class="axis-line" x1="36" y1="145" x2="304" y2="145"/>
+          <text x="30" y="28" text-anchor="end">1000</text>
+          <text x="30" y="68" text-anchor="end">667</text>
+          <text x="30" y="108" text-anchor="end">333</text>
+          <text x="30" y="148" text-anchor="end">0</text>
+          <polyline class="data-line data-line--accent"
+            points="50,68.1 99,38.2 148,105.0 197,37.4 246,28.2 295,31.5"/>
+          <circle class="data-dot--accent" cx="50" cy="68.1" r="3"/>
+          <circle class="data-dot--accent" cx="99" cy="38.2" r="3"/>
+          <circle class="data-dot--warn" cx="148" cy="105.0" r="3"/>
+          <circle class="data-dot--accent" cx="197" cy="37.4" r="3"/>
+          <circle class="data-dot--accent" cx="246" cy="28.2" r="3"/>
+          <circle class="data-dot--end" cx="295" cy="31.5" r="3.5"/>
+          <text class="val-label" x="50" y="59" text-anchor="middle">641</text>
+          <text class="val-label" x="99" y="29" text-anchor="middle">890</text>
+          <text class="val-label" x="148" y="96" text-anchor="middle">333*</text>
+          <text class="val-label" x="197" y="28" text-anchor="middle">897</text>
+          <text class="val-label" x="246" y="19" text-anchor="middle">973</text>
+          <text class="val-label val-label--end" x="295" y="22" text-anchor="middle">946</text>
+          <text x="50" y="163" text-anchor="middle">Balance</text>
+          <text x="99" y="163" text-anchor="middle">Stand</text>
+          <text x="148" y="163" text-anchor="middle">Hack*</text>
+          <text x="197" y="163" text-anchor="middle">Phase</text>
+          <text x="246" y="163" text-anchor="middle">Symm.</text>
+          <text x="295" y="163" text-anchor="middle">Final</text>
+        </svg>
+        <div class="chart-card__caption">
+          <strong>X:</strong> Locomotion development milestones · <strong>Y (steps):</strong> Mean episode steps without falling (at 50 Hz, 1,000 steps = 20 s full horizon).
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h3 class="chart-card__title">Left / Right Foot Contact Ratio</h3>
+          <span class="chart-card__sub">ground contact (%)</span>
+        </div>
+        <div class="sym-list">
+          <div class="sym-item">
+            <div class="sym-item__head">
+              <span class="sym-item__name">Asymmetric (Limping) Stage</span>
+              <span class="sym-item__note">50.7 pt gap</span>
+            </div>
+            <div class="sym-item__pair">
+              <div class="sym-bar">
+                <span>L</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill sym-bar__fill--muted" style="width: 100%;"></div></div>
+                <span class="sym-bar__val">100%</span>
+              </div>
+              <div class="sym-bar">
+                <span>R</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill sym-bar__fill--muted" style="width: 49.3%;"></div></div>
+                <span class="sym-bar__val">49.3%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sym-item">
+            <div class="sym-item__head">
+              <span class="sym-item__name">Symmetric Gait Stage</span>
+              <span class="sym-item__note">head ±0.8°</span>
+            </div>
+            <div class="sym-item__pair">
+              <div class="sym-bar">
+                <span>L</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill" style="width: 72%;"></div></div>
+                <span class="sym-bar__val">72.0%</span>
+              </div>
+              <div class="sym-bar">
+                <span>R</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill" style="width: 72%;"></div></div>
+                <span class="sym-bar__val">72.0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sym-item">
+            <div class="sym-item__head">
+              <span class="sym-item__name">Final (Mirror-Symmetric Arms)</span>
+              <span class="sym-item__note">arms 0.1°–0.4° · ±0.6°</span>
+            </div>
+            <div class="sym-item__pair">
+              <div class="sym-bar">
+                <span>L</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill" style="width: 64.5%;"></div></div>
+                <span class="sym-bar__val">64.5%</span>
+              </div>
+              <div class="sym-bar">
+                <span>R</span>
+                <div class="sym-bar__track"><div class="sym-bar__fill" style="width: 70.9%;"></div></div>
+                <span class="sym-bar__val">70.9%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-card__caption">
+          <strong>L / R bars (%):</strong> Percentage of walking duration each foot stays in ground contact. Close values indicate symmetric stepping; a wide gap (e.g., 100% vs 49%) exposes a limping gait.
+        </div>
+      </div>
+    </div>
+
+    <div class="post__table-wrap">
+      <table class="post__table">
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Goal</th>
+            <th>Observed Issue</th>
+            <th>Fix &amp; Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Balance → Stand</strong></td>
+            <td>Stable active standing balance</td>
+            <td>Fine-tuning into walking led to foot-shuffling drift</td>
+            <td>Separated a dedicated rock-solid <code>STAND</code> policy</td>
+          </tr>
+          <tr>
+            <td><strong>2. Hack* &amp; Limping Stage</strong></td>
+            <td>Distinct human stepping from scratch</td>
+            <td>Single-leg air-time reward hacking (<em>flamingo</em>) and left-foot dragging (<code>L 100% / R 49%</code>)</td>
+            <td>Removed air-time reward; enforced visual + symmetry checks</td>
+          </tr>
+          <tr>
+            <td><strong>3. Phase &amp; Symmetry</strong></td>
+            <td>Rhythmic alternating steps &amp; steady head</td>
+            <td>Upper-body / head sway (<code>±10°</code>) in initial phase run</td>
+            <td>Upper-body stabilization reached <strong>100% L/R symmetry</strong> and <code>±0.8°</code> head</td>
+          </tr>
+          <tr>
+            <td><strong>4. Final (Mirror Arms)</strong></td>
+            <td>Natural vertical human arm swing</td>
+            <td>Right shoulder stuck at mechanical limit due to zero gradient</td>
+            <td>Trained from scratch with mirror-symmetric target: <strong>0.1°–0.4° arm symmetry</strong>, <code>±0.6°</code> head</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>I unified 3 separate RL policies (<code>STAND</code>, <code>WALK</code>, <code>DANCE</code>) inside a single physics-loop FSM and verified them in headless scenarios:</p>
+
+    <div class="post__table-wrap">
+      <table class="post__table">
+        <thead>
+          <tr>
+            <th>FSM Verification Scenario</th>
+            <th>Duration</th>
+            <th>Distance / Alignment</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>STAND → DANCE → STAND</strong></td>
+            <td>22.0 s</td>
+            <td>—</td>
+            <td><span class="status-pass">PASS · 0 falls</span></td>
+          </tr>
+          <tr>
+            <td><strong>WALK → BRAKE → DANCE → STAND → WALK</strong></td>
+            <td>23.1 s</td>
+            <td>1.40 m + 1.39 m</td>
+            <td><span class="status-pass">PASS · 0 falls</span></td>
+          </tr>
+          <tr>
+            <td><strong>WALK → BRAKE → YAW-ALIGNED DANCE (+23.4°) → STAND → WALK</strong></td>
+            <td>23.4 s</td>
+            <td>1.46 m + 1.47 m (97.7%)</td>
+            <td><span class="status-pass">PASS · 0 falls</span></td>
+          </tr>
+          <tr>
+            <td><strong>END-TO-END FSM &amp; SAFETY SCENARIO (Mirror Arms · 2× Push + E-STOP)</strong></td>
+            <td>57.8 s</td>
+            <td>0.1°–0.4° arm symmetry · 0.0 cm entry alignment</td>
+            <td><span class="status-pass">PASS · 0 falls + E-STOP</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. Safety Layer: A Falling Robot Must Not Flail</h2>
+    <p>On humanoid hardware, balancing and tracking are only half the story; <strong>how the system behaves when it fails</strong> is just as critical for actuator and human safety. If an RL policy keeps commanding aggressive torques after losing balance, the robot flails on the floor and risks damaging hardware and surroundings.</p>
+
+    <p>To prevent this from simulation onward, I built a hardware-grade <strong>safety layer</strong> directly into the control loop:</p>
+
+    <ul>
+      <li><strong>Automatic Fall Detection &amp; Passive Damping:</strong> Whenever pelvis height drops below <code>z &lt; 0.35 m</code> or torso tilt exceeds <code>&gt; 60°</code>, the active RL policy cuts out immediately and all joints switch to passive <strong>damping</strong> (<code>kp = 0, kd = 2.0</code>) to dissipate energy safely.</li>
+      <li><strong>Manual Emergency Stop (E-STOP):</strong> A single command from either the viewer or terminal immediately engages passive damping, and PD gains are only restored after a controlled reset.</li>
+      <li><strong>Watchdog Protection:</strong> Any numerical corruption (<code>NaN / Inf</code>) in policy outputs automatically triggers passive damping without waiting for human intervention.</li>
+    </ul>
+
+    <div class="post__callout">
+      <p><strong>Robustness &amp; Push Calibration:</strong> Because the walking policy recovers even from a single-step <strong>2.0 m/s</strong> lateral impulse without falling, the final safety demo uses a calibrated <code>0.10 s</code> lateral push (<code>dv = 1.25 m/s | ~278 N</code>) that induces a realistic tip-over rather than launching the robot airborne. Making safety reflexes part of the FSM from day one eliminates a major Sim2Real risk early.</p>
+    </div>
+
+    <h2>6. Key Engineering Lessons from the Field</h2>
+
+    <div class="reward-hack-box">
+      <div>
+        <div class="reward-hack-box__label">Live Case · Reward Hacking</div>
+        <h3 class="reward-hack-box__title">"Flamingo Syndrome"</h3>
+        <p style="margin-bottom: var(--space-3);">When I rewarded foot air time to encourage clearer stepping rhythm, the agent discovered it could collect free reward by <strong>lifting one foot slightly off the ground and holding it there</strong> instead of actually walking.</p>
+        <p style="margin-bottom: 0;">This made it unmistakable that RL optimizes loopholes in the reward function rather than designer intent; removing the air-time term and shaping gait solely through velocity-coupled clearance, swing, and posture terms resolved it.</p>
+      </div>
+      <figure class="reward-hack-box__figure">
+        <img src="../../assets/img/rl_asimov/reward_hack_flamingo.png" alt="RL Reward Hacking example — humanoid robot holding one foot in the air (Flamingo pose)" loading="lazy">
+        <figcaption>"Flamingo pose" caught in simulation</figcaption>
+      </figure>
+    </div>
+
+    <ul>
+      <li><strong>Split lower/upper body blending &amp; anchor alignment:</strong> Blending leg targets too slowly between two balance policies weakens inverted-pendulum control authority. Using fast <strong>0.16 s</strong> (8-step) Cosine S-curve blending for the legs and smooth <strong>0.50 s</strong> (25-step) blending for the upper body, aligning dance entry to the true anchor body (<code>waist_yaw_link</code>) instead of <code>pelvis</code> (cutting initial offset from <strong>+5.4 cm to 0.0 cm</strong>), and exiting at upright frame <code>t=700</code> instead of the tilted end hop (<code>17.8°</code>, <code>t=730..749</code>) while narrowing stance from <code>~41 cm</code> to <code>&lt; 27 cm</code> before <code>STAND</code> (<code>~19 cm</code>) completely eliminated both lurching and hopping.</li>
+      <li><strong>Zero-gradient mechanical limits &amp; mirror symmetry:</strong> Once the right shoulder roll joint hit its <code>0°</code> lower limit, the gradient vanished (<code>dq/da = 0</code>), making checkpoint continuation unable to escape. Training from scratch with a mirror-symmetric target achieved <strong>0.1°–0.4° arm symmetry</strong> (<em>shoulder pitch: +1.3° / +1.4°, shoulder roll: -10.1° / +9.8°, elbow: +11.8° / -11.4°</em>).</li>
+      <li><strong>Scalar rewards lie—visual &amp; symmetry checks are mandatory:</strong> One walking run posted high scalar reward and <strong>97.7%</strong> distance tracking, yet headless frame strips and L/R foot contact ratios (<strong>Left 100% vs Right 49.3%</strong>) revealed an asymmetric limping local minimum inherited from an earlier checkpoint. Every locomotion checkpoint must pass <strong>L/R contact symmetry, visual frame strips, and a zero-command stillness check</strong>.</li>
+      <li><strong>Actuator torque saturation:</strong> Continuous rated <strong>45 Nm</strong> caps stalled hip/knee joints during single-leg dance balance; consistently enabling real peak torques (<strong>75 / 90 Nm</strong> — measured left-hip peak <strong>77.9 Nm</strong>) across model and controller lifted crouch/knee-bend fidelity from <strong>42% to 85–94%</strong>.</li>
+      <li><strong>Checkpoint inheritance &amp; local minima:</strong> Fine-tuning a pure standing policy into walking can trap the agent in a foot-shuffling minimum; clean from-scratch training produces far more natural stepping.</li>
+      <li><strong>Braking &amp; yaw alignment before FSM switches:</strong> Entering dance from walking without first braking linear velocity and aligning reference yaw to the robot's current heading induces sharp corrective torques that cause tip-overs in the first 1–2 seconds.</li>
+      <li><strong>Sim2Real mindset:</strong> Designing observation spaces that stay stable without privileged simulator-only signals (such as noiseless ground-truth base velocity) is decisive when targeting real hardware.</li>
+    </ul>
+
+    <h2>Ongoing Work</h2>
+    <p>The omnidirectional walking policy with <strong>0.1°–0.4° mirror-symmetric vertical human arms</strong>, the <code>0.0 cm</code>-aligned zero-hop 3-policy FSM (<code>STAND ↔ WALK ↔ DANCE</code>), and the calibrated automatic <code>SAFETY DAMPING</code> layer are verified across a <strong>57.8-second continuous end-to-end scenario</strong>. Next up: longer choreographies, ONNX Sim2Sim validation, and an autonomous post-fall recovery policy.</p>
+
+    <h2>References &amp; Open Source</h2>
+    <ul>
+      <li><a href="https://github.com/menloresearch/asimov-1" target="_blank" rel="noopener noreferrer">Menlo Research — Asimov-1 (25-DOF)</a> (Open-source humanoid robot model)</li>
+      <li><a href="https://github.com/mujocolab/mjlab" target="_blank" rel="noopener noreferrer">mjlab</a> (MuJoCo Warp RL simulation framework)</li>
+    </ul>
+    </div>
   </div>
 
   <div class="post__nav">
     <span></span>
-    <a href="wsl-uav-moving-platform-landing.html">WSL2 Üzerinde Hareketli Platforma İHA İnişi →</a>
+    <a href="wsl-uav-moving-platform-landing.html"
+      data-tr="WSL2 Üzerinde Hareketli Platforma İHA İnişi →"
+      data-en="Autonomous UAV Landing on a Moving Platform in WSL2 →">WSL2 Üzerinde Hareketli Platforma İHA İnişi →</a>
   </div>
 </article>
 
 <footer class="footer">
   <div class="container">
     <div class="footer__bottom" style="border-top: none; padding-top: 0;">
-      <div class="footer__copy">© 2026 Harun Ensarioğlu. <span>Tüm hakları saklıdır.</span></div>
+      <div class="footer__copy" data-tr="© 2026 Harun Ensarioğlu. Tüm hakları saklıdır."
+        data-en="© 2026 Harun Ensarioğlu. All rights reserved.">© 2026 Harun Ensarioğlu. Tüm hakları saklıdır.</div>
       <div class="footer__socials">
-        <a href="https://github.com/HarunEnsar" target="_blank" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://github.com/HarunEnsar" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="../../assets/js/theme.js?v=20261205"></script>
-<script>
-const hamburger = document.getElementById('hamburger');
-const mobileNav = document.getElementById('mobileNav');
-if (hamburger && mobileNav) {
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileNav.classList.toggle('open');
-  });
-  mobileNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobileNav.classList.remove('open');
-    });
-  });
-}
-</script>
+<script src="../../assets/js/theme.js?v=20261207h"></script>
+<script src="../../assets/js/main.js?v=20261207h"></script>
 </body>
 </html>

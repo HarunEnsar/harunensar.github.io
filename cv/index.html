@@ -7,47 +7,64 @@
   <meta name="description" content="Harun Ensarioğlu CV - Robotic Software Developer">
   <link rel="canonical" href="https://harunensar.github.io/cv/">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/index.css?v=20261205">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261205">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=20261205">
+  <link rel="stylesheet" href="../assets/css/index.css?v=20261207g">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261207g">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261207g">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     .cv-page { padding-top: 100px; min-height: 100vh; }
-    .cv-toggle { display: flex; justify-content: center; gap: var(--space-4); margin-bottom: var(--space-10); }
-    .cv-frame { width: 100%; height: 80vh; border: 1px solid var(--clr-border); border-radius: var(--radius-xl); background: #fff; }
-    .cv-download { display: flex; justify-content: center; gap: var(--space-4); margin-top: var(--space-8); }
+    .cv-toggle { display: flex; justify-content: flex-start; gap: var(--space-3); margin-bottom: var(--space-8); }
+    .cv-frame { width: 100%; height: 80vh; border: 1px solid var(--clr-border-strong); border-radius: var(--radius-xl); background: #fff; }
+    .cv-download { display: flex; justify-content: flex-start; gap: var(--space-3); margin-top: var(--space-6); }
     .cv-section { display: none; }
     .cv-section.active { display: block; }
   </style>
 </head>
 <body>
-<nav class="navbar scrolled" id="navbar">
+<nav class="navbar" id="navbar">
   <div class="container navbar__inner">
-    <a href="../index.html" class="navbar__logo">H<span>.</span>E</a>
+    <a href="../index.html" class="navbar__logo">Harun Ensarioğlu<span>.</span></a>
     <div class="navbar__nav">
-      <a href="../index.html#about" class="navbar__link">Hakkımda</a>
-      <a href="../index.html#projects" class="navbar__link">Projeler</a>
-      <a href="../blog/index.html" class="navbar__link">Blog</a>
-      <a href="../index.html#contact" class="navbar__link">İletişim</a>
+      <a href="../projects/index.html" class="navbar__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+      <a href="../about/index.html" class="navbar__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+      <a href="../blog/index.html" class="navbar__link" data-tr="Blog" data-en="Blog">Blog</a>
+      <a href="index.html" class="navbar__link active" data-tr="CV" data-en="CV">CV</a>
+      <a href="../contact/index.html" class="navbar__link" data-tr="İletişim" data-en="Contact">İletişim</a>
     </div>
     <div class="navbar__actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Gündüz moduna geç" title="Gündüz moduna geç">
         <i class="fa-solid fa-sun"></i>
       </button>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
     </div>
+    <button class="hamburger" id="hamburger" aria-label="Menü">
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+    </button>
   </div>
 </nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="../projects/index.html" class="mobile-nav__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+  <a href="../about/index.html" class="mobile-nav__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+  <a href="../blog/index.html" class="mobile-nav__link" data-tr="Blog" data-en="Blog">Blog</a>
+  <a href="index.html" class="mobile-nav__link" data-tr="CV" data-en="CV">CV</a>
+  <a href="../contact/index.html" class="mobile-nav__link" data-tr="İletişim" data-en="Contact">İletişim</a>
+</div>
 
 <section class="cv-page section" id="cv">
   <div class="container">
     <div class="section-header">
-      <div class="section-header__label">Özgeçmiş</div>
-      <h1 class="section-header__title">Curriculum <span class="highlight">Vitae</span></h1>
-      <div class="section-header__line"></div>
+      <div class="section-header__label" data-tr="Özgeçmiş" data-en="Resume">Özgeçmiş</div>
+      <h1 class="section-header__title">Curriculum Vitae</h1>
     </div>
 
     <div class="cv-toggle">
-      <button class="btn btn--primary" id="btnTR" onclick="showCV('tr')"><i class="fa-solid fa-flag"></i> Türkçe</button>
+      <button class="btn btn--primary" id="btnTR" onclick="showCV('tr')"><i class="fa-solid fa-file-lines"></i> Türkçe</button>
       <button class="btn btn--outline" id="btnEN" onclick="showCV('en')"><i class="fa-solid fa-globe"></i> English</button>
     </div>
 
@@ -59,13 +76,28 @@
     </div>
 
     <div class="cv-download">
-      <a href="../Harun_Ensarioglu_CV_TR.pdf" download class="btn btn--outline btn--sm"><i class="fa-solid fa-download"></i> TR PDF İndir</a>
-      <a href="../Harun_Ensarioglu_CV_EN.pdf" download class="btn btn--outline btn--sm"><i class="fa-solid fa-download"></i> EN PDF Download</a>
+      <a href="../Harun_Ensarioglu_CV_TR.pdf" download data-fixed-cv class="btn btn--outline btn--sm"><i class="fa-solid fa-download"></i> TR PDF İndir</a>
+      <a href="../Harun_Ensarioglu_CV_EN.pdf" download data-fixed-cv class="btn btn--outline btn--sm"><i class="fa-solid fa-download"></i> EN PDF Download</a>
     </div>
   </div>
 </section>
 
-<script src="../assets/js/theme.js"></script>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="border-top: none; padding-top: 0;">
+      <div class="footer__copy" data-tr="© 2026 Harun Ensarioğlu. Tüm hakları saklıdır."
+        data-en="© 2026 Harun Ensarioğlu. All rights reserved.">© 2026 Harun Ensarioğlu. Tüm hakları saklıdır.</div>
+      <div class="footer__socials">
+        <a href="https://github.com/HarunEnsar" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/theme.js?v=20261207g"></script>
 <script>
 function showCV(lang) {
   document.getElementById('cvTR').classList.toggle('active', lang === 'tr');
@@ -73,6 +105,12 @@ function showCV(lang) {
   document.getElementById('btnTR').className = lang === 'tr' ? 'btn btn--primary' : 'btn btn--outline';
   document.getElementById('btnEN').className = lang === 'en' ? 'btn btn--primary' : 'btn btn--outline';
 }
+window.addEventListener('site:langchange', (e) => {
+  if (e.detail && (e.detail.lang === 'tr' || e.detail.lang === 'en')) {
+    showCV(e.detail.lang);
+  }
+});
 </script>
+<script src="../assets/js/main.js?v=20261207g"></script>
 </body>
 </html>

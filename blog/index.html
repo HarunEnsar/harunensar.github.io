@@ -27,34 +27,38 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="../assets/css/index.css?v=20261206f">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261206f">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=20261206f">
+  <link rel="stylesheet" href="../assets/css/index.css?v=20261207g">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261207g">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261207g">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     .blog-page { padding-top: 100px; min-height: 100vh; }
-    .blog-filters { display: flex; justify-content: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-10); }
-    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--space-6); }
-    .blog-card__img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--clr-border); margin-bottom: var(--space-4); }
-    .blog-card__category { margin-top: var(--space-3); }
-    .empty-state { text-align: center; padding: var(--space-16); color: var(--clr-text-muted); font-family: var(--font-mono); }
+    .blog-filters { display: flex; justify-content: flex-start; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-8); }
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-6); }
+    .blog-card__img { width: 100%; height: 204px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--clr-border); margin-bottom: var(--space-4); }
+    .blog-card__category { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .empty-state { text-align: center; padding: var(--space-16); color: var(--clr-text-muted); font-family: var(--font-mono); font-size: var(--fs-sm); }
   </style>
 </head>
 <body>
-<nav class="navbar scrolled">
+<nav class="navbar" id="navbar">
   <div class="container navbar__inner">
-    <a href="../index.html" class="navbar__logo">H<span>.</span>E</a>
+    <a href="../index.html" class="navbar__logo">Harun Ensarioğlu<span>.</span></a>
     <div class="navbar__nav">
-      <a href="../index.html#about" class="navbar__link">Hakkımda</a>
-      <a href="../index.html#projects" class="navbar__link">Projeler</a>
-      <a href="index.html" class="navbar__link active">Blog</a>
-      <a href="../cv/index.html" class="navbar__link">CV</a>
-      <a href="../index.html#contact" class="navbar__link">İletişim</a>
+      <a href="../projects/index.html" class="navbar__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+      <a href="../about/index.html" class="navbar__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+      <a href="index.html" class="navbar__link active" data-tr="Blog" data-en="Blog">Blog</a>
+      <a href="../cv/index.html" class="navbar__link" data-tr="CV" data-en="CV">CV</a>
+      <a href="../contact/index.html" class="navbar__link" data-tr="İletişim" data-en="Contact">İletişim</a>
     </div>
     <div class="navbar__actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Gündüz moduna geç" title="Gündüz moduna geç">
         <i class="fa-solid fa-sun"></i>
       </button>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Menü">
       <span class="hamburger__line"></span>
@@ -65,28 +69,29 @@
 </nav>
 
 <div class="mobile-nav" id="mobileNav">
-  <a href="../index.html#about" class="mobile-nav__link">Hakkımda</a>
-  <a href="../index.html#projects" class="mobile-nav__link">Projeler</a>
-  <a href="index.html" class="mobile-nav__link">Blog</a>
-  <a href="../cv/index.html" class="mobile-nav__link">CV</a>
-  <a href="../index.html#contact" class="mobile-nav__link">İletişim</a>
+  <a href="../projects/index.html" class="mobile-nav__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+  <a href="../about/index.html" class="mobile-nav__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+  <a href="index.html" class="mobile-nav__link" data-tr="Blog" data-en="Blog">Blog</a>
+  <a href="../cv/index.html" class="mobile-nav__link" data-tr="CV" data-en="CV">CV</a>
+  <a href="../contact/index.html" class="mobile-nav__link" data-tr="İletişim" data-en="Contact">İletişim</a>
 </div>
 
 <section class="blog-page section">
   <div class="container">
     <div class="section-header">
       <div class="section-header__label">Blog</div>
-      <h1 class="section-header__title">Yazılar & <span class="highlight">Araştırmalar</span></h1>
-      <div class="section-header__line"></div>
-      <p class="section-header__desc">Robotik, yapay zeka ve teknoloji üzerine düşüncelerim ve deneyimlerim.</p>
+      <h1 class="section-header__title" data-tr="Teknik yazılar ve notlar" data-en="Technical posts &amp; notes">Teknik yazılar ve notlar</h1>
+      <p class="section-header__desc"
+        data-tr="Robotik, pekiştirmeli öğrenme, simülasyon ve otonom sistemler üzerine saha deneyimlerim."
+        data-en="Field notes on robotics, reinforcement learning, physics simulation, and autonomous systems.">Robotik, pekiştirmeli öğrenme, simülasyon ve otonom sistemler üzerine saha deneyimlerim.</p>
     </div>
 
     <div class="blog-filters">
-      <button class="chip active" data-filter="all">Tümü</button>
-      <button class="chip" data-filter="robotics">Robotik</button>
-      <button class="chip" data-filter="ai">Yapay Zeka</button>
-      <button class="chip" data-filter="uav">UAV</button>
-      <button class="chip" data-filter="tutorial">Tutorial</button>
+      <button class="chip active" data-filter="all" data-tr="Tümü" data-en="All">Tümü</button>
+      <button class="chip" data-filter="robotics" data-tr="Robotik" data-en="Robotics">Robotik</button>
+      <button class="chip" data-filter="ai" data-tr="Yapay Zeka" data-en="AI &amp; RL">Yapay Zeka</button>
+      <button class="chip" data-filter="uav" data-tr="İHA / UAV" data-en="UAV">İHA / UAV</button>
+      <button class="chip" data-filter="tutorial" data-tr="Rehber" data-en="Tutorial">Rehber</button>
     </div>
 
     <div class="blog-grid" id="blogGrid">
@@ -94,51 +99,79 @@
         <video src="../assets/videos/asimov1_showcase_final_hd.mp4" class="blog-card__img" autoplay loop muted playsinline preload="metadata"></video>
         <div class="card__meta">
           <span class="card__date">2026-12-06</span>
-          <span class="card__read-time">8 dk okuma</span>
+          <span class="card__read-time" data-tr="8 dk okuma" data-en="8 min read">8 dk okuma</span>
         </div>
-        <h3 class="card__title">İnsansı Robotlarda Tüm-Vücut Hareket Takibi ve RL Deneyimlerim</h3>
-        <p class="card__desc">GTX 1650 (4 GB VRAM) + WSL2 üzerinde 280.3M adımlık RL eğitimi, ayna-simetrik yürüyüş, 3-politikalı FSM geçişleri ve otomatik düşme koruması.</p>
-        <div class="blog-card__category"><span class="badge--green badge">Devam Ediyor</span> <span class="badge--purple badge">Physical AI</span> <span class="badge">Robotik</span></div>
+        <h3 class="card__title"
+          data-tr="İnsansı Robotlarda Tüm-Vücut Hareket Takibi ve RL Deneyimlerim"
+          data-en="Whole-Body Motion Tracking &amp; RL on a 25-DOF Humanoid">İnsansı Robotlarda Tüm-Vücut Hareket Takibi ve RL Deneyimlerim</h3>
+        <p class="card__desc"
+          data-tr="GTX 1650 (4 GB VRAM) + WSL2 üzerinde 280.3M adımlık RL eğitimi, ayna-simetrik yürüyüş, 3-politikalı FSM geçişleri ve otomatik düşme koruması."
+          data-en="280.3M-step RL training on a 4 GB VRAM GPU in WSL2, mirror-symmetric walking, 3-policy FSM transitions, and automatic fall damping.">GTX 1650 (4 GB VRAM) + WSL2 üzerinde 280.3M adımlık RL eğitimi, ayna-simetrik yürüyüş, 3-politikalı FSM geçişleri ve otomatik düşme koruması.</p>
+        <div class="blog-card__category">
+          <span class="badge badge--green" data-tr="Devam ediyor" data-en="In progress">Devam ediyor</span>
+          <span class="badge">Physical AI</span>
+          <span class="badge">MuJoCo</span>
+        </div>
       </a>
 
       <a href="posts/wsl-uav-moving-platform-landing.html" class="card card--blog" data-category="uav robotics tutorial">
         <img src="../assets/img/uav-landing/1.png" alt="WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi" class="blog-card__img" loading="lazy">
         <div class="card__meta">
           <span class="card__date">2026-12-05</span>
-          <span class="card__read-time">9 dk okuma</span>
+          <span class="card__read-time" data-tr="9 dk okuma" data-en="9 min read">9 dk okuma</span>
         </div>
-        <h3 class="card__title">WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi</h3>
-        <p class="card__desc">ROS Noetic, Gazebo 11, ArduPilot SITL ve ArUco ile hareketli platforma iniş simülasyonunu WSL2'ye taşıma sürecinde yaşanan sorunlar ve çözümler.</p>
-        <div class="blog-card__category"><span class="badge">UAV</span> <span class="badge--green badge">WSL2</span> <span class="badge--purple badge">ROS</span></div>
+        <h3 class="card__title"
+          data-tr="WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi"
+          data-en="Autonomous UAV Landing on a Moving Platform in WSL2">WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi</h3>
+        <p class="card__desc"
+          data-tr="ROS Noetic, Gazebo 11, ArduPilot SITL ve ArUco ile hareketli platforma iniş simülasyonunu WSL2'ye taşıma sürecinde yaşanan sorunlar ve çözümler."
+          data-en="Porting a ROS Noetic, Gazebo 11, ArduPilot SITL, and ArUco moving-platform landing stack to WSL2 — engineering bottlenecks and fixes.">ROS Noetic, Gazebo 11, ArduPilot SITL ve ArUco ile hareketli platforma iniş simülasyonunu WSL2'ye taşıma sürecinde yaşanan sorunlar ve çözümler.</p>
+        <div class="blog-card__category">
+          <span class="badge">UAV</span>
+          <span class="badge">WSL2</span>
+          <span class="badge">ROS</span>
+        </div>
       </a>
 
-      <!-- Example post card -->
       <a href="posts/ros2-baslangic.html" class="card card--blog" data-category="robotics tutorial">
-        <img src="../assets/img/blog-covers/ros2-humble.png" alt="ROS 2 Humble Resmi Görseli" class="blog-card__img" style="object-fit:contain;padding:16px;background:#0F172A" loading="lazy">
+        <img src="../assets/img/blog-covers/ros2-humble.png" alt="ROS 2 Humble Resmi Görseli" class="blog-card__img" style="object-fit:contain;padding:8px;background:#9ed9f7" loading="lazy">
         <div class="card__meta">
           <span class="card__date">2025-06-20</span>
-          <span class="card__read-time">5 dk okuma</span>
+          <span class="card__read-time" data-tr="3 dk okuma" data-en="3 min read">3 dk okuma</span>
         </div>
-        <h3 class="card__title">ROS 2 ile Başlangıç Rehberi</h3>
-        <p class="card__desc">Robot Operating System 2'ye giriş. Temel kavramlar, kurulum ve ilk node oluşturma.</p>
-        <div class="blog-card__category"><span class="badge">Robotik</span> <span class="badge--green badge">Tutorial</span></div>
+        <h3 class="card__title"
+          data-tr="ROS 2 ile Başlangıç Rehberi"
+          data-en="Getting Started with ROS 2">ROS 2 ile Başlangıç Rehberi</h3>
+        <p class="card__desc"
+          data-tr="Robot Operating System 2'ye giriş. Temel kavramlar, kurulum ve ilk node oluşturma."
+          data-en="Introduction to Robot Operating System 2: core concepts, setup, and building your first node.">Robot Operating System 2'ye giriş. Temel kavramlar, kurulum ve ilk node oluşturma.</p>
+        <div class="blog-card__category">
+          <span class="badge">ROS 2</span>
+          <span class="badge">Tutorial</span>
+        </div>
       </a>
 
       <a href="posts/isaac-sim-quadruped.html" class="card card--blog" data-category="robotics ai">
         <img src="../assets/img/blog-covers/isaac-quadruped.jpg" alt="NVIDIA Isaac Sim / Isaac Lab ANYmal-C Quadruped Simülasyonu" class="blog-card__img" loading="lazy">
         <div class="card__meta">
           <span class="card__date">2025-06-15</span>
-          <span class="card__read-time">8 dk okuma</span>
+          <span class="card__read-time" data-tr="3 dk okuma" data-en="3 min read">3 dk okuma</span>
         </div>
-        <h3 class="card__title">Isaac Sim ile Quadruped Robot Simülasyonu</h3>
-        <p class="card__desc">NVIDIA Isaac Sim ortamında dört ayaklı robot simülasyonu ve RL ile yürüyüş öğrenme.</p>
-        <div class="blog-card__category"><span class="badge--purple badge">AI</span> <span class="badge">Robotik</span></div>
+        <h3 class="card__title"
+          data-tr="Isaac Sim ile Quadruped Robot Simülasyonu"
+          data-en="Quadruped Robot Simulation in NVIDIA Isaac Sim">Isaac Sim ile Quadruped Robot Simülasyonu</h3>
+        <p class="card__desc"
+          data-tr="NVIDIA Isaac Sim ortamında dört ayaklı robot simülasyonu ve RL ile yürüyüş öğrenme."
+          data-en="Simulating a quadruped robot and training locomotion policies with RL in NVIDIA Isaac Sim.">NVIDIA Isaac Sim ortamında dört ayaklı robot simülasyonu ve RL ile yürüyüş öğrenme.</p>
+        <div class="blog-card__category">
+          <span class="badge">Isaac Sim</span>
+          <span class="badge">RL</span>
+        </div>
       </a>
     </div>
 
     <div class="empty-state" id="emptyState" style="display:none">
-      <i class="fa-solid fa-search" style="font-size:2rem;margin-bottom:var(--space-4)"></i>
-      <p>>_ Bu kategoride henüz yazı yok.</p>
+      <p data-tr="Bu kategoride henüz yazı bulunmuyor." data-en="No posts in this category yet.">Bu kategoride henüz yazı bulunmuyor.</p>
     </div>
   </div>
 </section>
@@ -146,18 +179,20 @@
 <footer class="footer">
   <div class="container">
     <div class="footer__bottom" style="border-top: none; padding-top: 0;">
-      <div class="footer__copy">© 2026 Harun Ensarioğlu. <span>Tüm hakları saklıdır.</span></div>
+      <div class="footer__copy" data-tr="© 2026 Harun Ensarioğlu. Tüm hakları saklıdır."
+        data-en="© 2026 Harun Ensarioğlu. All rights reserved.">© 2026 Harun Ensarioğlu. Tüm hakları saklıdır.</div>
       <div class="footer__socials">
-        <a href="https://github.com/HarunEnsar" target="_blank" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://github.com/HarunEnsar" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="../assets/js/theme.js?v=20261205"></script>
+<script src="../assets/js/theme.js?v=20261207h"></script>
+<script src="../assets/js/main.js?v=20261207h"></script>
 <script>
 document.querySelectorAll('.chip').forEach(chip => {
   chip.addEventListener('click', () => {
@@ -174,21 +209,6 @@ document.querySelectorAll('.chip').forEach(chip => {
     document.getElementById('emptyState').style.display = visibleCount === 0 ? '' : 'none';
   });
 });
-
-const hamburger = document.getElementById('hamburger');
-const mobileNav = document.getElementById('mobileNav');
-if (hamburger && mobileNav) {
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileNav.classList.toggle('open');
-  });
-  mobileNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobileNav.classList.remove('open');
-    });
-  });
-}
 </script>
 </body>
 </html>

@@ -26,41 +26,46 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="../../assets/css/index.css?v=20261205">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261205">
-  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261205">
+  <link rel="stylesheet" href="../../assets/css/index.css?v=20261207g">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261207g">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261207g">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    .post { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-inline: var(--space-8); }
-    .post__header { margin-bottom: var(--space-10); }
-    .post__back { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--clr-cyan); margin-bottom: var(--space-6); }
+    .post { padding-top: 100px; max-width: 820px; margin: 0 auto; padding-inline: var(--space-8); }
+    .post__header { margin-bottom: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--clr-border); }
+    .post__back { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-bottom: var(--space-5); transition: color var(--transition-fast); }
+    .post__back:hover { color: var(--clr-text-primary); }
     .post__meta { display: flex; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-top: var(--space-4); }
-    .post__title { font-size: clamp(var(--fs-3xl), 4vw, var(--fs-5xl)); }
-    .post__body { line-height: 1.9; color: var(--clr-text-secondary); }
-    .post__body h2 { font-size: var(--fs-2xl); color: var(--clr-text-primary); margin: var(--space-10) 0 var(--space-4); }
+    .post__title { font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl)); font-weight: 500; letter-spacing: -0.025em; }
+    .post__body { line-height: 1.8; color: var(--clr-text-secondary); }
+    .post__body h2 { font-size: var(--fs-xl); font-weight: 500; color: var(--clr-text-primary); margin: var(--space-10) 0 var(--space-4); }
     .post__body p { margin-bottom: var(--space-5); }
-    .post__body code { font-family: var(--font-mono); background: var(--clr-surface-2); padding: 2px 6px; border-radius: var(--radius-sm); font-size: var(--fs-sm); color: var(--clr-cyan); }
-    .post__body pre { background: #0D0D12; border: 1px solid var(--clr-border); border-radius: var(--radius-lg); padding: var(--space-6); overflow-x: auto; margin: var(--space-6) 0; }
-    .post__body pre code { background: none; padding: 0; color: var(--clr-text-secondary); }
+    .post__body code { font-family: var(--font-mono); background: var(--clr-surface-2); border: 1px solid var(--clr-border); padding: 1px 6px; border-radius: var(--radius-sm); font-size: 0.85em; color: var(--clr-text-primary); }
+    .post__body pre { background: #0d1017; border: 1px solid var(--clr-border-strong); border-radius: var(--radius-lg); padding: var(--space-5); overflow-x: auto; margin: var(--space-6) 0; }
+    .post__body pre code { background: none; border: none; padding: 0; color: #cbd5e1; }
     .post__nav { display: flex; justify-content: space-between; border-top: 1px solid var(--clr-border); padding-top: var(--space-8); margin-top: var(--space-12); margin-bottom: var(--space-16); }
-    .post__nav a { color: var(--clr-cyan); font-family: var(--font-mono); font-size: var(--fs-sm); }
+    .post__nav a { color: var(--clr-accent); font-family: var(--font-mono); font-size: var(--fs-sm); }
   </style>
 </head>
 <body>
-<nav class="navbar scrolled">
+<nav class="navbar" id="navbar">
   <div class="container navbar__inner">
-    <a href="../../index.html" class="navbar__logo">H<span>.</span>E</a>
+    <a href="../../index.html" class="navbar__logo">Harun Ensarioğlu<span>.</span></a>
     <div class="navbar__nav">
-      <a href="../../index.html#about" class="navbar__link">Hakkımda</a>
-      <a href="../../index.html#projects" class="navbar__link">Projeler</a>
-      <a href="../index.html" class="navbar__link active">Blog</a>
-      <a href="../../cv/index.html" class="navbar__link">CV</a>
-      <a href="../../index.html#contact" class="navbar__link">İletişim</a>
+      <a href="../../projects/index.html" class="navbar__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+      <a href="../../about/index.html" class="navbar__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+      <a href="../index.html" class="navbar__link active" data-tr="Blog" data-en="Blog">Blog</a>
+      <a href="../../cv/index.html" class="navbar__link" data-tr="CV" data-en="CV">CV</a>
+      <a href="../../contact/index.html" class="navbar__link" data-tr="İletişim" data-en="Contact">İletişim</a>
     </div>
     <div class="navbar__actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Gündüz moduna geç" title="Gündüz moduna geç">
         <i class="fa-solid fa-sun"></i>
       </button>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Menü">
       <span class="hamburger__line"></span>
@@ -71,50 +76,72 @@
 </nav>
 
 <div class="mobile-nav" id="mobileNav">
-  <a href="../../index.html#about" class="mobile-nav__link">Hakkımda</a>
-  <a href="../../index.html#projects" class="mobile-nav__link">Projeler</a>
-  <a href="../index.html" class="mobile-nav__link">Blog</a>
-  <a href="../../cv/index.html" class="mobile-nav__link">CV</a>
-  <a href="../../index.html#contact" class="mobile-nav__link">İletişim</a>
+  <a href="../../projects/index.html" class="mobile-nav__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+  <a href="../../about/index.html" class="mobile-nav__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+  <a href="../index.html" class="mobile-nav__link" data-tr="Blog" data-en="Blog">Blog</a>
+  <a href="../../cv/index.html" class="mobile-nav__link" data-tr="CV" data-en="CV">CV</a>
+  <a href="../../contact/index.html" class="mobile-nav__link" data-tr="İletişim" data-en="Contact">İletişim</a>
 </div>
 
 <article class="post">
   <div class="post__header">
-    <a href="../index.html" class="post__back">← Blog'a Dön</a>
-    <h1 class="post__title">Isaac Sim ile <span class="highlight">Quadruped</span> Robot Simülasyonu</h1>
+    <a href="../index.html" class="post__back" data-tr="← Blog'a Dön" data-en="← Back to Blog">← Blog'a Dön</a>
+    <h1 class="post__title" data-tr="Isaac Sim ile Quadruped Robot Simülasyonu" data-en="Quadruped Robot Simulation in NVIDIA Isaac Sim">Isaac Sim ile Quadruped Robot Simülasyonu</h1>
     <div class="post__meta">
-      <span><i class="fa-regular fa-calendar"></i> 2025-06-15</span>
-      <span><i class="fa-regular fa-clock"></i> 8 dk okuma</span>
-      <span><span class="badge badge--purple">AI</span></span>
+      <span>2025-06-15</span>
+      <span>·</span>
+      <span data-tr="3 dk okuma" data-en="3 min read">3 dk okuma</span>
+      <span class="badge">Isaac Sim</span>
+      <span class="badge">RL</span>
     </div>
   </div>
 
   <div class="post__body">
-    <p>NVIDIA Isaac Sim, fizik tabanlı robotik simülasyonlar için güçlü bir platformdur. Bu yazıda dört ayaklı (quadruped) robot simülasyonu ve Reinforcement Learning ile yürüyüş öğrenme sürecini anlatacağım.</p>
+    <div data-lang-block="tr">
+      <p>NVIDIA Isaac Sim ve Isaac Lab tarafında dört ayaklı (quadruped) robot simülasyonu ve pekiştirmeli öğrenme (RL) ile yürüyüş eğitimine dair kısa giriş notları.</p>
 
-    <h2>Isaac Sim Nedir?</h2>
-    <p>Isaac Sim, NVIDIA Omniverse platformu üzerine kurulu, yüksek doğrulukta fizik simülasyonu sunan bir robot simülasyon ortamıdır. PhysX motoru ile gerçekçi robot-çevre etkileşimi sağlar.</p>
+      <h2>Isaac Sim ve Isaac Lab</h2>
+      <p>Isaac Sim, NVIDIA Omniverse ve PhysX tabanlı fizik simülasyonu sunar. Isaac Lab ise bu altyapı üzerinde GPU paralelleştirmesiyle binlerce ortamda RL eğitimi çalıştırmak için kullanılır.</p>
 
-    <h2>Quadruped Robot Modeli</h2>
-    <p>Anymal, Unitree Go1 gibi popüler quadruped robotlar Isaac Sim'de hazır URDF/USD modelleri olarak bulunur. Simülasyonda bu robotlara <code>JointPositionController</code> ile eklem kontrolü uygulanır.</p>
+      <h2>Quadruped Robot Modeli</h2>
+      <p>ANYmal gibi dört ayaklı robotlar Isaac Sim içinde hazır USD/URDF varlıkları olarak bulunur. Eklem hedefleri pozisyon/tork kontrolcüleri üzerinden fizik motoruna aktarılır.</p>
 
-    <h2>Reinforcement Learning ile Locomotion</h2>
-    <p>Isaac Gym / Isaac Lab ile paralel ortamlarda RL eğitimi yapılır. PPO (Proximal Policy Optimization) algoritması ile robotun yürüyüş politikası öğrenilir:</p>
-    <pre><code># Isaac Lab RL training example
+      <h2>RL ile Locomotion</h2>
+      <p>Paralel ortamlarda PPO ile yürüyüş politikası eğitmenin temel iskeleti:</p>
+      <pre><code># Isaac Lab RL ortam örneği
 from omni.isaac.lab.envs import ManagerBasedRLEnv
 
 env = ManagerBasedRLEnv(cfg=AnymalFlatEnvCfg)
 agent = PPOAgent(env)
 agent.train(num_steps=10_000_000)</code></pre>
 
-    <p>Eğitim sonrası öğrenilen politika gerçek robota <strong>sim-to-real transfer</strong> ile aktarılır. Bu süreçte domain randomization kritik öneme sahiptir.</p>
+      <p>Eğitilen politikanın gerçek donanıma aktarılmasında (<em>sim-to-real</em>) sürtünme, kütle ve gecikme gibi parametrelerin rastgeleleştirilmesi (<em>domain randomization</em>) belirleyici rol oynar.</p>
+    </div>
 
-    <h2>Sonuç</h2>
-    <p>Isaac Sim, quadruped robot geliştirme için endüstri standardı haline gelmiştir. RL ile locomotion öğrenme, gerçek dünyada başarılı sonuçlar vermektedir.</p>
+    <div data-lang-block="en" hidden>
+      <p>Short introductory notes on quadruped robot simulation and reinforcement-learning locomotion using NVIDIA Isaac Sim and Isaac Lab.</p>
+
+      <h2>Isaac Sim &amp; Isaac Lab</h2>
+      <p>Isaac Sim provides PhysX-powered physics simulation on top of NVIDIA Omniverse, while Isaac Lab scales GPU-parallelized RL training across thousands of robot instances.</p>
+
+      <h2>Quadruped Robot Assets</h2>
+      <p>Quadruped models such as ANYmal ship as ready-to-use USD/URDF assets inside Isaac Sim, with joint targets applied through position or torque actuators.</p>
+
+      <h2>RL Locomotion</h2>
+      <p>Minimal structure for training a PPO locomotion policy across parallel environments:</p>
+      <pre><code># Isaac Lab RL environment example
+from omni.isaac.lab.envs import ManagerBasedRLEnv
+
+env = ManagerBasedRLEnv(cfg=AnymalFlatEnvCfg)
+agent = PPOAgent(env)
+agent.train(num_steps=10_000_000)</code></pre>
+
+      <p>When transferring policies to physical hardware (<em>sim-to-real</em>), randomizing friction, link masses, and actuator latency (<em>domain randomization</em>) is key to robustness.</p>
+    </div>
   </div>
 
   <div class="post__nav">
-    <a href="ros2-baslangic.html">← ROS 2 Başlangıç</a>
+    <a href="ros2-baslangic.html" data-tr="← ROS 2 Başlangıç" data-en="← Getting Started with ROS 2">← ROS 2 Başlangıç</a>
     <span></span>
   </div>
 </article>
@@ -122,33 +149,19 @@ agent.train(num_steps=10_000_000)</code></pre>
 <footer class="footer">
   <div class="container">
     <div class="footer__bottom" style="border-top: none; padding-top: 0;">
-      <div class="footer__copy">© 2026 Harun Ensarioğlu. <span>Tüm hakları saklıdır.</span></div>
+      <div class="footer__copy" data-tr="© 2026 Harun Ensarioğlu. Tüm hakları saklıdır."
+        data-en="© 2026 Harun Ensarioğlu. All rights reserved.">© 2026 Harun Ensarioğlu. Tüm hakları saklıdır.</div>
       <div class="footer__socials">
-        <a href="https://github.com/HarunEnsar" target="_blank" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://github.com/HarunEnsar" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="../../assets/js/theme.js"></script>
-<script>
-const hamburger = document.getElementById('hamburger');
-const mobileNav = document.getElementById('mobileNav');
-if (hamburger && mobileNav) {
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileNav.classList.toggle('open');
-  });
-  mobileNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobileNav.classList.remove('open');
-    });
-  });
-}
-</script>
+<script src="../../assets/js/theme.js?v=20261207h"></script>
+<script src="../../assets/js/main.js?v=20261207h"></script>
 </body>
 </html>

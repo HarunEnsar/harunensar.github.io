@@ -26,42 +26,46 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="../../assets/css/index.css?v=20261205">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261205">
-  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261205">
+  <link rel="stylesheet" href="../../assets/css/index.css?v=20261207g">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261207g">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261207g">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    .post { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-inline: var(--space-8); }
-    .post__header { margin-bottom: var(--space-10); }
-    .post__back { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--clr-cyan); margin-bottom: var(--space-6); }
-    .post__back:hover { gap: var(--space-3); }
+    .post { padding-top: 100px; max-width: 820px; margin: 0 auto; padding-inline: var(--space-8); }
+    .post__header { margin-bottom: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--clr-border); }
+    .post__back { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-bottom: var(--space-5); transition: color var(--transition-fast); }
+    .post__back:hover { color: var(--clr-text-primary); }
     .post__meta { display: flex; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-top: var(--space-4); }
-    .post__title { font-size: clamp(var(--fs-3xl), 4vw, var(--fs-5xl)); }
-    .post__body { line-height: 1.9; color: var(--clr-text-secondary); }
-    .post__body h2 { font-size: var(--fs-2xl); color: var(--clr-text-primary); margin: var(--space-10) 0 var(--space-4); }
+    .post__title { font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl)); font-weight: 500; letter-spacing: -0.025em; }
+    .post__body { line-height: 1.8; color: var(--clr-text-secondary); }
+    .post__body h2 { font-size: var(--fs-xl); font-weight: 500; color: var(--clr-text-primary); margin: var(--space-10) 0 var(--space-4); }
     .post__body p { margin-bottom: var(--space-5); }
-    .post__body code { font-family: var(--font-mono); background: var(--clr-surface-2); padding: 2px 6px; border-radius: var(--radius-sm); font-size: var(--fs-sm); color: var(--clr-cyan); }
-    .post__body pre { background: #0D0D12; border: 1px solid var(--clr-border); border-radius: var(--radius-lg); padding: var(--space-6); overflow-x: auto; margin: var(--space-6) 0; }
-    .post__body pre code { background: none; padding: 0; color: var(--clr-text-secondary); }
+    .post__body code { font-family: var(--font-mono); background: var(--clr-surface-2); border: 1px solid var(--clr-border); padding: 1px 6px; border-radius: var(--radius-sm); font-size: 0.85em; color: var(--clr-text-primary); }
+    .post__body pre { background: #0d1017; border: 1px solid var(--clr-border-strong); border-radius: var(--radius-lg); padding: var(--space-5); overflow-x: auto; margin: var(--space-6) 0; }
+    .post__body pre code { background: none; border: none; padding: 0; color: #cbd5e1; }
     .post__nav { display: flex; justify-content: space-between; border-top: 1px solid var(--clr-border); padding-top: var(--space-8); margin-top: var(--space-12); margin-bottom: var(--space-16); }
-    .post__nav a { color: var(--clr-cyan); font-family: var(--font-mono); font-size: var(--fs-sm); }
+    .post__nav a { color: var(--clr-accent); font-family: var(--font-mono); font-size: var(--fs-sm); }
   </style>
 </head>
 <body>
-<nav class="navbar scrolled">
+<nav class="navbar" id="navbar">
   <div class="container navbar__inner">
-    <a href="../../index.html" class="navbar__logo">H<span>.</span>E</a>
+    <a href="../../index.html" class="navbar__logo">Harun Ensarioğlu<span>.</span></a>
     <div class="navbar__nav">
-      <a href="../../index.html#about" class="navbar__link">Hakkımda</a>
-      <a href="../../index.html#projects" class="navbar__link">Projeler</a>
-      <a href="../index.html" class="navbar__link active">Blog</a>
-      <a href="../../cv/index.html" class="navbar__link">CV</a>
-      <a href="../../index.html#contact" class="navbar__link">İletişim</a>
+      <a href="../../projects/index.html" class="navbar__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+      <a href="../../about/index.html" class="navbar__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+      <a href="../index.html" class="navbar__link active" data-tr="Blog" data-en="Blog">Blog</a>
+      <a href="../../cv/index.html" class="navbar__link" data-tr="CV" data-en="CV">CV</a>
+      <a href="../../contact/index.html" class="navbar__link" data-tr="İletişim" data-en="Contact">İletişim</a>
     </div>
     <div class="navbar__actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Gündüz moduna geç" title="Gündüz moduna geç">
         <i class="fa-solid fa-sun"></i>
       </button>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Menü">
       <span class="hamburger__line"></span>
@@ -72,39 +76,42 @@
 </nav>
 
 <div class="mobile-nav" id="mobileNav">
-  <a href="../../index.html#about" class="mobile-nav__link">Hakkımda</a>
-  <a href="../../index.html#projects" class="mobile-nav__link">Projeler</a>
-  <a href="../index.html" class="mobile-nav__link">Blog</a>
-  <a href="../../cv/index.html" class="mobile-nav__link">CV</a>
-  <a href="../../index.html#contact" class="mobile-nav__link">İletişim</a>
+  <a href="../../projects/index.html" class="mobile-nav__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+  <a href="../../about/index.html" class="mobile-nav__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+  <a href="../index.html" class="mobile-nav__link" data-tr="Blog" data-en="Blog">Blog</a>
+  <a href="../../cv/index.html" class="mobile-nav__link" data-tr="CV" data-en="CV">CV</a>
+  <a href="../../contact/index.html" class="mobile-nav__link" data-tr="İletişim" data-en="Contact">İletişim</a>
 </div>
 
 <article class="post">
   <div class="post__header">
-    <a href="../index.html" class="post__back">← Blog'a Dön</a>
-    <h1 class="post__title">ROS 2 ile <span class="highlight">Başlangıç</span> Rehberi</h1>
+    <a href="../index.html" class="post__back" data-tr="← Blog'a Dön" data-en="← Back to Blog">← Blog'a Dön</a>
+    <h1 class="post__title" data-tr="ROS 2 ile Başlangıç Rehberi" data-en="Getting Started with ROS 2">ROS 2 ile Başlangıç Rehberi</h1>
     <div class="post__meta">
-      <span><i class="fa-regular fa-calendar"></i> 2025-06-20</span>
-      <span><i class="fa-regular fa-clock"></i> 5 dk okuma</span>
-      <span><span class="badge badge--sm">Robotik</span></span>
+      <span>2025-06-20</span>
+      <span>·</span>
+      <span data-tr="3 dk okuma" data-en="3 min read">3 dk okuma</span>
+      <span class="badge">ROS 2</span>
+      <span class="badge" data-tr="Robotik" data-en="Robotics">Robotik</span>
     </div>
   </div>
 
   <div class="post__body">
-    <p>Robot Operating System (ROS), robotik yazılım geliştirme dünyasının en önemli araçlarından biridir. Bu yazıda ROS 2'ye giriş yapacağız.</p>
+    <div data-lang-block="tr">
+      <p>Bu notta Ubuntu 22.04 üzerinde ROS 2 Humble kurulumunu ve Python ile en temel publisher düğümünü (node) özetliyorum.</p>
 
-    <h2>ROS 2 Nedir?</h2>
-    <p>ROS 2, robotik uygulamalar için açık kaynaklı bir middleware framework'üdür. DDS (Data Distribution Service) üzerine kurulu olan ROS 2, gerçek zamanlı iletişim ve cross-platform desteği sağlar.</p>
+      <h2>ROS 2 Nedir?</h2>
+      <p>ROS 2, robotik sistemler için DDS (Data Distribution Service) tabanlı açık kaynaklı bir iletişim ve ara katman (middleware) altyapısıdır. Düğümler arasında dağıtık, gerçek zamanlı mesajlaşma sağlar.</p>
 
-    <h2>Kurulum</h2>
-    <p>Ubuntu 22.04 üzerinde ROS 2 Humble kurulumu:</p>
-    <pre><code>sudo apt update && sudo apt install ros-humble-desktop
+      <h2>Kurulum</h2>
+      <p>Ubuntu 22.04 üzerinde ROS 2 Humble kurulumu:</p>
+      <pre><code>sudo apt update && sudo apt install ros-humble-desktop
 source /opt/ros/humble/setup.bash
 echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc</code></pre>
 
-    <h2>İlk Node</h2>
-    <p>Python ile basit bir publisher node oluşturalım:</p>
-    <pre><code>import rclpy
+      <h2>İlk Node</h2>
+      <p>Python (<code>rclpy</code>) ile 0.5 saniyede bir mesaj yayınlayan basit bir publisher:</p>
+      <pre><code>import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 
@@ -127,48 +134,72 @@ def main():
 if __name__ == '__main__':
     main()</code></pre>
 
-    <p>Bu basit node, 0.5 saniyede bir <code>topic</code> kanalına mesaj yayınlar. Robotik projelerinizde sensör verisi, kontrol komutları ve daha fazlası için bu yapıyı genişletebilirsiniz.</p>
+      <p>Bu yapı <code>topic</code> kanalı üzerinden düzenli mesaj yayınlar; sensör verisi okuma, kontrol komutu gönderme veya servis çağrıları aynı düğüm modeli üzerine kurulur.</p>
+    </div>
 
-    <h2>Sonraki Adımlar</h2>
-    <p>Bir sonraki yazıda <strong>Gazebo ile simülasyon</strong> ve <strong>MoveIt ile hareket planlama</strong> konularını ele alacağız.</p>
+    <div data-lang-block="en" hidden>
+      <p>Quick reference notes on installing ROS 2 Humble on Ubuntu 22.04 and writing a minimal Python publisher node.</p>
+
+      <h2>What is ROS 2?</h2>
+      <p>ROS 2 is an open-source robotics middleware built on top of DDS (Data Distribution Service), enabling distributed real-time communication between nodes.</p>
+
+      <h2>Installation</h2>
+      <p>Installing ROS 2 Humble on Ubuntu 22.04:</p>
+      <pre><code>sudo apt update && sudo apt install ros-humble-desktop
+source /opt/ros/humble/setup.bash
+echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc</code></pre>
+
+      <h2>First Node</h2>
+      <p>A minimal Python (<code>rclpy</code>) publisher emitting a message every 0.5 seconds:</p>
+      <pre><code>import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+class MinimalPublisher(Node):
+    def __init__(self):
+        super().__init__('minimal_publisher')
+        self.publisher_ = self.create_publisher(String, 'topic', 10)
+        self.timer = self.create_timer(0.5, self.timer_callback)
+
+    def timer_callback(self):
+        msg = String()
+        msg.data = 'Hello ROS 2!'
+        self.publisher_.publish(msg)
+
+def main():
+    rclpy.init()
+    node = MinimalPublisher()
+    rclpy.spin(node)
+
+if __name__ == '__main__':
+    main()</code></pre>
+
+      <p>This node publishes periodically on <code>topic</code>; sensor streams, control commands, and service calls all build on the same node pattern.</p>
+    </div>
   </div>
 
   <div class="post__nav">
-    <a href="wsl-uav-moving-platform-landing.html">← WSL2 İHA İnişi</a>
-    <a href="isaac-sim-quadruped.html">Isaac Sim ile Quadruped →</a>
+    <a href="wsl-uav-moving-platform-landing.html" data-tr="← WSL2 İHA İnişi" data-en="← WSL2 UAV Landing">← WSL2 İHA İnişi</a>
+    <a href="isaac-sim-quadruped.html" data-tr="Isaac Sim ile Quadruped →" data-en="Quadruped in Isaac Sim →">Isaac Sim ile Quadruped →</a>
   </div>
 </article>
 
 <footer class="footer">
   <div class="container">
     <div class="footer__bottom" style="border-top: none; padding-top: 0;">
-      <div class="footer__copy">© 2026 Harun Ensarioğlu. <span>Tüm hakları saklıdır.</span></div>
+      <div class="footer__copy" data-tr="© 2026 Harun Ensarioğlu. Tüm hakları saklıdır."
+        data-en="© 2026 Harun Ensarioğlu. All rights reserved.">© 2026 Harun Ensarioğlu. Tüm hakları saklıdır.</div>
       <div class="footer__socials">
-        <a href="https://github.com/HarunEnsar" target="_blank" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://github.com/HarunEnsar" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="../../assets/js/theme.js"></script>
-<script>
-const hamburger = document.getElementById('hamburger');
-const mobileNav = document.getElementById('mobileNav');
-if (hamburger && mobileNav) {
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileNav.classList.toggle('open');
-  });
-  mobileNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobileNav.classList.remove('open');
-    });
-  });
-}
-</script>
+<script src="../../assets/js/theme.js?v=20261207h"></script>
+<script src="../../assets/js/main.js?v=20261207h"></script>
 </body>
 </html>

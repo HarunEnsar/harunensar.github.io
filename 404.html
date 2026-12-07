@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Harun Ensarioğlu</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/index.css?v=20261207g">
+  <link rel="stylesheet" href="/assets/css/components.css?v=20261207g">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=20261207g">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="/index.html" class="navbar__logo">Harun Ensarioğlu<span>.</span></a>
+      <div class="navbar__nav">
+        <a href="/projects/index.html" class="navbar__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+        <a href="/about/index.html" class="navbar__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+        <a href="/blog/index.html" class="navbar__link" data-tr="Blog" data-en="Blog">Blog</a>
+        <a href="/cv/index.html" class="navbar__link" data-tr="CV" data-en="CV">CV</a>
+        <a href="/contact/index.html" class="navbar__link" data-tr="İletişim" data-en="Contact">İletişim</a>
+      </div>
+      <div class="navbar__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Gündüz moduna geç" title="Gündüz moduna geç">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <div class="lang-toggle">
+          <button class="lang-btn active" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menü">
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="/projects/index.html" class="mobile-nav__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+    <a href="/about/index.html" class="mobile-nav__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+    <a href="/blog/index.html" class="mobile-nav__link" data-tr="Blog" data-en="Blog">Blog</a>
+    <a href="/cv/index.html" class="mobile-nav__link" data-tr="CV" data-en="CV">CV</a>
+    <a href="/contact/index.html" class="mobile-nav__link" data-tr="İletişim" data-en="Contact">İletişim</a>
+  </div>
+
+  <!-- 404 SECTION -->
+  <section class="notfound">
+    <div class="container">
+      <div class="notfound__grid">
+        <div>
+          <div class="section-header__label" data-tr="Hata / Rota Bulunamadı" data-en="Error / Route Not Found">Hata / Rota Bulunamadı</div>
+          <div class="notfound__code">404</div>
+          <h1 class="notfound__title" data-tr="Aradığınız sayfa burada değil" data-en="This page could not be found">Aradığınız sayfa burada değil</h1>
+          <p class="notfound__desc"
+            data-tr="Bağlantı taşınmış, silinmiş veya hatalı yazılmış olabilir. Aşağıdaki kısayollardan ana sayfalara dönebilirsiniz."
+            data-en="The link may have moved, been removed, or contain a typo. Use the shortcuts below to jump back to the main sections.">
+            Bağlantı taşınmış, silinmiş veya hatalı yazılmış olabilir. Aşağıdaki kısayollardan ana sayfalara dönebilirsiniz.</p>
+          <div class="notfound__actions">
+            <a href="/index.html" class="btn btn--primary" data-tr="Ana sayfaya dön" data-en="Back to home">Ana sayfaya dön</a>
+            <a href="/projects/index.html" class="btn btn--outline" data-tr="Projeler" data-en="Projects">Projeler</a>
+            <a href="/blog/index.html" class="btn btn--outline" data-tr="Blog" data-en="Blog">Blog</a>
+          </div>
+        </div>
+
+        <div class="terminal">
+          <div class="terminal__header">
+            <div class="terminal__dots">
+              <span class="terminal__dot terminal__dot--red"></span>
+              <span class="terminal__dot terminal__dot--yellow"></span>
+              <span class="terminal__dot terminal__dot--green"></span>
+            </div>
+            <span class="terminal__title">harun@wsl2:~/robotics</span>
+            <span class="terminal__status">
+              <span class="terminal__status-dot" style="background: var(--clr-amber);"></span>
+              <span>404</span>
+            </span>
+          </div>
+          <div class="terminal__body">
+            <div><span class="terminal__prompt">$ </span><span class="terminal__cmd">cd <span id="missingPath">/unknown</span></span></div>
+            <div class="terminal__muted">bash: cd: <span id="missingPathErr">/unknown</span>: No such file or directory</div>
+            <br>
+            <div><span class="terminal__prompt">$ </span><span class="terminal__cmd">ls ~/harunensar.github.io</span></div>
+            <div class="terminal__output">index.html &nbsp; projects/ &nbsp; about/ &nbsp; blog/ &nbsp; cv/ &nbsp; contact/</div>
+            <br>
+            <div><span class="terminal__prompt">$ </span><span class="terminal__cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom" style="border-top: none; padding-top: 0;">
+        <div class="footer__copy" data-tr="© 2026 Harun Ensarioğlu. Tüm hakları saklıdır."
+          data-en="© 2026 Harun Ensarioğlu. All rights reserved.">© 2026 Harun Ensarioğlu. Tüm hakları saklıdır.</div>
+        <div class="footer__socials">
+          <a href="https://github.com/HarunEnsar" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/theme.js?v=20261207g"></script>
+  <script src="/assets/js/main.js?v=20261207g"></script>
+  <script>
+  (function () {
+    const path = window.location.pathname || '/404';
+    const a = document.getElementById('missingPath');
+    const b = document.getElementById('missingPathErr');
+    if (a) a.textContent = path;
+    if (b) b.textContent = path;
+  })();
+  </script>
+</body>
+</html>

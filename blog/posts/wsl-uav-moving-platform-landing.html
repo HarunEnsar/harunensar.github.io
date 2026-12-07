@@ -36,71 +36,78 @@
     "keywords": ["WSL2", "ROS Noetic", "Gazebo", "ArduPilot SITL", "ArUco", "UAV", "PID", "Moving Platform Landing"]
   }
   </script>
-  <link rel="stylesheet" href="../../assets/css/index.css?v=20261206b">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261206b">
-  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261206b">
+  <link rel="stylesheet" href="../../assets/css/index.css?v=20261207g">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261207g">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261207g">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     .post { padding-top: 100px; max-width: 820px; margin: 0 auto; padding-inline: var(--space-8); }
-    .post__header { margin-bottom: var(--space-10); }
-    .post__back { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--clr-cyan); margin-bottom: var(--space-6); }
-    .post__back:hover { gap: var(--space-3); }
-    .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-top: var(--space-4); }
-    .post__title { font-size: clamp(var(--fs-3xl), 4vw, var(--fs-5xl)); }
-    .post__body { line-height: 1.9; color: var(--clr-text-secondary); }
-    .post__body h2 { font-size: var(--fs-2xl); color: var(--clr-text-primary); margin: var(--space-10) 0 var(--space-4); }
-    .post__body h3 { font-size: var(--fs-lg); color: var(--clr-cyan); margin: var(--space-6) 0 var(--space-3); font-family: var(--font-mono); }
+    .post__header { margin-bottom: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--clr-border); }
+    .post__back { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-bottom: var(--space-5); transition: color var(--transition-fast); }
+    .post__back:hover { color: var(--clr-text-primary); }
+    .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-top: var(--space-4); }
+    .post__title { font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl)); font-weight: 500; letter-spacing: -0.025em; }
+    .post__body { line-height: 1.8; color: var(--clr-text-secondary); }
+    .post__body a:not(.btn) { color: var(--clr-accent); text-decoration: underline; text-underline-offset: 3px; }
+    .post__body a:not(.btn):hover { opacity: 0.8; }
+    .post__body h2 { font-size: var(--fs-xl); font-weight: 500; color: var(--clr-text-primary); margin: var(--space-10) 0 var(--space-4); }
+    .post__body h3 { font-size: var(--fs-base); color: var(--clr-text-primary); margin: var(--space-6) 0 var(--space-3); font-family: var(--font-mono); }
     .post__body p { margin-bottom: var(--space-5); }
-    .post__body strong { color: var(--clr-text-primary); }
-    .post__body ul { margin: 0 0 var(--space-6) var(--space-6); list-style: disc; }
+    .post__body strong { color: var(--clr-text-primary); font-weight: 600; }
+    .post__body em { font-style: normal; color: var(--clr-text-primary); }
+    .post__body ul { margin: 0 0 var(--space-6) var(--space-5); list-style: disc; }
     .post__body li { margin-bottom: var(--space-2); }
-    .post__body code { font-family: var(--font-mono); background: var(--clr-surface-2); padding: 2px 6px; border-radius: var(--radius-sm); font-size: var(--fs-sm); color: var(--clr-cyan); }
-    .post__body pre { background: #0D0D12; border: 1px solid var(--clr-border); border-radius: var(--radius-lg); padding: var(--space-6); overflow-x: auto; margin: var(--space-6) 0; }
-    .post__body pre code { background: none; padding: 0; color: var(--clr-text-secondary); }
-    .post__video { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-xl); border: 1px solid var(--clr-border); background: #0D0D12; margin: var(--space-8) 0; box-shadow: var(--shadow-card); }
+    .post__body code { font-family: var(--font-mono); background: var(--clr-surface-2); border: 1px solid var(--clr-border); padding: 1px 6px; border-radius: var(--radius-sm); font-size: 0.85em; color: var(--clr-text-primary); }
+    .post__body pre { background: #0d1017; border: 1px solid var(--clr-border-strong); border-radius: var(--radius-lg); padding: var(--space-5); overflow-x: auto; margin: var(--space-6) 0; }
+    .post__body pre code { background: none; border: none; padding: 0; color: #cbd5e1; }
+    .post__video { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-xl); border: 1px solid var(--clr-border-strong); background: #080a0f; margin: var(--space-8) 0; }
     .post__video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-    .yt-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #0D0D12; cursor: pointer; display: block; overflow: hidden; }
-    .yt-facade__thumb { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: transform var(--transition-base), opacity var(--transition-base); }
-    .yt-facade:hover .yt-facade__thumb { transform: scale(1.03); opacity: 1; }
-    .yt-facade__play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; background: rgba(10, 10, 15, 0.82); border: 2px solid var(--clr-cyan); color: var(--clr-cyan); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 0 28px rgba(0, 229, 255, 0.45); transition: transform var(--transition-spring), background var(--transition-fast), color var(--transition-fast); }
-    .yt-facade__play i { margin-left: 4px; }
-    .yt-facade:hover .yt-facade__play { transform: translate(-50%, -50%) scale(1.08); background: var(--clr-cyan); color: var(--clr-bg); }
-    .yt-facade__badge { position: absolute; bottom: 14px; right: 14px; background: rgba(10, 10, 15, 0.85); border: 1px solid var(--clr-border); border-radius: var(--radius-full); padding: 6px 12px; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-primary); display: inline-flex; align-items: center; gap: 6px; }
-    .post__figure { margin: var(--space-8) 0; text-align: center; }
-    .post__figure img { width: 100%; max-width: 760px; border-radius: var(--radius-xl); border: 1px solid var(--clr-border); background: #fff; box-shadow: var(--shadow-card); }
+    .yt-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #080a0f; cursor: pointer; display: block; overflow: hidden; }
+    .yt-facade__thumb { width: 100%; height: 100%; object-fit: cover; opacity: 0.86; transition: opacity var(--transition-fast); }
+    .yt-facade:hover .yt-facade__thumb { opacity: 0.96; }
+    .yt-facade__play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(11, 13, 17, 0.86); border: 1px solid rgba(238, 240, 245, 0.3); color: #eef0f5; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; transition: background-color var(--transition-fast), color var(--transition-fast); }
+    .yt-facade__play i { margin-left: 3px; }
+    .yt-facade:hover .yt-facade__play { background: #eef0f5; color: #0b0d11; }
+    .yt-facade__badge { position: absolute; bottom: 12px; right: 12px; background: rgba(11, 13, 17, 0.86); border: 1px solid var(--clr-border-strong); border-radius: var(--radius-md); padding: 6px 10px; font-family: var(--font-mono); font-size: var(--fs-xs); color: #eef0f5; display: inline-flex; align-items: center; gap: 6px; }
+    .post__figure { margin: var(--space-8) 0; text-align: left; }
+    .post__figure img { width: 100%; max-width: 760px; border-radius: var(--radius-xl); border: 1px solid var(--clr-border); background: #fff; }
     .post__figure figcaption { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-top: var(--space-3); }
     .post__gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); margin: var(--space-8) 0; }
     .post__gallery figure { margin: 0; }
-    .post__gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--clr-border); transition: transform var(--transition-base), border-color var(--transition-base); }
-    .post__gallery img:hover { transform: translateY(-2px); border-color: var(--clr-cyan); }
-    .post__gallery figcaption { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-top: var(--space-2); text-align: center; }
+    .post__gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--clr-border); }
+    .post__gallery figcaption { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); margin-top: var(--space-2); }
     @media (max-width: 640px) { .post__gallery { grid-template-columns: 1fr; } }
-    .post__callout { background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.2); border-left: 3px solid var(--clr-cyan); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-6); margin: var(--space-6) 0; }
+    .post__callout { background: var(--clr-surface); border: 1px solid var(--clr-border); border-left: 2px solid var(--clr-accent); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); margin: var(--space-6) 0; }
     .post__callout p:last-child { margin-bottom: 0; }
     .post__table-wrap { overflow-x: auto; margin: var(--space-6) 0; }
-    .post__table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); background: rgba(18, 18, 26, 0.6); border: 1px solid var(--clr-border); border-radius: var(--radius-lg); overflow: hidden; }
+    .post__table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius-lg); overflow: hidden; }
     .post__table th, .post__table td { padding: var(--space-3) var(--space-4); text-align: left; border-bottom: 1px solid var(--clr-border); }
-    .post__table th { font-family: var(--font-mono); color: var(--clr-cyan); background: var(--clr-surface); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; }
-    .post__links { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: var(--space-8) 0; }
-    .post__nav { display: flex; justify-content: space-between; border-top: 1px solid var(--clr-border); padding-top: var(--space-8); margin-top: var(--space-12); margin-bottom: var(--space-16); }
-    .post__nav a { color: var(--clr-cyan); font-family: var(--font-mono); font-size: var(--fs-sm); }
+    .post__table th { font-family: var(--font-mono); color: var(--clr-text-muted); background: var(--clr-surface-2); font-size: var(--fs-xs); font-weight: 500; }
+    .post__table tbody tr:last-child td { border-bottom: none; }
+    .post__links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-6) 0; }
+    .post__nav { display: flex; justify-content: space-between; border-top: 1px solid var(--clr-border); padding-top: var(--space-6); margin-top: var(--space-12); margin-bottom: var(--space-16); }
+    .post__nav a { color: var(--clr-accent); font-family: var(--font-mono); font-size: var(--fs-xs); }
   </style>
 </head>
 <body>
-<nav class="navbar scrolled">
+<nav class="navbar" id="navbar">
   <div class="container navbar__inner">
-    <a href="../../index.html" class="navbar__logo">H<span>.</span>E</a>
+    <a href="../../index.html" class="navbar__logo">Harun Ensarioğlu<span>.</span></a>
     <div class="navbar__nav">
-      <a href="../../index.html#about" class="navbar__link">Hakkımda</a>
-      <a href="../../index.html#projects" class="navbar__link">Projeler</a>
-      <a href="../index.html" class="navbar__link active">Blog</a>
-      <a href="../../cv/index.html" class="navbar__link">CV</a>
-      <a href="../../index.html#contact" class="navbar__link">İletişim</a>
+      <a href="../../projects/index.html" class="navbar__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+      <a href="../../about/index.html" class="navbar__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+      <a href="../index.html" class="navbar__link active" data-tr="Blog" data-en="Blog">Blog</a>
+      <a href="../../cv/index.html" class="navbar__link" data-tr="CV" data-en="CV">CV</a>
+      <a href="../../contact/index.html" class="navbar__link" data-tr="İletişim" data-en="Contact">İletişim</a>
     </div>
     <div class="navbar__actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Gündüz moduna geç" title="Gündüz moduna geç">
         <i class="fa-solid fa-sun"></i>
       </button>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Menü">
       <span class="hamburger__line"></span>
@@ -111,47 +118,62 @@
 </nav>
 
 <div class="mobile-nav" id="mobileNav">
-  <a href="../../index.html#about" class="mobile-nav__link">Hakkımda</a>
-  <a href="../../index.html#projects" class="mobile-nav__link">Projeler</a>
-  <a href="../index.html" class="mobile-nav__link">Blog</a>
-  <a href="../../cv/index.html" class="mobile-nav__link">CV</a>
-  <a href="../../index.html#contact" class="mobile-nav__link">İletişim</a>
+  <a href="../../projects/index.html" class="mobile-nav__link" data-tr="Projeler" data-en="Projects">Projeler</a>
+  <a href="../../about/index.html" class="mobile-nav__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+  <a href="../index.html" class="mobile-nav__link" data-tr="Blog" data-en="Blog">Blog</a>
+  <a href="../../cv/index.html" class="mobile-nav__link" data-tr="CV" data-en="CV">CV</a>
+  <a href="../../contact/index.html" class="mobile-nav__link" data-tr="İletişim" data-en="Contact">İletişim</a>
 </div>
 
 <article class="post">
   <div class="post__header">
-    <a href="../index.html" class="post__back">← Blog'a Dön</a>
-    <h1 class="post__title">WSL2 Üzerinde Hareketli Platforma <span class="highlight">Otonom İHA İnişi</span></h1>
+    <a href="../index.html" class="post__back" data-tr="← Blog'a Dön" data-en="← Back to Blog">← Blog'a Dön</a>
+    <h1 class="post__title"
+      data-tr="WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi"
+      data-en="Autonomous UAV Landing on a Moving Platform in WSL2">WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi</h1>
     <div class="post__meta">
-      <span><i class="fa-regular fa-calendar"></i> 2026-12-05</span>
-      <span><i class="fa-regular fa-clock"></i> 9 dk okuma</span>
-      <span><span class="badge">UAV</span></span>
-      <span><span class="badge badge--green">WSL2</span></span>
-      <span><span class="badge badge--purple">ROS / Gazebo</span></span>
+      <span>2026-12-05</span>
+      <span>·</span>
+      <span data-tr="9 dk okuma" data-en="9 min read">9 dk okuma</span>
+      <span class="badge">UAV</span>
+      <span class="badge">WSL2</span>
+      <span class="badge">ROS / Gazebo</span>
     </div>
   </div>
 
   <div class="post__body">
-    <p>Lisans tezim kapsamında geliştirdiğim <strong>Moving Platform UAV Landing</strong> projesini daha önce doğrudan Ubuntu üzerinde geliştirip test etmiştim. Yakın zamanda bu projeyi Windows üzerinde <strong>WSL2 (Ubuntu 20.04 + ROS Noetic + Gazebo 11 + ArduPilot SITL)</strong> ortamında sıfırdan çalıştırmak, tüm bileşenleri tek komutla ayağa kaldırmak ve karşılaştığım sorunları kalıcı biçimde çözmek için repoya yeni bir <code>wsl</code> branch'i ekledim.</p>
+    <div data-lang-block="tr">
+      <p>Lisans tezim kapsamında geliştirdiğim <strong>Moving Platform UAV Landing</strong> projesini daha önce doğrudan Ubuntu üzerinde çalıştırıp test etmiştim. Sonrasında projeyi Windows üzerinde WSL2 (Ubuntu 20.04, ROS Noetic, Gazebo 11, ArduPilot SITL) ortamında tek komutla ayağa kaldırmak için repoya yeni bir <code>wsl</code> branch'i ekledim.</p>
 
-    <p>Bu yazıda; simülasyonu WSL2'ye taşırken yaşadığım grafik, fizik, MAVLink bağlantısı, PID kontrolü ve hareketli platform (Husky UGV) problemlerini ve kod tarafında nasıl çözdüğümü adım adım paylaşıyorum.</p>
+      <p>Aşağıda simülasyonu WSL2'ye taşırken karşılaştığım grafik, fizik, MAVLink bağlantısı, PID kontrolü ve hareketli platform (Husky UGV) sorunlarını ve kod tarafındaki çözümleri not ettim.</p>
+    </div>
+
+    <div data-lang-block="en" hidden>
+      <p>I originally built and tested my bachelor's thesis project, <strong>Moving Platform UAV Landing</strong>, natively on Ubuntu. Later, I added a dedicated <code>wsl</code> branch so the entire stack (Ubuntu 20.04, ROS Noetic, Gazebo 11, ArduPilot SITL) launches with a single command inside Windows WSL2.</p>
+
+      <p>Below are the graphics, physics timing, MAVLink bridge, PID control, and moving-platform (Husky UGV) issues I hit while porting to WSL2—along with the concrete fixes implemented in code.</p>
+    </div>
 
     <div class="post__video" id="ytPlayer" data-video-id="7qoWE8ismxE">
       <button type="button" class="yt-facade" id="ytFacadeBtn" aria-label="YouTube videosunu oynat">
         <img class="yt-facade__thumb" src="https://i.ytimg.com/vi/7qoWE8ismxE/hqdefault.jpg" alt="Otonom İHA'nın Hareketli Araca Hassas İniş Simülasyonu">
         <span class="yt-facade__play"><i class="fa-solid fa-play"></i></span>
-        <span class="yt-facade__badge" id="ytBadge"><i class="fa-brands fa-youtube" style="color:#FF0000"></i> Videoyu Oynat</span>
+        <span class="yt-facade__badge" id="ytBadge" data-tr="&lt;i class='fa-brands fa-youtube' style='color:#FF0000'&gt;&lt;/i&gt; Videoyu Oynat" data-en="&lt;i class='fa-brands fa-youtube' style='color:#FF0000'&gt;&lt;/i&gt; Play Video"><i class="fa-brands fa-youtube" style="color:#FF0000"></i> Videoyu Oynat</span>
       </button>
     </div>
 
     <div class="post__links">
-      <a href="https://github.com/HarunEnsar/moving_platform_uav_landing/tree/wsl" target="_blank" class="btn btn--primary btn--sm">
+      <a href="https://github.com/HarunEnsar/moving_platform_uav_landing/tree/wsl" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
         <i class="fa-brands fa-github"></i> GitHub (wsl branch)
       </a>
-      <a href="https://www.youtube.com/watch?v=7qoWE8ismxE" target="_blank" class="btn btn--outline btn--sm">
+      <a href="https://www.youtube.com/watch?v=7qoWE8ismxE" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm"
+        data-tr="&lt;i class='fa-brands fa-youtube'&gt;&lt;/i&gt; YouTube'da İzle"
+        data-en="&lt;i class='fa-brands fa-youtube'&gt;&lt;/i&gt; Watch on YouTube">
         <i class="fa-brands fa-youtube"></i> YouTube'da İzle
       </a>
     </div>
+
+    <div data-lang-block="tr">
 
     <h2>Sistem Algoritması ve Akış</h2>
     <p>Sistem; İHA'nın kalkışı, hareketli Husky UGV platformunun üzerine konumlanması, kamera görüntüsünden ArUco işaretleyicisinin tespiti, özel PID kontrolcüsüyle hizalanarak alçalma ve irtifa eşiğine ulaşıldığında motorların kapatılması adımlarından oluşuyor:</p>
@@ -178,7 +200,7 @@ export SVGA_VGPU10=0</code></pre>
     <p>Ayrıca yalnızca algoritmayı test etmek istediğim durumlar için scripte <code>./start_simulation.sh headless</code> (<code>gui:=false</code>) desteği ekledim.</p>
 
     <div class="post__callout">
-      <p><strong>Kritik Ders — Fizik Oranını Düşürmeyin:</strong> FPS kazanmak için <code>runway.world</code> içindeki Gazebo fizik güncelleme oranını düşürmeyi denediğimde, ArduPilot SITL tarafında drone'un yerde kendi kendine kayması (<em>slipping</em>) sorunu ortaya çıktı. ArduPilot Gazebo eklentisi zamanlama konusunda hassas olduğu için fizik oranını tekrar <code>1000Hz</code> değerine geri almak gerekti.</p>
+      <p><strong>Not — Fizik oranını düşürmeyin:</strong> FPS kazanmak için <code>runway.world</code> içindeki Gazebo fizik güncelleme oranını düşürünce, ArduPilot SITL tarafında drone yerde kendi kendine kaymaya (<em>slipping</em>) başladı. ArduPilot Gazebo eklentisi zamanlamaya duyarlı olduğu için fizik oranını tekrar <code>1000Hz</code> değerine almak gerekti.</p>
     </div>
 
     <h2>2. Bağlantı Mimarisi: SITL → MAVProxy → DroneKit</h2>
@@ -253,11 +275,11 @@ send_local_ned_velocity(vx, vy, vz)</code></pre>
     <p>Bu yapı sayesinde drone hem hareketli platformun hızına yumuşak biçimde uyum sağlıyor hem de integral windup koruması ve <code>±2.0 m/s</code> hız limiti sayesinde aşırı tepki vermiyor. Marker görüş alanından çıkarsa hızı <code>(0, 0, 0)</code> yaparak güvenle bekliyor; irtifa <code>0.36 m</code> altına indiğinde ise arka plandaki <code>disarm_on_landing</code> thread'i motorları kapatıyor.</p>
 
     <h2>5. Hareketli Platform (Husky UGV): twist_mux Timeout ve Fizik Glitch'leri</h2>
-    <p>WSL2 ortamındaki ufak zamanlama gecikmeleri Husky aracının hareketinde dur-kalk (<em>jerking</em>) problemine neden oluyordu. Bunu çözmek için iki yaklaşım denedim:</p>
+    <p>WSL2 tarafındaki ufak zamanlama gecikmeleri Husky aracının hareketinde dur-kalk (<em>jerking</em>) problemine yol açıyordu:</p>
 
     <ul>
-      <li><strong>1. Deneme — Gazebo <code>set_model_state</code>:</strong> ROS <code>cmd_vel</code> yerine aracı doğrudan ışınlayarak ilerletmek çok akıcı görünse de drone platforma temas ettiğinde fizik motorunda glitch'lere sebep oldu.</li>
-      <li><strong>2. Deneme (Nihai Çözüm) — Doğrudan ROS Twist Controller:</strong> <code>twist_mux</code> katmanını atlayıp doğrudan <code>/husky_velocity_controller/cmd_vel</code> topic'ine <code>50 Hz</code> ile yayın yaptım ve gecikmelerde aracın ani fren yapmasını engellemek için <code>/husky_velocity_controller/cmd_vel_timeout</code> değerini <code>10.0</code> saniyeye çıkardım.</li>
+      <li><strong>İlk deneme — Gazebo <code>set_model_state</code>:</strong> ROS <code>cmd_vel</code> yerine aracı doğrudan konum güncelleyerek ilerletmek görsel olarak akıcıydı, ancak drone platforma temas ettiğinde fizik motorunda glitch'ler oluştu.</li>
+      <li><strong>Kalıcı çözüm — Doğrudan ROS Twist Controller:</strong> <code>twist_mux</code> katmanını atlayıp doğrudan <code>/husky_velocity_controller/cmd_vel</code> topic'ine <code>50 Hz</code> yayın yaptım ve gecikmelerde ani freni engellemek için <code>/husky_velocity_controller/cmd_vel_timeout</code> değerini <code>10.0</code> saniyeye çıkardım.</li>
     </ul>
 
     <p>Ayrıca <code>move_platform.py</code>, <code>/gazebo/model_states</code> topic'ini dinleyerek drone'un kalkıp Husky'nin üzerine konumlanmasını (<code>z &gt; 3.5m</code>, <code>dx &lt; 2.0m</code>, <code>dy &lt; 2.0m</code>) bekliyor ve ancak o zaman <code>0.40 m/s</code> hızla harekete geçiyor.</p>
@@ -296,51 +318,193 @@ send_local_ned_velocity(vx, vy, vz)</code></pre>
 
     <p>Script sırasıyla eski süreçleri temizliyor, Gazebo + ROS'u açıyor, ArduPilot SITL ve MAVProxy daemon'unu başlatıyor, ardından <code>drone_pose_controller.py</code>, <code>move_platform.py</code> ve <code>rqt_image_view</code> düğümlerini devreye alıyor.</p>
 
-    <h2>Sonuç</h2>
-    <p>WSL2 + WSLg üzerinde ROS Noetic, Gazebo 11 ve ArduPilot SITL gibi zamanlama ve grafik açısından hassas bir robotik yığını çalıştırmak başlangıçta ciddi sürprizler çıkarsa da; GPU hızlandırma ayarları, MAVProxy daemon köprüsü, özel Python PID kontrolcüsü ve <code>twist_mux</code> bypass çözümleriyle oldukça kararlı ve tekrarlanabilir bir simülasyon ortamı elde ettim.</p>
+    <h2>Özet</h2>
+    <p>WSL2 + WSLg üzerinde ROS Noetic, Gazebo 11 ve ArduPilot SITL birlikte çalıştırıldığında grafik ve zamanlama tarafında ek ayar gerekiyor; GPU hızlandırma bayrakları, MAVProxy daemon köprüsü, <code>GUIDED</code> mod Python PID kontrolcüsü ve <code>twist_mux</code> bypass'ı ile simülasyon tek komutla kararlı biçimde çalışır hale geldi.</p>
 
-    <p>Tüm kodlara ve bağlantı mimarisi dokümantasyonuna <a href="https://github.com/HarunEnsar/moving_platform_uav_landing/tree/wsl" target="_blank" style="color: var(--clr-cyan);">GitHub wsl branch'inden</a> ulaşabilirsiniz.</p>
+    <p>Kodlar ve kurulum notları <a href="https://github.com/HarunEnsar/moving_platform_uav_landing/tree/wsl" target="_blank" rel="noopener noreferrer">GitHub wsl branch'inde</a> yer alıyor.</p>
+    </div>
+
+    <!-- ENGLISH BODY -->
+    <div data-lang-block="en" hidden>
+    <h2>System Algorithm &amp; Flow</h2>
+    <p>The pipeline covers UAV takeoff, hovering above the moving Husky UGV platform, ArUco marker detection from the downward camera, aligned descent via a custom PID velocity controller, and automatic motor disarm once the landing altitude threshold is reached:</p>
+
+    <figure class="post__figure">
+      <img src="../../assets/img/uav-landing/algoritma.png" alt="Moving Platform UAV Landing Algorithm Flowchart" loading="lazy">
+      <figcaption>Algorithm flowchart for autonomous UAV landing on a moving platform</figcaption>
+    </figure>
+
+    <h2>1. WSL2 / WSLg Graphics Performance &amp; the 1000Hz Physics Trap</h2>
+    <p>When launching Gazebo in WSL2 for the first time, the biggest bottleneck was severe stuttering and low FPS—caused by OpenGL falling back to software rendering (<code>LIBGL_ALWAYS_SOFTWARE</code>) and Gazebo querying the online model database on startup.</p>
+
+    <p>I added WSLg hardware acceleration variables to <code>start_simulation.sh</code>, disabled heavy shadows/shaders, and turned off online model lookups:</p>
+
+    <pre><code>export GAZEBO_MODEL_DATABASE_URI="" # Disable online model lookup
+
+# WSL2 / WSLg GPU Acceleration
+export LIBGL_ALWAYS_INDIRECT=0
+export GALLIUM_DRIVER=d3d12
+export MESA_GL_VERSION_OVERRIDE=3.3
+export MESA_GLSL_VERSION_OVERRIDE=330
+export SVGA_VGPU10=0</code></pre>
+
+    <p>For pure control-loop tests without GUI overhead, I also added <code>./start_simulation.sh headless</code> (<code>gui:=false</code>).</p>
+
+    <div class="post__callout">
+      <p><strong>Note — Do not lower the physics update rate:</strong> Reducing Gazebo's physics rate in <code>runway.world</code> to boost FPS caused the UAV to drift/slip across the ground under ArduPilot SITL. Because the ArduPilot Gazebo plugin is timing-sensitive, the physics rate had to stay at <code>1000Hz</code>.</p>
+    </div>
+
+    <h2>2. Connection Architecture: SITL → MAVProxy → DroneKit</h2>
+    <p>One of the trickiest WSL2 issues was <code>[Errno 114] Operation already in progress</code> alongside DroneKit <code>wait_ready=True</code> timeouts. Connecting DroneKit directly to SITL's <code>TCP 5760</code> port frequently stalled during parameter sync.</p>
+
+    <p>The fix was placing <strong>MAVProxy</strong> in between as a bridge, launched with <code>--daemon --non-interactive</code> so it stays alive in background scripts:</p>
+
+    <div class="post__table-wrap">
+      <table class="post__table">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Port</th>
+            <th>Protocol</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ArduPilot SITL</strong></td>
+            <td><code>5760</code></td>
+            <td>TCP (Listen)</td>
+            <td>Primary flight controller (MAVLink Master)</td>
+          </tr>
+          <tr>
+            <td><strong>MAVProxy</strong></td>
+            <td><code>5760</code> → <code>14550</code></td>
+            <td>TCP → UDP</td>
+            <td>Pulls telemetry from SITL and forwards to UDP 14550</td>
+          </tr>
+          <tr>
+            <td><strong>DroneKit (Python)</strong></td>
+            <td><code>14550</code></td>
+            <td>UDP (Bind)</td>
+            <td>Reads telemetry and streams velocity/landing commands</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The subtle timing detail was waiting <strong>at least 5 seconds (<code>sleep 5</code>)</strong> after starting SITL before launching MAVProxy so port <code>5760</code> is listening; otherwise MAVProxy exits immediately and DroneKit times out on <code>14550</code>. I also added UDP/TCP fallback and retry logic inside <code>drone_pose_controller.py</code>.</p>
+
+    <h2>3. ArUco Marker, OpenCV Compatibility &amp; ROS Topic Feedback Loop</h2>
+    <p>On the Husky UGV landing pad, I replaced the placeholder texture with a crisp white-bordered standard <strong>5x5 ArUco</strong> marker (<code>DICT_5X5_250</code>, ID: <code>72</code>, size: <code>0.213 m</code>).</p>
+
+    <ul>
+      <li><strong>OpenCV Pose Estimation:</strong> Resolved <code>cv2.aruco</code> API differences across OpenCV versions and stabilized 3D pose estimation (<code>tvec</code>, <code>rvec</code>) via <code>cv2.solvePnP</code>.</li>
+      <li><strong>ROS Topic Separation:</strong> Prevented an infinite feedback loop by separating raw input (<code>/webcam/image_raw</code>) from annotated output (<code>/webcam/image_marked</code>).</li>
+      <li><strong>Live Monitoring:</strong> Added <code>rqt_image_view /webcam/image_marked</code> to <code>start_simulation.sh</code> for real-time marker tracking and altitude readout.</li>
+    </ul>
+
+    <h2>4. Replacing ArduPilot LAND Oscillations with a Custom Python PID Controller</h2>
+    <p>Using ArduPilot's built-in Precision Landing (<code>PLND</code>) and <code>LAND</code> mode produced aggressive oscillations over a moving target. I replaced it with a <strong>custom Python PID velocity controller</strong> running directly in <code>GUIDED</code> mode inside <code>drone_pose_controller.py</code>:</p>
+
+    <pre><code># Transform camera frame errors into Drone BODY_OFFSET_NED axes
+err_x = -tvec[1]
+err_y =  tvec[0]
+
+int_err_x = max(-1.0, min(1.0, int_err_x + err_x * dt))
+int_err_y = max(-1.0, min(1.0, int_err_y + err_y * dt))
+
+der_x = (err_x - prev_err_x) / dt
+der_y = (err_y - prev_err_y) / dt
+
+# PID_Kp = 1.2, PID_Ki = 0.1, PID_Kd = 0.4
+vx = max(-2.0, min(2.0, PID_Kp * err_x + PID_Ki * int_err_x + PID_Kd * der_x))
+vy = max(-2.0, min(2.0, PID_Kp * err_y + PID_Ki * int_err_y + PID_Kd * der_y))
+vz = 0.35 # Steady controlled descent rate
+
+send_local_ned_velocity(vx, vy, vz)</code></pre>
+
+    <p>With integral windup clamping and a <code>±2.0 m/s</code> velocity cap, the UAV tracks the moving pad smoothly without overshoot. If the marker leaves the field of view, it holds <code>(0, 0, 0)</code> safely; once altitude drops below <code>0.36 m</code>, the background <code>disarm_on_landing</code> thread cuts the motors.</p>
+
+    <h2>5. Moving Platform (Husky UGV): twist_mux Timeout &amp; Contact Glitches</h2>
+    <p>Minor scheduling jitter under WSL2 caused stop-and-go jerking on the Husky UGV:</p>
+
+    <ul>
+      <li><strong>First attempt — Gazebo <code>set_model_state</code>:</strong> Teleporting the platform directly looked visually smooth, but caused physics contact glitches as soon as the UAV touched down.</li>
+      <li><strong>Final fix — Direct ROS Twist Controller:</strong> Bypassed <code>twist_mux</code> by publishing at <code>50 Hz</code> straight to <code>/husky_velocity_controller/cmd_vel</code> and raised <code>/husky_velocity_controller/cmd_vel_timeout</code> to <code>10.0</code> seconds to prevent sudden braking on jitter.</li>
+    </ul>
+
+    <p>In addition, <code>move_platform.py</code> subscribes to <code>/gazebo/model_states</code> so the Husky waits until the UAV is positioned overhead (<code>z &gt; 3.5m</code>, <code>dx &lt; 2.0m</code>, <code>dy &lt; 2.0m</code>) before rolling at <code>0.40 m/s</code>.</p>
+
+    <h2>Simulation Captures</h2>
+    <div class="post__gallery">
+      <figure>
+        <img src="../../assets/img/uav-landing/1.png" alt="UAV and Husky UGV in Gazebo simulation" loading="lazy">
+        <figcaption>1. Takeoff and approach in Gazebo</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/img/uav-landing/2.png" alt="ArUco marker detection and tracking" loading="lazy">
+        <figcaption>2. Onboard ArUco marker detection</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/img/uav-landing/3.png" alt="PID alignment above moving platform" loading="lazy">
+        <figcaption>3. PID alignment and descent onto moving pad</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/img/uav-landing/4.png" alt="Precision landing completed on moving platform" loading="lazy">
+        <figcaption>4. Precision touchdown completed</figcaption>
+      </figure>
+    </div>
+
+    <h2>6. One-Command Launch</h2>
+    <p>Instead of juggling 4–5 terminals manually, <code>start_simulation.sh</code> on the <code>wsl</code> branch brings up and tears down the full stack cleanly:</p>
+
+    <pre><code>cd ~/my_projects/catkin_ws/src/moving_platform_uav_landing/scripts
+./start_simulation.sh
+
+# Headless mode (no GUI):
+./start_simulation.sh headless
+
+# Cleanly stop all processes:
+./start_simulation.sh stop</code></pre>
+
+    <p>The script clears stale processes, launches Gazebo + ROS, starts ArduPilot SITL and the MAVProxy daemon, and then brings up <code>drone_pose_controller.py</code>, <code>move_platform.py</code>, and <code>rqt_image_view</code>.</p>
+
+    <h2>Summary</h2>
+    <p>Running ROS Noetic, Gazebo 11, and ArduPilot SITL together inside WSL2 + WSLg requires careful graphics and timing setup; with GPU acceleration flags, a MAVProxy daemon bridge, a <code>GUIDED</code>-mode Python PID controller, and bypassing <code>twist_mux</code>, the simulation runs reliably from a single command.</p>
+
+    <p>Full source code and setup notes are available on the <a href="https://github.com/HarunEnsar/moving_platform_uav_landing/tree/wsl" target="_blank" rel="noopener noreferrer">GitHub wsl branch</a>.</p>
+    </div>
   </div>
 
   <div class="post__nav">
-    <a href="humanoid-rl-motion-tracking.html">← İnsansı Robot RL Deneyimlerim</a>
-    <a href="ros2-baslangic.html">ROS 2 ile Başlangıç Rehberi →</a>
+    <a href="humanoid-rl-motion-tracking.html"
+      data-tr="← İnsansı Robot RL Deneyimlerim"
+      data-en="← Humanoid RL Motion Tracking">← İnsansı Robot RL Deneyimlerim</a>
+    <a href="ros2-baslangic.html"
+      data-tr="ROS 2 ile Başlangıç Rehberi →"
+      data-en="Getting Started with ROS 2 →">ROS 2 ile Başlangıç Rehberi →</a>
   </div>
 </article>
 
 <footer class="footer">
   <div class="container">
     <div class="footer__bottom" style="border-top: none; padding-top: 0;">
-      <div class="footer__copy">© 2026 Harun Ensarioğlu. <span>Tüm hakları saklıdır.</span></div>
+      <div class="footer__copy" data-tr="© 2026 Harun Ensarioğlu. Tüm hakları saklıdır."
+        data-en="© 2026 Harun Ensarioğlu. All rights reserved.">© 2026 Harun Ensarioğlu. Tüm hakları saklıdır.</div>
       <div class="footer__socials">
-        <a href="https://github.com/HarunEnsar" target="_blank" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://github.com/HarunEnsar" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="../../assets/js/theme.js?v=20261205"></script>
+<script src="../../assets/js/theme.js?v=20261207h"></script>
+<script src="../../assets/js/main.js?v=20261207h"></script>
 <script>
 (function() {
-  // Mobile hamburger menu
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('mobileNav');
-  if (hamburger && mobileNav) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      mobileNav.classList.toggle('open');
-    });
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileNav.classList.remove('open');
-      });
-    });
-  }
-
   // YouTube Error 153 safe player:
   // On HTTP/HTTPS (GitHub Pages / local server), embeds with strict-origin-when-cross-origin.
   // On file:// (no HTTP Referer header, which causes YouTube Error 153), opens directly on YouTube.
@@ -351,7 +515,9 @@ send_local_ned_velocity(vx, vy, vz)</code></pre>
     const videoId = player.dataset.videoId;
     const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
     if (!isHttp && badge) {
-      badge.innerHTML = '<i class="fa-brands fa-youtube" style="color:#FF0000"></i> YouTube\'da Aç';
+      badge.dataset.tr = '<i class="fa-brands fa-youtube" style="color:#FF0000"></i> YouTube\'da Aç';
+      badge.dataset.en = '<i class="fa-brands fa-youtube" style="color:#FF0000"></i> Open on YouTube';
+      badge.innerHTML = document.documentElement.lang === 'en' ? badge.dataset.en : badge.dataset.tr;
     }
     btn.addEventListener('click', () => {
       if (!isHttp) {
@@ -360,7 +526,7 @@ send_local_ned_velocity(vx, vy, vz)</code></pre>
       }
       const iframe = document.createElement('iframe');
       iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
-      iframe.title = "Otonom İHA'nın Hareketli Araca Hassas İniş Simülasyonu | ROS-ArduPilot";
+      iframe.title = "Autonomous UAV Precision Landing on a Moving Vehicle | ROS-ArduPilot";
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.allowFullscreen = true;

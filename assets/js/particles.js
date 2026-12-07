@@ -52,7 +52,7 @@
       this.vy = (Math.random() - 0.5) * 0.7;
       this.baseR = Math.random() * 2 + 1;
       this.r = this.baseR;
-      this.colorType = Math.random() > 0.65 ? 'purple' : 'cyan';
+      this.colorType = Math.random() > 0.65 ? 'neutral' : 'accent';
       this.type = Math.random() > 0.85 ? 'square' : 'circle';
     }
 
@@ -102,13 +102,11 @@
 
     draw() {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      const isCyan = this.colorType === 'cyan';
+      const isAccent = this.colorType === 'accent';
       const color = isLight
-        ? (isCyan ? '2, 132, 199' : '109, 40, 217')
-        : (isCyan ? '0, 229, 255' : '124, 58, 237');
-      ctx.shadowColor = `rgba(${color}, ${isLight ? 0.45 : 0.9})`;
-      ctx.shadowBlur = isLight ? 6 : 10;
-      ctx.fillStyle = `rgba(${color}, ${isLight ? 0.75 : 0.85})`;
+        ? (isAccent ? '3, 105, 161' : '100, 116, 139')
+        : (isAccent ? '34, 211, 238' : '148, 163, 184');
+      ctx.fillStyle = `rgba(${color}, ${isLight ? 0.55 : 0.65})`;
       ctx.beginPath();
       if (this.type === 'circle') {
         ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
@@ -116,7 +114,6 @@
         ctx.rect(this.x - this.r, this.y - this.r, this.r * 2, this.r * 2);
       }
       ctx.fill();
-      ctx.shadowBlur = 0;
     }
   }
 
@@ -149,12 +146,12 @@
           }
 
           const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-          const lineRgb = isLight ? '2, 132, 199' : '0, 229, 255';
+          const lineRgb = isLight ? '3, 105, 161' : '34, 211, 238';
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(${lineRgb}, ${Math.min(opacity, 0.6)})`;
-          ctx.lineWidth = 0.8;
+          ctx.strokeStyle = `rgba(${lineRgb}, ${Math.min(opacity, 0.35)})`;
+          ctx.lineWidth = 0.75;
           ctx.stroke();
 
           // Random data packet spawning
@@ -182,12 +179,9 @@
       const y = pk.p1.y + (pk.p2.y - pk.p1.y) * t;
 
       ctx.beginPath();
-      ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.shadowColor = '#00E5FF';
-      ctx.shadowBlur = 12;
+      ctx.arc(x, y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = document.documentElement.getAttribute('data-theme') === 'light' ? '#0369a1' : '#eef0f5';
       ctx.fill();
-      ctx.shadowBlur = 0;
     }
   }
 
@@ -196,18 +190,22 @@
     pulse.radius += 14;
     pulse.alpha = Math.max(0, 1 - pulse.radius / pulse.maxRadius);
     
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const outerRgb = isLight ? '3, 105, 161' : '34, 211, 238';
+    const innerRgb = isLight ? '100, 116, 139' : '148, 163, 184';
+
     // Outer ring
     ctx.beginPath();
     ctx.arc(pulse.x, pulse.y, pulse.radius, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(0, 229, 255, ${pulse.alpha * 0.8})`;
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = `rgba(${outerRgb}, ${pulse.alpha * 0.45})`;
+    ctx.lineWidth = 1.5;
     ctx.stroke();
-    
-    // Inner ring  
+
+    // Inner ring
     if (pulse.radius > 30) {
       ctx.beginPath();
       ctx.arc(pulse.x, pulse.y, pulse.radius * 0.6, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(124, 58, 237, ${pulse.alpha * 0.4})`;
+      ctx.strokeStyle = `rgba(${innerRgb}, ${pulse.alpha * 0.25})`;
       ctx.lineWidth = 1;
       ctx.stroke();
     }

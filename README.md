@@ -10,14 +10,14 @@ Opening HTML files directly via `file://` can trigger YouTube embed restrictions
 
 ```bash
 # Option 1: Windows / Linux / macOS (Python 3, IPv4 bind)
-python -m http.server 8000 --bind 127.0.0.1
+python -m http.server 5500 --bind 127.0.0.1
 # (WSL/Linux: python3 -m http.server 8000 --bind 127.0.0.1)
 
 # Option 2: Node.js
-npx serve -l 8000 .
+npx serve -l 5500 .
 ```
 
-Then open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
+Then open [http://127.0.0.1:5500](http://127.0.0.1:5500) in your browser.
 
 ## 🛠️ Tech Stack
 - **HTML5** — Semantic structure, Open Graph, JSON-LD (Schema.org)
@@ -27,13 +27,18 @@ Then open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
 
 ## 📂 Structure
 ```
-├── index.html          # Main page (Hero, Projects, About, Skills, Experience, Education, Blog Preview, Contact)
-├── cv/index.html       # CV page (TR/EN toggle, PDF embed)
+├── index.html          # Landing page (Asymmetric Hero with live Asimov-1 RL video + Explore Strip)
+├── projects/index.html # Featured & full robotics/software projects + interactive detail modal & lightbox
+├── about/index.html    # About, Skills, Experience & Education
 ├── blog/index.html     # Blog listing with category filters
-├── blog/posts/         # Individual blog posts
+├── blog/posts/         # Individual technical blog posts
+├── cv/index.html       # CV page (TR/EN toggle, PDF embed)
+├── contact/index.html  # Contact channels (one-click email copy) + WSL2 terminal card
+├── 404.html            # Custom terminal-styled 404 page
 ├── assets/css/         # Design system, components, page styles
-├── assets/js/          # Theme toggle, particles, main interactions
-├── assets/img/         # Favicon and project screenshots
+├── assets/js/          # Theme toggle, calm particles, main interactions
+├── assets/img/         # Favicon, project screenshots & blog covers
+├── assets/videos/      # Asimov-1 humanoid RL showcase video
 ├── sitemap.xml         # Search engine sitemap
 ├── robots.txt          # Crawler rules
 ├── cv_en.tex           # LaTeX source (EN)
@@ -41,15 +46,14 @@ Then open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
 ```
 
 ## ✨ Features
-- Dark & Light theme toggle with cross-page `localStorage` persistence
-- Neural network particle animation (Canvas)
-- Glassmorphism cards with hover glow effects & project visuals
-- Terminal-style UI elements
-- Typing effect and smooth intro auto-scroll in hero section
-- Scroll-triggered animations
+- Clean multi-page portfolio architecture (`Home`, `Projects`, `About`, `Blog`, `CV`, `Contact`)
+- Balanced graphite/ink dark & lab-paper light themes with cross-page `localStorage` persistence
+- Toned-down single-accent Canvas particle backdrop in the hero section
+- Interactive project detail modal, auto-advancing galleries, and fullscreen image lightbox
+- Refined `harun@wsl2:~/robotics` terminal block on the contact page
 - TR/EN language toggle with `localStorage` persistence
-- Responsive design with mobile navigation drawer
-- Blog with category filtering & YouTube embeds
+- Responsive design with mobile navigation drawer across all pages
+- Technical blog with category filtering, SVG/CSS engineering charts & Error-153-safe YouTube embeds
 - SEO ready (`sitemap.xml`, `robots.txt`, canonical links, Open Graph, JSON-LD)
 
 ## 📄 License
