@@ -1,14 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0A0A0F"/>
-      <stop offset="100%" stop-color="#141422"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00E5FF"/>
-      <stop offset="100%" stop-color="#7C3AED"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)" stroke="url(#accent)" stroke-width="2.5"/>
-  <text x="32" y="42" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="26" fill="#F4F4F8" letter-spacing="1">H<tspan fill="#00E5FF">.</tspan>E</text>
+  <rect width="64" height="64" fill="#111110"/>
+  <rect x="8" y="8" width="10" height="10" fill="#BF3408"/>
+  <text x="32" y="47" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="25" fill="#F4F3EF" letter-spacing="-0.5">HE</text>
 </svg>

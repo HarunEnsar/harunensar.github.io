@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://harunensar.github.io/blog/posts/humanoid-rl-motion-tracking.html">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://harunensar.github.io/blog/posts/humanoid-rl-motion-tracking.html">
-  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg?v=20261212a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,9 +31,10 @@
     "keywords": ["Physical AI", "Humanoid Robotics", "Whole-Body Motion Tracking", "Reinforcement Learning", "MuJoCo", "WSL2", "FSM", "Sim2Real"]
   }
   </script>
-  <link rel="stylesheet" href="../../assets/css/index.css?v=20261207g">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261207g">
-  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261207g">
+  <script src="../../assets/js/theme.js?v=20261212a"></script>
+  <link rel="stylesheet" href="../../assets/css/index.css?v=20261212h">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261212h">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=20261212h">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     .post { padding-top: 100px; max-width: 820px; margin: 0 auto; padding-inline: var(--space-8); }
@@ -55,7 +56,7 @@
     .post__callout { background: var(--clr-surface); border: 1px solid var(--clr-border); border-left: 2px solid var(--clr-accent); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); margin: var(--space-6) 0; }
     .post__callout p:last-child { margin-bottom: 0; }
     .post__showcase { margin: var(--space-8) 0; }
-    .post__showcase video { width: 100%; border-radius: var(--radius-xl); border: 1px solid var(--clr-border-strong); background: #080a0f; display: block; }
+    .post__showcase video { width: 100%; border-radius: var(--radius-md); border: 1px solid var(--clr-border-strong); background: #111110; display: block; }
     .post__showcase figcaption { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--clr-text-muted); text-align: left; margin-top: var(--space-3); }
 
     /* KPI Stats Strip — Editorial hairline metrics, tabular-nums */
@@ -86,7 +87,7 @@
     .bar-row__label--active { color: var(--clr-text-primary); }
     .bar-row__track { height: 8px; background: var(--clr-surface-2); border-radius: 2px; overflow: hidden; }
     .bar-row__fill { height: 100%; border-radius: 2px; background: var(--clr-accent); }
-    .bar-row__fill--muted { background: var(--clr-text-muted); opacity: 0.55; }
+    .bar-row__fill--muted { background: var(--clr-text-muted); opacity: 0.82; }
     .bar-row__meta { color: var(--clr-text-muted); text-align: right; white-space: nowrap; }
     .bar-row__meta strong { color: var(--clr-text-primary); font-weight: 500; }
     @media (max-width: 600px) {
@@ -103,7 +104,7 @@
     .sym-bar { display: grid; grid-template-columns: 14px 1fr 42px; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--clr-text-muted); font-variant-numeric: tabular-nums; }
     .sym-bar__track { height: 6px; background: var(--clr-surface-2); border-radius: 2px; overflow: hidden; }
     .sym-bar__fill { height: 100%; background: var(--clr-accent); border-radius: 2px; }
-    .sym-bar__fill--muted { background: var(--clr-text-muted); opacity: 0.55; }
+    .sym-bar__fill--muted { background: var(--clr-text-muted); opacity: 0.82; }
     .sym-bar__val { text-align: right; color: var(--clr-text-secondary); }
 
     /* SVG Line Charts — Minimal scientific axes, crisp 1.5px stroke, no area gradients */
@@ -147,7 +148,7 @@
 <body>
 <nav class="navbar" id="navbar">
   <div class="container navbar__inner">
-    <a href="../../index.html" class="navbar__logo">Harun Ensarioğlu<span>.</span></a>
+    <a href="../../index.html" class="navbar__logo" aria-label="Harun Ensarioğlu — Ana Sayfa" title="Harun Ensarioğlu">HE</a>
     <div class="navbar__nav">
       <a href="../../projects/index.html" class="navbar__link" data-tr="Projeler" data-en="Projects">Projeler</a>
       <a href="../../about/index.html" class="navbar__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
@@ -1058,7 +1059,6 @@
   </div>
 </footer>
 
-<script src="../../assets/js/theme.js?v=20261207h"></script>
-<script src="../../assets/js/main.js?v=20261207h"></script>
+<script src="../../assets/js/main.js?v=20261212a"></script>
 </body>
 </html>

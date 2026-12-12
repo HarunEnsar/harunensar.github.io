@@ -9,10 +9,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://harunensar.github.io/contact/">
   <link rel="canonical" href="https://harunensar.github.io/contact/">
-  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/index.css?v=20261207g">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261207g">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=20261207g">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=20261212a">
+  <script src="../assets/js/theme.js?v=20261212a"></script>
+  <link rel="stylesheet" href="../assets/css/index.css?v=20261212h">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261212h">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261212h">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -20,7 +21,7 @@
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
     <div class="container navbar__inner">
-      <a href="../index.html" class="navbar__logo">Harun Ensarioğlu<span>.</span></a>
+      <a href="../index.html" class="navbar__logo" aria-label="Harun Ensarioğlu — Ana Sayfa" title="Harun Ensarioğlu">HE</a>
       <div class="navbar__nav">
         <a href="../projects/index.html" class="navbar__link" data-tr="Projeler" data-en="Projects">Projeler</a>
         <a href="../about/index.html" class="navbar__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
@@ -29,8 +30,8 @@
         <a href="index.html" class="navbar__link active" data-tr="İletişim" data-en="Contact">İletişim</a>
       </div>
       <div class="navbar__actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Gündüz moduna geç" title="Gündüz moduna geç">
-          <i class="fa-solid fa-sun"></i>
+        <button class="theme-toggle" id="themeToggle" aria-label="Koyu moda geç" title="Koyu moda geç">
+          <i class="fa-solid fa-moon"></i>
         </button>
         <div class="lang-toggle">
           <button class="lang-btn active" data-lang="tr">TR</button>
@@ -47,23 +48,23 @@
 
   <!-- MOBILE NAV -->
   <div class="mobile-nav" id="mobileNav">
-    <a href="../projects/index.html" class="mobile-nav__link" data-tr="Projeler" data-en="Projects">Projeler</a>
-    <a href="../about/index.html" class="mobile-nav__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
-    <a href="../blog/index.html" class="mobile-nav__link" data-tr="Blog" data-en="Blog">Blog</a>
-    <a href="../cv/index.html" class="mobile-nav__link" data-tr="CV" data-en="CV">CV</a>
-    <a href="index.html" class="mobile-nav__link" data-tr="İletişim" data-en="Contact">İletişim</a>
+    <a href="../projects/index.html" class="mobile-nav__link" data-tr="01 / Projeler" data-en="01 / Projects">01 / Projeler</a>
+    <a href="../about/index.html" class="mobile-nav__link" data-tr="02 / Hakkımda" data-en="02 / About">02 / Hakkımda</a>
+    <a href="../blog/index.html" class="mobile-nav__link" data-tr="03 / Blog" data-en="03 / Blog">03 / Blog</a>
+    <a href="../cv/index.html" class="mobile-nav__link" data-tr="04 / CV" data-en="04 / CV">04 / CV</a>
+    <a href="index.html" class="mobile-nav__link" data-tr="05 / İletişim" data-en="05 / Contact">05 / İletişim</a>
   </div>
 
   <!-- CONTACT -->
   <section class="section subpage" id="contact">
     <div class="container">
       <div class="section-header">
-        <div class="section-header__label" data-tr="01 / İletişim" data-en="01 / Contact">01 / İletişim</div>
-        <h1 class="section-header__title" data-tr="İletişim" data-en="Get in touch">İletişim</h1>
+        <div class="section-header__label" data-tr="05 / İletişim" data-en="05 / Contact">05 / İletişim</div>
+        <h1 class="section-header__title" data-tr="Doğrudan ulaşın" data-en="Get in touch">Doğrudan ulaşın</h1>
         <p class="section-header__desc"
-          data-tr="Robotik projeleri, araştırma iş birlikleri veya teknik sorularınız için doğrudan ulaşabilirsiniz."
-          data-en="Reach out directly for robotics projects, research collaborations, or technical inquiries.">
-          Robotik projeleri, araştırma iş birlikleri veya teknik sorularınız için doğrudan ulaşabilirsiniz.</p>
+          data-tr="Robotik sistemler, Physical AI projeleri, araştırma iş birlikleri veya teknik sorularınız için doğrudan iletişime geçebilirsiniz."
+          data-en="Reach out directly for robotics systems, Physical AI engineering, research collaborations, or technical inquiries.">
+          Robotik sistemler, Physical AI projeleri, araştırma iş birlikleri veya teknik sorularınız için doğrudan iletişime geçebilirsiniz.</p>
       </div>
 
       <div class="contact__grid">
@@ -162,8 +163,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/theme.js?v=20261207g"></script>
-  <script src="../assets/js/main.js?v=20261207g"></script>
+  <script src="../assets/js/main.js?v=20261212a"></script>
   <script>
   (function () {
     const btn = document.getElementById('copyEmailBtn');

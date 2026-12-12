@@ -5,15 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Harun Ensarioğlu — Robotic Software Developer</title>
-  <meta name="description" content="Robotik Yazılım Geliştirici. Physical AI, insansı ve dört ayaklı robotlar, pekiştirmeli öğrenme ve otonom sistemler.">
+  <meta name="description" content="Robotik Yazılım Geliştirici. Physical AI, insansı ve dört ayaklı robotlar, pekiştirmeli öğrenme, VLA ve otonom kontrol sistemleri.">
   <meta property="og:title" content="Harun Ensarioğlu — Robotic Software Developer">
-  <meta property="og:description" content="Robotik Yazılım Geliştirici. Physical AI, Computer Vision, Humanoid & Quadruped Robotics, ROS, Isaac Sim, MuJoCo, Gazebo.">
+  <meta property="og:description" content="Robotik Yazılım Geliştirici. Physical AI, Computer Vision, Humanoid &amp; Quadruped Robotics, ROS, Isaac Sim, MuJoCo, Gazebo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://harunensar.github.io/">
   <meta property="og:image" content="https://harunensar.github.io/my.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://harunensar.github.io/">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261212h">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,18 +38,19 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/index.css?v=20261207g">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261207g">
-  <link rel="stylesheet" href="assets/css/pages.css?v=20261207g">
+  <script src="assets/js/theme.js?v=20261212a"></script>
+  <link rel="stylesheet" href="assets/css/index.css?v=20261212i">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261212i">
+  <link rel="stylesheet" href="assets/css/pages.css?v=20261212i">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
 
-  <!-- NAVBAR (Clean 5-page architecture) -->
+  <!-- ARCHITECTURAL HEADER (Multi-Page Navigation) -->
   <nav class="navbar" id="navbar">
     <div class="container navbar__inner">
-      <a href="index.html" class="navbar__logo">Harun Ensarioğlu<span>.</span></a>
+      <a href="index.html" class="navbar__logo" aria-label="Harun Ensarioğlu — Ana Sayfa" title="Harun Ensarioğlu">HE</a>
       <div class="navbar__nav">
         <a href="projects/index.html" class="navbar__link" data-tr="Projeler" data-en="Projects">Projeler</a>
         <a href="about/index.html" class="navbar__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
@@ -58,8 +59,8 @@
         <a href="contact/index.html" class="navbar__link" data-tr="İletişim" data-en="Contact">İletişim</a>
       </div>
       <div class="navbar__actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Gündüz moduna geç" title="Gündüz moduna geç">
-          <i class="fa-solid fa-sun"></i>
+        <button class="theme-toggle" id="themeToggle" aria-label="Koyu moda geç" title="Koyu moda geç">
+          <i class="fa-solid fa-moon"></i>
         </button>
         <div class="lang-toggle">
           <button class="lang-btn active" data-lang="tr">TR</button>
@@ -76,176 +77,110 @@
 
   <!-- MOBILE NAV -->
   <div class="mobile-nav" id="mobileNav">
-    <a href="projects/index.html" class="mobile-nav__link" data-tr="Projeler" data-en="Projects">Projeler</a>
-    <a href="about/index.html" class="mobile-nav__link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
-    <a href="blog/index.html" class="mobile-nav__link" data-tr="Blog" data-en="Blog">Blog</a>
-    <a href="cv/index.html" class="mobile-nav__link" data-tr="CV" data-en="CV">CV</a>
-    <a href="contact/index.html" class="mobile-nav__link" data-tr="İletişim" data-en="Contact">İletişim</a>
+    <a href="projects/index.html" class="mobile-nav__link" data-tr="01 / Projeler" data-en="01 / Projects">01 / Projeler</a>
+    <a href="about/index.html" class="mobile-nav__link" data-tr="02 / Hakkımda" data-en="02 / About">02 / Hakkımda</a>
+    <a href="blog/index.html" class="mobile-nav__link" data-tr="03 / Blog" data-en="03 / Blog">03 / Blog</a>
+    <a href="cv/index.html" class="mobile-nav__link" data-tr="04 / CV" data-en="04 / CV">04 / CV</a>
+    <a href="contact/index.html" class="mobile-nav__link" data-tr="05 / İletişim" data-en="05 / Contact">05 / İletişim</a>
   </div>
 
-  <!-- HERO — Focused first impression: Name, Summary & Live Humanoid RL Showcase -->
-  <section class="hero" id="hero">
-    <canvas class="hero__canvas" id="particleCanvas"></canvas>
-    <div class="container hero__grid">
-      <div class="hero__text">
-        <div class="hero__role">
-          <span class="hero__role-dot"></span>
-          <span>Robotic Software Developer · LTC Innovation</span>
+  <!-- SINGLE-VIEWPORT EDITORIAL COVER -->
+  <main class="home-cover" id="hero">
+    <div class="container home-cover__inner">
+
+      <div class="brand-hero__identity">
+        <span class="brand-hero__name">Harun Ensarioğlu</span>
+        <span class="brand-hero__sep">/</span>
+        <span class="brand-hero__role"
+          data-tr="Robotik Yazılım Geliştirici · LTC Innovation · İstanbul"
+          data-en="Robotic Software Developer · LTC Innovation · Istanbul">
+          Robotik Yazılım Geliştirici · LTC Innovation · İstanbul
+        </span>
+      </div>
+
+      <div class="home-cover__grid">
+        <div class="home-cover__copy">
+          <h1 class="brand-hero__headline"
+            data-tr="İnsansı robotlar ve otonom sistemler için &lt;em&gt;fiziksel zekâ&lt;/em&gt; geliştiriyorum."
+            data-en="Building &lt;em&gt;physical intelligence&lt;/em&gt; for humanoids &amp; autonomous systems.">
+            İnsansı robotlar ve otonom sistemler için <em>fiziksel zekâ</em> geliştiriyorum.
+          </h1>
+          <p class="brand-hero__summary"
+            data-tr="Tüm-vücut pekiştirmeli öğrenme, Vision-Language-Action (VLA) modelleri, MuJoCo/Isaac Sim fizik simülasyonları ve gerçek zamanlı kontrol yazılımları üzerine çalışıyorum."
+            data-en="Focused on whole-body reinforcement learning, Vision-Language-Action (VLA) pipelines, MuJoCo &amp; Isaac Sim physics, and real-time robot control.">
+            Tüm-vücut pekiştirmeli öğrenme, Vision-Language-Action (VLA) modelleri, MuJoCo/Isaac Sim fizik simülasyonları ve gerçek zamanlı kontrol yazılımları üzerine çalışıyorum.
+          </p>
+          <div class="brand-hero__actions">
+            <a href="projects/index.html" class="btn btn--primary" data-tr="Projeleri incele ↗" data-en="View projects ↗">Projeleri incele ↗</a>
+            <a href="Harun_Ensarioglu_CV_TR.pdf" class="btn btn--outline" download data-tr="CV indir" data-en="Download CV">CV indir</a>
+          </div>
+          <div class="brand-hero__links">
+            <a href="https://github.com/HarunEnsar" target="_blank" rel="noopener noreferrer" class="brand-hero__social">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" rel="noopener noreferrer" class="brand-hero__social">LinkedIn ↗</a>
+            <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" rel="noopener noreferrer" class="brand-hero__social">YouTube ↗</a>
+            <a href="contact/index.html" class="brand-hero__social" data-tr="İletişim ↗" data-en="Contact ↗">İletişim ↗</a>
+          </div>
         </div>
-        <h1 class="hero__name">
-          <span class="first">Harun</span>
-          <span class="last">Ensarioğlu</span>
-        </h1>
-        <p class="hero__summary"
-          data-tr="İnsansı ve dört ayaklı robotlar için pekiştirmeli öğrenme, Vision-Language-Action (VLA) modelleri, fizik tabanlı simülasyon ve otonom kontrol sistemleri geliştiriyorum."
-          data-en="I build reinforcement learning policies, Vision-Language-Action (VLA) pipelines, physics-based simulations, and autonomous control systems for humanoid and quadruped robots.">
-          İnsansı ve dört ayaklı robotlar için pekiştirmeli öğrenme, Vision-Language-Action (VLA) modelleri, fizik tabanlı simülasyon ve otonom kontrol sistemleri geliştiriyorum.</p>
-        <div class="hero__actions">
-          <a href="projects/index.html" class="btn btn--primary" data-tr="Projeleri incele" data-en="View projects">Projeleri incele</a>
-          <a href="Harun_Ensarioglu_CV_TR.pdf" class="btn btn--outline" download
-            data-tr="CV indir" data-en="Download CV">CV indir</a>
-          <a href="about/index.html" class="btn btn--outline hero__mobile-about"
-            data-tr="Hakkımda" data-en="About">Hakkımda</a>
-        </div>
-        <div class="hero__links">
-          <a href="https://github.com/HarunEnsar" target="_blank" rel="noopener noreferrer" class="hero__social-link">
-            <i class="fa-brands fa-github"></i> GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" rel="noopener noreferrer" class="hero__social-link">
-            <i class="fa-brands fa-linkedin-in"></i> LinkedIn
-          </a>
-          <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" rel="noopener noreferrer" class="hero__social-link">
-            <i class="fa-brands fa-youtube"></i> YouTube
-          </a>
-          <a href="contact/index.html" class="hero__social-link" data-tr="&lt;i class='fa-solid fa-envelope'&gt;&lt;/i&gt; İletişim" data-en="&lt;i class='fa-solid fa-envelope'&gt;&lt;/i&gt; Contact">
-            <i class="fa-solid fa-envelope"></i> İletişim
-          </a>
+
+        <div class="brand-stage">
+          <div class="brand-stage__viewport">
+            <video id="heroVideo" src="assets/videos/asimov1_showcase_final_hd.mp4#t=2,21" autoplay loop muted playsinline preload="metadata"></video>
+          </div>
+          <div class="brand-stage__telemetry">
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__label" data-tr="Platform" data-en="Platform">Platform</span>
+              <span class="telemetry-cell__value">Asimov-1 · 25-DOF RL</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__label" data-tr="Eğitim &amp; Kontrol" data-en="Training &amp; Control">Eğitim &amp; Kontrol</span>
+              <span class="telemetry-cell__value" data-tr="280.3M Adım · 50 Hz FSM" data-en="280.3M Steps · 50 Hz FSM">280.3M Adım · 50 Hz FSM</span>
+            </div>
+            <a href="blog/posts/humanoid-rl-motion-tracking.html" class="telemetry-cell telemetry-cell--cta">
+              <span class="telemetry-cell__label" data-tr="Teknik Yazı" data-en="Write-Up">Teknik Yazı</span>
+              <span class="telemetry-cell__value" data-tr="Raporu oku ↗" data-en="Read report ↗">Raporu oku ↗</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <div class="hero__visual">
-        <div class="hero__visual-frame">
-          <video id="heroVideo" src="assets/videos/asimov1_showcase_final_hd.mp4#t=2,21" autoplay loop muted playsinline preload="metadata"></video>
-        </div>
-        <div class="hero__visual-meta">
-          <span data-tr="Asimov-1 · 25-DOF · 280.3M adım · 50 Hz" data-en="Asimov-1 · 25-DOF · 280.3M steps · 50 Hz">Asimov-1 · 25-DOF · 280.3M adım · 50 Hz</span>
-          <a href="blog/posts/humanoid-rl-motion-tracking.html" data-tr="Teknik yazı →" data-en="Read write-up →">Teknik yazı →</a>
-        </div>
+      <!-- COMPACT 2-ITEM BOTTOM HIGHLIGHTS (Direct doors to other work, zero duplication) -->
+      <div class="home-strip">
+        <a href="blog/posts/wsl-uav-moving-platform-landing.html" class="home-strip__item">
+          <div>
+            <div class="home-strip__meta" data-tr="Lisans Tezi · ROS / ArduPilot" data-en="B.Sc. Thesis · ROS / ArduPilot">Lisans Tezi · ROS / ArduPilot</div>
+            <div class="home-strip__title"
+              data-tr="WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi"
+              data-en="Autonomous UAV Landing on a Moving Platform in WSL2">
+              WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi
+            </div>
+          </div>
+          <span class="home-strip__arrow">↗</span>
+        </a>
+
+        <a href="projects/index.html#tubitak-2209a" class="home-strip__item">
+          <div>
+            <div class="home-strip__meta" data-tr="TÜBİTAK 2209-A · Kontrol" data-en="TÜBİTAK 2209-A · Control">TÜBİTAK 2209-A · Kontrol</div>
+            <div class="home-strip__title"
+              data-tr="NMPC vs PID — İHA Yönsel Kararlılık"
+              data-en="NMPC vs PID — UAV Directional Stability">
+              NMPC vs PID — İHA Yönsel Kararlılık
+            </div>
+          </div>
+          <span class="home-strip__arrow">↗</span>
+        </a>
       </div>
+
     </div>
-  </section>
 
-  <!-- FEATURED WORK & WRITING — Direct proof of work (no menu repetition) -->
-  <section class="section section--alt">
     <div class="container">
-      <div class="home-highlights__head">
-        <div>
-          <div class="section-header__label" data-tr="Seçili çalışmalar &amp; yazılar" data-en="Selected work &amp; writing">Seçili çalışmalar &amp; yazılar</div>
-          <h2 class="section-header__title" data-tr="Öne çıkanlar" data-en="Highlights">Öne çıkanlar</h2>
-        </div>
-        <div class="home-highlights__links">
-          <a href="projects/index.html" class="card__link" data-tr="Tüm projeler →" data-en="All projects →">Tüm projeler →</a>
-          <a href="blog/index.html" class="card__link" data-tr="Tüm yazılar →" data-en="All posts →">Tüm yazılar →</a>
-        </div>
-      </div>
-
-      <div class="home-highlights__grid">
-        <a href="blog/posts/humanoid-rl-motion-tracking.html" class="card card--blog fade-in delay-1">
-          <div class="card__meta">
-            <span class="badge badge--green" data-tr="Devam ediyor" data-en="In progress">Devam ediyor</span>
-            <span class="card__date">2026-12-06</span>
-          </div>
-          <h3 class="card__title"
-            data-tr="İnsansı Robot Tüm-Vücut Hareket Takibi &amp; RL"
-            data-en="Humanoid Whole-Body Motion Tracking &amp; RL">İnsansı Robot Tüm-Vücut Hareket Takibi &amp; RL</h3>
-          <p class="card__desc"
-            data-tr="25-DOF Asimov-1 için 4 GB VRAM + WSL2 üzerinde 280.3M adımlık eğitim, ayna-simetrik yürüyüş ve otomatik düşme korumalı 3-politikalı FSM."
-            data-en="280.3M-step training for the 25-DOF Asimov-1 on 4 GB VRAM + WSL2, mirror-symmetric walking, and a 3-policy FSM with fall damping.">
-            25-DOF Asimov-1 için 4 GB VRAM + WSL2 üzerinde 280.3M adımlık eğitim, ayna-simetrik yürüyüş ve otomatik düşme korumalı 3-politikalı FSM.</p>
-          <div class="card__link-row">
-            <span class="card__link" data-tr="Teknik yazıyı oku →" data-en="Read technical post →">Teknik yazıyı oku →</span>
-          </div>
-        </a>
-
-        <a href="blog/posts/wsl-uav-moving-platform-landing.html" class="card card--blog fade-in delay-2">
-          <div class="card__meta">
-            <span class="badge" data-tr="Lisans Tezi · Blog" data-en="Thesis · Write-up">Lisans Tezi · Blog</span>
-            <span class="card__date">2026-12-05</span>
-          </div>
-          <h3 class="card__title"
-            data-tr="WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi"
-            data-en="Autonomous UAV Landing on a Moving Platform in WSL2">WSL2 Üzerinde Hareketli Platforma Otonom İHA İnişi</h3>
-          <p class="card__desc"
-            data-tr="ROS Noetic, Gazebo 11, ArduPilot SITL ve OpenCV ArUco tabanlı hassas iniş simülasyonunun WSL2 port deneyimi ve hata çözümleri."
-            data-en="Porting a ROS Noetic, Gazebo 11, ArduPilot SITL, and OpenCV ArUco moving-platform landing stack to WSL2, with fixes and demo.">
-            ROS Noetic, Gazebo 11, ArduPilot SITL ve OpenCV ArUco tabanlı hassas iniş simülasyonunun WSL2 port deneyimi ve hata çözümleri.</p>
-          <div class="card__link-row">
-            <span class="card__link" data-tr="Yazıyı ve demoyu aç →" data-en="Read post &amp; demo →">Yazıyı ve demoyu aç →</span>
-          </div>
-        </a>
-
-        <a href="projects/index.html#tubitak-2209a" class="card card--blog fade-in delay-3">
-          <div class="card__meta">
-            <span class="badge badge--green" data-tr="TÜBİTAK 2209-A Destekli" data-en="TÜBİTAK 2209-A Funded">TÜBİTAK 2209-A Destekli</span>
-            <span class="card__date">NMPC · PID</span>
-          </div>
-          <h3 class="card__title"
-            data-tr="NMPC vs PID — İHA Yönsel Kararlılık"
-            data-en="NMPC vs PID — UAV Directional Stability">NMPC vs PID — İHA Yönsel Kararlılık</h3>
-          <p class="card__desc"
-            data-tr="Dört rotorlu İHA modelinde doğrusal olmayan model öngörülü kontrol (NMPC) ve PID kontrolcülerinin simülasyon ve gerçek zamanlı karşılaştırması."
-            data-en="Simulation and real-time comparison of nonlinear model predictive control (NMPC) and PID controllers on a quadrotor UAV.">
-            Dört rotorlu İHA modelinde doğrusal olmayan model öngörülü kontrol (NMPC) ve PID kontrolcülerinin simülasyon ve gerçek zamanlı karşılaştırması.</p>
-          <div class="card__link-row">
-            <span class="card__link" data-tr="Projede incele →" data-en="View in projects →">Projede incele →</span>
-          </div>
-        </a>
+      <div class="home-cover__foot">
+        <span>© 2026 Harun Ensarioğlu</span>
+        <a href="mailto:ensariharun4934@gmail.com">ensariharun4934@gmail.com</a>
       </div>
     </div>
-  </section>
+  </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <span class="footer__logo">Harun Ensarioğlu<span>.</span></span>
-          <p class="footer__tagline"
-            data-tr="Robotik yazılım geliştirici. Physical AI, insansı ve dört ayaklı robotik sistemler üzerine çalışıyorum."
-            data-en="Robotic software developer working on Physical AI, humanoid, and quadruped robotic systems.">
-            Robotik yazılım geliştirici. Physical AI, insansı ve dört ayaklı robotik sistemler üzerine çalışıyorum.</p>
-        </div>
-        <div>
-          <h4 class="footer__nav-title" data-tr="Sayfalar" data-en="Pages">Sayfalar</h4>
-          <div class="footer__nav-links">
-            <a href="projects/index.html" class="footer__nav-link" data-tr="Projeler" data-en="Projects">Projeler</a>
-            <a href="about/index.html" class="footer__nav-link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
-            <a href="blog/index.html" class="footer__nav-link" data-tr="Blog" data-en="Blog">Blog</a>
-            <a href="cv/index.html" class="footer__nav-link" data-tr="CV" data-en="CV">CV</a>
-            <a href="contact/index.html" class="footer__nav-link" data-tr="İletişim" data-en="Contact">İletişim</a>
-          </div>
-        </div>
-        <div>
-          <h4 class="footer__nav-title" data-tr="Bağlantılar" data-en="Links">Bağlantılar</h4>
-          <div class="footer__socials">
-            <a href="https://github.com/HarunEnsar" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/harun-ensarioğlu/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://www.youtube.com/@harunensarioglu1899" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="mailto:ensariharun4934@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-          </div>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <div class="footer__copy" data-tr="© 2026 Harun Ensarioğlu. Tüm hakları saklıdır."
-          data-en="© 2026 Harun Ensarioğlu. All rights reserved.">© 2026 Harun Ensarioğlu. Tüm hakları saklıdır.</div>
-        <div class="footer__made">harunensar.github.io</div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="assets/js/theme.js?v=20261207g"></script>
-  <script src="assets/js/particles.js?v=20261207g"></script>
-  <script src="assets/js/main.js?v=20261207g"></script>
+  <script src="assets/js/main.js?v=20261212a"></script>
   <script>
   (function () {
     const v = document.getElementById('heroVideo');

@@ -1,23 +1,24 @@
-/* Dark / Light Theme Toggle with cross-page, BFCache, multi-tab & file:// persistence */
+/* Dark / Light Theme Toggle — Default: Warm Architectural Light (v2) */
 (function () {
-  const STORAGE_KEY = 'site_theme';
+  const STORAGE_KEY = 'site_theme_v2';
+  const DEFAULT_THEME = 'light';
   const isFileProtocol = window.location.protocol === 'file:';
 
   function getSavedTheme() {
     if (isFileProtocol) {
-      if (window.name === 'site_theme:light') return 'light';
-      if (window.name === 'site_theme:dark') return 'dark';
+      if (window.name === 'site_theme_v2:light') return 'light';
+      if (window.name === 'site_theme_v2:dark') return 'dark';
     }
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'light' || saved === 'dark') return saved;
     } catch (e) {}
-    return 'dark';
+    return DEFAULT_THEME;
   }
 
   function saveTheme(theme) {
     if (isFileProtocol) {
-      window.name = 'site_theme:' + theme;
+      window.name = 'site_theme_v2:' + theme;
     }
     try {
       localStorage.setItem(STORAGE_KEY, theme);
@@ -32,7 +33,10 @@
       btn.innerHTML = isLight
         ? '<i class="fa-solid fa-moon"></i>'
         : '<i class="fa-solid fa-sun"></i>';
-      const label = isLight ? 'Gece moduna geç' : 'Gündüz moduna geç';
+      const isEn = document.documentElement.lang === 'en';
+      const label = isLight
+        ? (isEn ? 'Switch to dark mode' : 'Koyu moda geç')
+        : (isEn ? 'Switch to light mode' : 'Açık moda geç');
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);
     }
@@ -45,7 +49,7 @@
     applyTheme(getSavedTheme(), false);
   }
 
-  // Apply saved theme immediately
+  // Apply immediately before paint to prevent flash
   document.documentElement.setAttribute('data-theme', getSavedTheme());
 
   function bindToggle() {
@@ -54,7 +58,7 @@
     if (btn && !btn.dataset.themeBound) {
       btn.dataset.themeBound = 'true';
       btn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const current = document.documentElement.getAttribute('data-theme') || DEFAULT_THEME;
         applyTheme(current === 'dark' ? 'light' : 'dark', true);
       });
     }
@@ -66,10 +70,8 @@
     bindToggle();
   }
 
-  // Sync when returning via browser Back/Forward cache (BFCache)
   window.addEventListener('pageshow', syncTheme);
-
-  // Sync when switching back to a tab or when another tab changes theme
+  window.addEventListener('site:langchange', syncTheme);
   window.addEventListener('storage', (e) => {
     if (e.key === STORAGE_KEY) syncTheme();
   });
