@@ -1,54 +1,54 @@
 /* ==========================================================================
-   HARUN ENSARİOĞLU — Architectural Robotics Brand Design System
-   Direction: Warm Lab Paper + Industrial Precision (Ossian / 1X / PI ethos)
-   Default Theme: Light Architectural Lab · Toggleable Dark Obsidian
+   HARUN ENSARİOĞLU — Precision Robotics & Control Design System
+   Palette: Anodized Aluminum Paper (#EEF1F4) + Technical Cobalt Blueprint (#1648A8)
+   Zero Claude cream/terracotta · Zero neon dark-mode slop · WCAG AA/AAA
    ========================================================================== */
 
-/* 1. Typography: Space Grotesk (Display, TR) + IBM Plex Sans (Body, TR) + JetBrains Mono */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+/* 1. Typography: IBM Plex Sans (Display + Body, full TR) + JetBrains Mono */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-/* 2. Design Tokens — Default: Warm Architectural Lab Paper (Light) */
+/* 2. Design Tokens — Default: Cool Anodized Aluminum & Blueprint Ink */
 :root {
-  /* Light architectural surfaces */
-  --clr-bg:               #f4f3ef;
-  --clr-surface:          #eceae4;
-  --clr-surface-2:        #e3e0d8;
-  --clr-surface-elevated: #faf9f6;
-  --clr-surface-hover:    #e7e4dc;
+  /* Cool architectural drafting surfaces */
+  --clr-bg:               #eef1f4;
+  --clr-surface:          #e4e9ee;
+  --clr-surface-2:        #d9e0e7;
+  --clr-surface-elevated: #f8fafc;
+  --clr-surface-hover:    #dde3ea;
 
-  /* Architectural hairlines */
-  --clr-border:           rgba(17, 17, 16, 0.16);
-  --clr-border-strong:    rgba(17, 17, 16, 0.28);
-  --clr-border-glow:      rgba(17, 17, 16, 0.48);
+  /* Machined structural hairlines */
+  --clr-border:           rgba(11, 18, 27, 0.14);
+  --clr-border-strong:    rgba(11, 18, 27, 0.25);
+  --clr-border-glow:      rgba(11, 18, 27, 0.45);
 
-  /* Single industrial signal accent (WCAG AA >= 4.7:1 on all light surfaces) */
-  --clr-accent:           #bf3408;
-  --clr-accent-hover:     #9e2a06;
-  --clr-accent-dim:       rgba(191, 52, 8, 0.10);
-  --clr-green:            #14532d;
-  --clr-green-dim:        rgba(20, 83, 45, 0.10);
+  /* Signature Technical Cobalt Blueprint Accent (6.8:1–7.9:1 WCAG AA/AAA) */
+  --clr-accent:           #1648a8;
+  --clr-accent-hover:     #0f3682;
+  --clr-accent-dim:       rgba(22, 72, 168, 0.10);
+  --clr-green:            #145c3e;
+  --clr-green-dim:        rgba(20, 92, 62, 0.10);
   --clr-amber:            #92400e;
 
-  /* High-contrast ink ramp (zero washed-out gray) */
-  --clr-text-primary:     #0e0e0d;
-  --clr-text-secondary:   #262522;
-  --clr-text-muted:       #44423c;
+  /* High-contrast steel ink ramp (6.5:1–18.0:1) */
+  --clr-text-primary:     #0b121b;
+  --clr-text-secondary:   #223040;
+  --clr-text-muted:       #425366;
 
-  /* Primary CTA — Authoritative carbon ink */
-  --clr-btn-primary-bg:   #111110;
-  --clr-btn-primary-text: #f4f3ef;
+  /* Primary CTA — Deep steel ink */
+  --clr-btn-primary-bg:   #0b121b;
+  --clr-btn-primary-text: #f8fafc;
 
-  /* Navbar & Optical Liquid Glass (Floating Chrome Only) */
-  --clr-nav-bg:           rgba(244, 243, 239, 0.68);
-  --glass-bg:             rgba(244, 243, 239, 0.66);
-  --glass-bg-strong:      rgba(250, 249, 246, 0.80);
-  --glass-sheen:          linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.04) 100%);
-  --glass-highlight:      inset 0 1px 0 rgba(255, 255, 255, 0.82), inset 0 -1px 0 rgba(17, 17, 16, 0.07);
-  --glass-shadow:         0 8px 28px rgba(17, 17, 16, 0.08), 0 1px 2px rgba(17, 17, 16, 0.05);
-  --glass-blur:           blur(20px) saturate(180%);
+  /* Optical Liquid Glass (Floating Chrome Only) */
+  --clr-nav-bg:           rgba(238, 241, 244, 0.72);
+  --glass-bg:             rgba(238, 241, 244, 0.70);
+  --glass-bg-strong:      rgba(248, 250, 252, 0.84);
+  --glass-sheen:          linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.06) 100%);
+  --glass-highlight:      inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(11, 18, 27, 0.06);
+  --glass-shadow:         0 8px 28px rgba(11, 18, 27, 0.08), 0 1px 2px rgba(11, 18, 27, 0.05);
+  --glass-blur:           blur(20px) saturate(175%);
 
   /* Typography */
-  --font-display: 'Space Grotesk', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-body:    'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
@@ -78,7 +78,7 @@
   --space-24: 6rem;
   --space-32: 8rem;
 
-  /* Machined Sharp Radii (Anti-SaaS, Industrial Hardware Feel) */
+  /* Sharp Hardware Radii */
   --radius-sm:   0px;
   --radius-md:   2px;
   --radius-lg:   2px;
@@ -86,9 +86,9 @@
   --radius-2xl:  2px;
   --radius-full: 9999px;
 
-  /* Crisp flat elevation (structure via hairlines, never drop-shadow mush) */
+  /* Flat elevation via hairlines */
   --shadow-card:     none;
-  --shadow-floating: 0 24px 60px rgba(17, 17, 16, 0.18);
+  --shadow-floating: 0 24px 60px rgba(11, 18, 27, 0.20);
 
   /* Disciplined motion */
   --ease-out:        cubic-bezier(0.22, 1, 0.36, 1);
@@ -96,47 +96,47 @@
   --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
   --transition-slow: 420ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Architectural container */
+  /* Container */
   --max-width: 1260px;
   --section-padding: var(--space-20) 0;
 }
 
-/* Dark Theme — Industrial Obsidian (Armature / Anduril contrast) */
+/* Dark Theme — Aerospace Slate & Calibrated Blueprint Blue (No Neon) */
 [data-theme="dark"] {
-  --clr-bg:               #0c0c0b;
-  --clr-surface:          #131312;
-  --clr-surface-2:        #1c1c1a;
-  --clr-surface-elevated: #171715;
-  --clr-surface-hover:    #22221f;
+  --clr-bg:               #0b0f14;
+  --clr-surface:          #121820;
+  --clr-surface-2:        #1a222d;
+  --clr-surface-elevated: #151c25;
+  --clr-surface-hover:    #202a37;
 
-  --clr-border:           rgba(244, 243, 239, 0.11);
-  --clr-border-strong:    rgba(244, 243, 239, 0.22);
-  --clr-border-glow:      rgba(244, 243, 239, 0.42);
+  --clr-border:           rgba(241, 245, 249, 0.12);
+  --clr-border-strong:    rgba(241, 245, 249, 0.24);
+  --clr-border-glow:      rgba(241, 245, 249, 0.44);
 
-  --clr-accent:           #ff6b3d;
-  --clr-accent-hover:     #ff855f;
-  --clr-accent-dim:       rgba(255, 107, 61, 0.14);
+  --clr-accent:           #6da6ff;
+  --clr-accent-hover:     #93beff;
+  --clr-accent-dim:       rgba(109, 166, 255, 0.14);
   --clr-green:            #4ade80;
-  --clr-green-dim:        rgba(74, 222, 128, 0.10);
+  --clr-green-dim:        rgba(74, 222, 128, 0.11);
   --clr-amber:            #f59e0b;
 
-  --clr-text-primary:     #f7f6f2;
-  --clr-text-secondary:   #d6d3cb;
-  --clr-text-muted:       #b0aca2;
+  --clr-text-primary:     #f1f5f9;
+  --clr-text-secondary:   #cbd5e1;
+  --clr-text-muted:       #94a3b8;
 
-  --clr-btn-primary-bg:   #f4f3ef;
-  --clr-btn-primary-text: #0c0c0b;
+  --clr-btn-primary-bg:   #f1f5f9;
+  --clr-btn-primary-text: #0b0f14;
 
-  --clr-nav-bg:           rgba(14, 14, 13, 0.62);
-  --glass-bg:             rgba(16, 16, 15, 0.62);
-  --glass-bg-strong:      rgba(22, 22, 20, 0.78);
-  --glass-sheen:          linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.01) 100%);
-  --glass-highlight:      inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
-  --glass-shadow:         0 12px 36px rgba(0, 0, 0, 0.42);
-  --glass-blur:           blur(20px) saturate(175%);
+  --clr-nav-bg:           rgba(11, 15, 20, 0.68);
+  --glass-bg:             rgba(14, 19, 26, 0.68);
+  --glass-bg-strong:      rgba(18, 24, 32, 0.84);
+  --glass-sheen:          linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 100%);
+  --glass-highlight:      inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --glass-shadow:         0 12px 36px rgba(0, 0, 0, 0.45);
+  --glass-blur:           blur(20px) saturate(170%);
 
   --shadow-card:     none;
-  --shadow-floating: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --shadow-floating: 0 24px 64px rgba(0, 0, 0, 0.68);
 }
 
 /* 3. Reset */
@@ -187,7 +187,7 @@ ul, ol {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.12;
+  line-height: 1.14;
   letter-spacing: -0.025em;
   color: var(--clr-text-primary);
 }
@@ -225,7 +225,7 @@ strong, b {
   background: var(--clr-surface);
 }
 
-/* 5. Section Header — Swiss / Architectural Index Bar */
+/* 5. Section Header */
 .section-header {
   display: flex;
   flex-direction: column;
@@ -249,10 +249,9 @@ strong, b {
   align-items: center;
   gap: var(--space-2);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.01em;
   color: var(--clr-accent);
   margin-bottom: var(--space-3);
   font-variant-numeric: tabular-nums;

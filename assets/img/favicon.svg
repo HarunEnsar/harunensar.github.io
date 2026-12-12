@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#111110"/>
-  <rect x="8" y="8" width="10" height="10" fill="#BF3408"/>
-  <text x="32" y="47" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="25" fill="#F4F3EF" letter-spacing="-0.5">HE</text>
+  <rect width="64" height="64" fill="#0B121B"/>
+  <rect x="8" y="8" width="10" height="10" fill="#1648A8"/>
+  <text x="32" y="47" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="700" font-size="25" fill="#F8FAFC" letter-spacing="-0.5">HE</text>
 </svg>

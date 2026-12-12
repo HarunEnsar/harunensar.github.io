@@ -1,9 +1,10 @@
-# harunensar.github.io · `v2.0.0`
+# harunensar.github.io · `v2.0.1`
 
 Personal website of **Harun Ensarioğlu** — Robotic Software Developer (Physical AI, Humanoid & Quadruped Robotics, RL, VLA, UAV Control).
 
 ## Releases
-- **`v2.0.0`** — Warm architectural paper design system (`#F4F3EF` light default + `#0C0C0B` dark toggle), single-viewport multi-page homepage, `HE` brand monogram, editorial projects & blog ledgers, restrained optical liquid glass on floating chrome, WCAG AA/AAA contrast.
+- **`v2.0.1`** — Cool anodized aluminum (`#EEF1F4`) + technical cobalt blueprint (`#1648A8`) palette, pure `IBM Plex Sans` + `JetBrains Mono` typography, concrete engineering proof & profile snapshot on homepage, aerospace slate dark mode (`#0B0F14`).
+- **`v2.0.0`** — Architectural multi-page redesign with `HE` brand monogram, editorial projects & blog ledgers, restrained optical liquid glass on floating chrome.
 - **[`v1.0.0`](https://github.com/HarunEnsar/harunensar.github.io/releases/tag/v1.0.0)** — Initial dark-mode portfolio with particle backdrop and card grid layout.
 
 ## Live Site
@@ -50,7 +51,7 @@ Then open [http://127.0.0.1:5500](http://127.0.0.1:5500).
 
 ## Highlights
 - Single-viewport multi-page homepage with zero scroll clutter
-- Warm architectural paper light theme (`#F4F3EF`) default + deep obsidian dark mode toggle (`#0C0C0B`), WCAG AA/AAA verified contrast
+- Cool anodized aluminum light theme (`#EEF1F4`) + technical cobalt blueprint accent (`#1648A8`) default, aerospace slate dark mode toggle (`#0B0F14`), WCAG AA/AAA verified contrast (`6.25:1–18.0:1`)
 - Restrained optical liquid glass on floating chrome (navbar, video HUD badge, modal, scroll-to-top)
 - TR/EN bilingual toggle with `localStorage` persistence
 - Responsive layouts with mobile navigation drawer across all pages

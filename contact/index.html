@@ -11,9 +11,9 @@
   <link rel="canonical" href="https://harunensar.github.io/contact/">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=20261212a">
   <script src="../assets/js/theme.js?v=20261212a"></script>
-  <link rel="stylesheet" href="../assets/css/index.css?v=20261212h">
-  <link rel="stylesheet" href="../assets/css/components.css?v=20261212h">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=20261212h">
+  <link rel="stylesheet" href="../assets/css/index.css?v=20261212l">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261212l">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261212l">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -62,9 +62,9 @@
         <div class="section-header__label" data-tr="05 / İletişim" data-en="05 / Contact">05 / İletişim</div>
         <h1 class="section-header__title" data-tr="Doğrudan ulaşın" data-en="Get in touch">Doğrudan ulaşın</h1>
         <p class="section-header__desc"
-          data-tr="Robotik sistemler, Physical AI projeleri, araştırma iş birlikleri veya teknik sorularınız için doğrudan iletişime geçebilirsiniz."
-          data-en="Reach out directly for robotics systems, Physical AI engineering, research collaborations, or technical inquiries.">
-          Robotik sistemler, Physical AI projeleri, araştırma iş birlikleri veya teknik sorularınız için doğrudan iletişime geçebilirsiniz.</p>
+          data-tr="Robotik sistemler, Physical AI projeleri, araştırma iş birlikleri veya teknik sorularınız için iletişime geçebilirsiniz."
+          data-en="Reach out for robotics systems, Physical AI engineering, research collaborations, or technical inquiries.">
+          Robotik sistemler, Physical AI projeleri, araştırma iş birlikleri veya teknik sorularınız için iletişime geçebilirsiniz.</p>
       </div>
 
       <div class="contact__grid">
@@ -73,7 +73,7 @@
             <a href="mailto:ensariharun4934@gmail.com" class="contact__item-main">
               <div class="contact__item-icon"><i class="fa-solid fa-envelope"></i></div>
               <div class="contact__item-text">
-                <h4>Email</h4>
+                <h4 data-tr="E-posta" data-en="Email">E-posta</h4>
                 <p>ensariharun4934@gmail.com</p>
               </div>
             </a>
@@ -113,34 +113,51 @@
           </div>
         </div>
 
-        <div class="terminal">
+        <div class="terminal" id="interactiveTerminal">
           <div class="terminal__header">
             <div class="terminal__dots">
               <span class="terminal__dot terminal__dot--red"></span>
               <span class="terminal__dot terminal__dot--yellow"></span>
               <span class="terminal__dot terminal__dot--green"></span>
             </div>
-            <span class="terminal__title">harun@wsl2:~/robotics</span>
+            <span class="terminal__title">harun@harun</span>
             <span class="terminal__status">
               <span class="terminal__status-dot"></span>
               <span data-tr="aktif" data-en="online">aktif</span>
             </span>
           </div>
-          <div class="terminal__body">
-            <div><span class="terminal__prompt">$ </span><span class="terminal__cmd">whoami</span></div>
-            <div class="terminal__muted">Harun Ensarioğlu — Robotic Software Developer @ LTC Innovation</div>
-            <br>
-            <div><span class="terminal__prompt">$ </span><span class="terminal__cmd">cat focus.txt</span></div>
-            <div class="terminal__muted">Physical AI · Humanoid RL · VLA · Quadruped · UAV</div>
-            <br>
-            <div><span class="terminal__prompt">$ </span><span class="terminal__cmd">echo $SIM_STACK</span></div>
-            <div class="terminal__muted">MuJoCo / mjlab · NVIDIA Isaac Sim &amp; Lab · ROS 2 · Gazebo</div>
-            <br>
-            <div><span class="terminal__prompt">$ </span><span class="terminal__cmd">./status --collaboration</span></div>
-            <div class="terminal__output" data-tr="✓ Yeni projeler ve iş birlikleri için ulaşabilirsiniz"
-              data-en="✓ Open to new projects and engineering collaborations">✓ Yeni projeler ve iş birlikleri için ulaşabilirsiniz</div>
-            <br>
-            <div><span class="terminal__prompt">$ </span><span class="terminal__cursor"></span></div>
+          <div class="terminal__body" id="terminalBody">
+            <div class="terminal__history" id="terminalHistory">
+              <div class="terminal__entry">
+                <div class="terminal__line"><span class="terminal__prompt">harun@harun:~$ </span><span class="terminal__cmd">whoami</span></div>
+                <div class="terminal__line terminal__muted">Harun Ensarioğlu — Robotic Software Developer @ LTC Innovation</div>
+              </div>
+              <div class="terminal__entry">
+                <div class="terminal__line"><span class="terminal__prompt">harun@harun:~$ </span><span class="terminal__cmd">cat focus.txt</span></div>
+                <div class="terminal__line terminal__muted">Physical AI · Humanoid &amp; Quadruped · RL · VLA · XR Teleop · STT/TTS</div>
+              </div>
+              <div class="terminal__entry">
+                <div class="terminal__line"><span class="terminal__prompt">harun@harun:~$ </span><span class="terminal__cmd">echo $SIM_STACK</span></div>
+                <div class="terminal__line terminal__muted">MuJoCo / mjlab · NVIDIA Isaac Sim &amp; Lab · ROS 2 · Gazebo</div>
+              </div>
+              <div class="terminal__entry">
+                <div class="terminal__line"><span class="terminal__prompt">harun@harun:~$ </span><span class="terminal__cmd">./status --collaboration</span></div>
+                <div class="terminal__line terminal__output" data-tr="✓ Yeni projeler ve iş birlikleri için ulaşabilirsiniz"
+                  data-en="✓ Open to new projects and engineering collaborations">✓ Yeni projeler ve iş birlikleri için ulaşabilirsiniz</div>
+              </div>
+            </div>
+            <form class="terminal__input-row" id="terminalForm" autocomplete="off">
+              <label for="terminalInput" class="terminal__prompt">harun@harun:~$</label>
+              <input type="text" id="terminalInput" class="terminal__input" spellcheck="false" aria-label="Terminal komutu" placeholder="help yazın...">
+            </form>
+          </div>
+          <div class="terminal__hints" id="terminalHints" aria-label="Hızlı komutlar">
+            <button type="button" class="terminal__hint-btn" data-cmd="help">help</button>
+            <button type="button" class="terminal__hint-btn" data-cmd="whoami">whoami</button>
+            <button type="button" class="terminal__hint-btn" data-cmd="cat focus.txt">cat focus.txt</button>
+            <button type="button" class="terminal__hint-btn" data-cmd="echo $SIM_STACK">echo $SIM_STACK</button>
+            <button type="button" class="terminal__hint-btn" data-cmd="./status --collaboration">./status --collaboration</button>
+            <button type="button" class="terminal__hint-btn" data-cmd="clear">clear</button>
           </div>
         </div>
       </div>
@@ -201,6 +218,214 @@
       ta.select();
       try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
+    }
+
+    // Interactive harun@harun terminal (pure vanilla JS)
+    const termBody = document.getElementById('terminalBody');
+    const termHistory = document.getElementById('terminalHistory');
+    const termForm = document.getElementById('terminalForm');
+    const termInput = document.getElementById('terminalInput');
+    const termHints = document.getElementById('terminalHints');
+
+    if (termBody && termHistory && termForm && termInput) {
+      const cmdLog = [];
+      let cmdIdx = -1;
+      const knownCommands = [
+        'help',
+        'whoami',
+        'cat focus.txt',
+        'echo $SIM_STACK',
+        './status --collaboration',
+        'ls',
+        'email',
+        'clear'
+      ];
+
+      function updatePlaceholder() {
+        const isEn = document.documentElement.lang === 'en';
+        termInput.placeholder = isEn ? "type 'help'..." : "komut yazın (örn. help)...";
+      }
+      updatePlaceholder();
+      window.addEventListener('site:langchange', updatePlaceholder);
+
+      function appendEntry(rawCmd, lines) {
+        const entry = document.createElement('div');
+        entry.className = 'terminal__entry';
+
+        const cmdLine = document.createElement('div');
+        cmdLine.className = 'terminal__line';
+        const promptSpan = document.createElement('span');
+        promptSpan.className = 'terminal__prompt';
+        promptSpan.textContent = 'harun@harun:~$ ';
+        const cmdSpan = document.createElement('span');
+        cmdSpan.className = 'terminal__cmd';
+        cmdSpan.textContent = rawCmd;
+        cmdLine.appendChild(promptSpan);
+        cmdLine.appendChild(cmdSpan);
+        entry.appendChild(cmdLine);
+
+        lines.forEach(item => {
+          const out = document.createElement('div');
+          out.className = 'terminal__line ' + (item.cls || 'terminal__muted');
+          out.textContent = item.text;
+          entry.appendChild(out);
+        });
+
+        termHistory.appendChild(entry);
+        termBody.scrollTop = termBody.scrollHeight;
+      }
+
+      function runCommand(raw) {
+        const trimmed = raw.trim();
+        if (!trimmed) return;
+
+        cmdLog.push(trimmed);
+        cmdIdx = cmdLog.length;
+
+        const isEn = document.documentElement.lang === 'en';
+        const norm = trimmed.replace(/\s+/g, ' ');
+        const lower = norm.toLowerCase();
+
+        if (lower === 'clear') {
+          termHistory.innerHTML = '';
+          return;
+        }
+
+        if (lower === 'help' || lower === '?') {
+          appendEntry(norm, isEn ? [
+            { text: 'Available commands:', cls: 'terminal__cmd' },
+            { text: '  whoami                    — identity & current role' },
+            { text: '  cat focus.txt             — primary engineering domains' },
+            { text: '  echo $SIM_STACK           — simulation & middleware stack' },
+            { text: '  ./status --collaboration  — collaboration availability' },
+            { text: '  ls                        — list workspace files' },
+            { text: '  email                     — show & copy email address' },
+            { text: '  clear                     — clear terminal screen' }
+          ] : [
+            { text: 'Kullanılabilir komutlar:', cls: 'terminal__cmd' },
+            { text: '  whoami                    — kimlik ve güncel rol' },
+            { text: '  cat focus.txt             — temel çalışma alanları' },
+            { text: '  echo $SIM_STACK           — simülasyon ve ara katman yığını' },
+            { text: '  ./status --collaboration  — iş birliği durumu' },
+            { text: '  ls                        — çalışma dizinini listele' },
+            { text: '  email                     — e-posta adresini göster ve kopyala' },
+            { text: '  clear                     — terminali temizle' }
+          ]);
+          return;
+        }
+
+        if (lower === 'whoami') {
+          appendEntry(norm, [
+            { text: 'Harun Ensarioğlu — Robotic Software Developer @ LTC Innovation' }
+          ]);
+          return;
+        }
+
+        if (lower === 'cat focus.txt') {
+          appendEntry(norm, [
+            { text: 'Physical AI · Humanoid & Quadruped · RL · VLA · XR Teleop · STT/TTS' }
+          ]);
+          return;
+        }
+
+        if (norm === 'echo $SIM_STACK' || lower === 'echo $sim_stack') {
+          appendEntry(norm, [
+            { text: 'MuJoCo / mjlab · NVIDIA Isaac Sim & Lab · ROS 2 · Gazebo' }
+          ]);
+          return;
+        }
+
+        if (lower === './status --collaboration' || lower === './status') {
+          appendEntry(norm, [
+            {
+              text: isEn
+                ? '✓ Open to new projects and engineering collaborations'
+                : '✓ Yeni projeler ve iş birlikleri için ulaşabilirsiniz',
+              cls: 'terminal__output'
+            }
+          ]);
+          return;
+        }
+
+        if (lower === 'ls') {
+          appendEntry(norm, [
+            { text: 'focus.txt   status   projects/   about/   blog/   cv/' }
+          ]);
+          return;
+        }
+
+        if (lower === 'email') {
+          const email = 'ensariharun4934@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(() => fallbackCopy(email));
+          } else {
+            fallbackCopy(email);
+          }
+          appendEntry(norm, [
+            {
+              text: isEn
+                ? '✓ ensariharun4934@gmail.com (copied to clipboard)'
+                : '✓ ensariharun4934@gmail.com (panoya kopyalandı)',
+              cls: 'terminal__output'
+            }
+          ]);
+          return;
+        }
+
+        appendEntry(norm, [
+          {
+            text: isEn
+              ? `bash: ${norm}: command not found — type 'help' to see commands`
+              : `bash: ${norm}: komut bulunamadı — komutlar için 'help' yazın`,
+            cls: 'terminal__err'
+          }
+        ]);
+      }
+
+      termForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runCommand(termInput.value);
+        termInput.value = '';
+      });
+
+      termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (cmdLog.length && cmdIdx > 0) {
+            cmdIdx--;
+            termInput.value = cmdLog[cmdIdx];
+          }
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (cmdIdx < cmdLog.length - 1) {
+            cmdIdx++;
+            termInput.value = cmdLog[cmdIdx];
+          } else {
+            cmdIdx = cmdLog.length;
+            termInput.value = '';
+          }
+        } else if (e.key === 'Tab') {
+          e.preventDefault();
+          const val = termInput.value.trim().toLowerCase();
+          if (!val) return;
+          const match = knownCommands.find(c => c.toLowerCase().startsWith(val));
+          if (match) termInput.value = match;
+        }
+      });
+
+      termBody.addEventListener('click', () => {
+        if (window.getSelection && window.getSelection().toString()) return;
+        termInput.focus();
+      });
+
+      if (termHints) {
+        termHints.querySelectorAll('.terminal__hint-btn').forEach(hBtn => {
+          hBtn.addEventListener('click', () => {
+            runCommand(hBtn.dataset.cmd || '');
+            termInput.focus();
+          });
+        });
+      }
     }
   })();
   </script>
